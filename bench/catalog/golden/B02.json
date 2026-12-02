@@ -1,0 +1,91 @@
+{
+  "query_id": "B02",
+  "dataset_version": "20261202",
+  "params": {
+    "year_from": 1900,
+    "year_to": 2030
+  },
+  "columns": [
+    "year",
+    "review_count",
+    "avg_rating"
+  ],
+  "row_count": 15,
+  "rows": [
+    {
+      "year": 1998,
+      "review_count": 34,
+      "avg_rating": 4.294
+    },
+    {
+      "year": 1999,
+      "review_count": 704,
+      "avg_rating": 4.313
+    },
+    {
+      "year": 2000,
+      "review_count": 2462,
+      "avg_rating": 4.24
+    },
+    {
+      "year": 2001,
+      "review_count": 2184,
+      "avg_rating": 4.123
+    },
+    {
+      "year": 2002,
+      "review_count": 2516,
+      "avg_rating": 4.195
+    },
+    {
+      "year": 2003,
+      "review_count": 2392,
+      "avg_rating": 4.066
+    },
+    {
+      "year": 2004,
+      "review_count": 3239,
+      "avg_rating": 4.092
+    },
+    {
+      "year": 2005,
+      "review_count": 4319,
+      "avg_rating": 3.979
+    },
+    {
+      "year": 2006,
+      "review_count": 4142,
+      "avg_rating": 3.984
+    },
+    {
+      "year": 2007,
+      "review_count": 6022,
+      "avg_rating": 4.086
+    },
+    {
+      "year": 2008,
+      "review_count": 5263,
+      "avg_rating": 4.128
+    },
+    {
+      "year": 2009,
+      "review_count": 5378,
+      "avg_rating": 3.987
+    },
+    {
+      "year": 2010,
+      "review_count": 5169,
+      "avg_rating": 4.049
+    },
+    {
+      "year": 2011,
+      "review_count": 6173,
+      "avg_rating": 4.004
+    },
+    {
+      "year": 2012,
+      "review_count": 6848,
+      "avg_rating": 3.973
+    }
+  ]
+}

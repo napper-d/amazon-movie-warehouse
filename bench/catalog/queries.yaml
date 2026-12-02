@@ -1,29 +1,55 @@
 # 查询目录（机器可读）。参数、输出列与口径见 docs/02_查询目录.md。
+# 当前 B01–B04 已补全参数、输出与 golden；B05–B14、S01–S03 待补。
 
 - id: B01
   category: time
   title: 年度电影数
   benchmark: true
+  params:
+    year_from: {type: int, default: 1900}
+    year_to: {type: int, default: 2030}
+  output: [year, entity_count]
+  order: [year]
   reference: reference/B01.sql
   golden: golden/B01.json
+  notes: "entity.year 非空；仅 41,813 个实体有年份。"
 - id: B02
   category: time
   title: 年度评论量与均分
   benchmark: true
+  params:
+    year_from: {type: int, default: 1900}
+    year_to: {type: int, default: 2030}
+  output: [year, review_count, avg_rating]
+  order: [year]
   reference: reference/B02.sql
   golden: golden/B02.json
+  notes: "先过滤 product.v8_class='movie'；按 review.review_date 取年。"
 - id: B03
   category: time
   title: 月度/季度评论量
   benchmark: true
+  params:
+    year: {type: int, default: 2010}
+    granularity: {type: string, default: month, enum: [month, quarter]}
+  output: [period, review_count]
+  order: [period]
   reference: reference/B03.sql
   golden: golden/B03.json
+  golden_quarter: golden/B03.quarter.json
+  notes: "month 输出 12 行，quarter 输出 4 行；无评论期间补 0。"
 - id: B04
   category: time
   title: 周几评论量
   benchmark: true
+  params:
+    year_from: {type: int, default: 1900}
+    year_to: {type: int, default: 2030}
+  output: [weekday, review_count]
+  order: [weekday]
   reference: reference/B04.sql
   golden: golden/B04.json
+  notes: "固定 7 行；周一=1，周日=7；无评论补 0。"
 - id: B05
   category: title
   title: 片名检索与版本数

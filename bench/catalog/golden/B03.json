@@ -1,0 +1,63 @@
+{
+  "query_id": "B03",
+  "dataset_version": "20261202",
+  "params": {
+    "year": 2010,
+    "granularity": "month"
+  },
+  "columns": [
+    "period",
+    "review_count"
+  ],
+  "row_count": 12,
+  "rows": [
+    {
+      "period": "2010-01",
+      "review_count": 449
+    },
+    {
+      "period": "2010-02",
+      "review_count": 443
+    },
+    {
+      "period": "2010-03",
+      "review_count": 422
+    },
+    {
+      "period": "2010-04",
+      "review_count": 396
+    },
+    {
+      "period": "2010-05",
+      "review_count": 405
+    },
+    {
+      "period": "2010-06",
+      "review_count": 389
+    },
+    {
+      "period": "2010-07",
+      "review_count": 429
+    },
+    {
+      "period": "2010-08",
+      "review_count": 397
+    },
+    {
+      "period": "2010-09",
+      "review_count": 470
+    },
+    {
+      "period": "2010-10",
+      "review_count": 451
+    },
+    {
+      "period": "2010-11",
+      "review_count": 474
+    },
+    {
+      "period": "2010-12",
+      "review_count": 444
+    }
+  ]
+}

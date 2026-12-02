@@ -1,0 +1,31 @@
+{
+  "query_id": "B03",
+  "dataset_version": "20261202",
+  "params": {
+    "year": 2010,
+    "granularity": "quarter"
+  },
+  "columns": [
+    "period",
+    "review_count"
+  ],
+  "row_count": 4,
+  "rows": [
+    {
+      "period": "2010-Q1",
+      "review_count": 1314
+    },
+    {
+      "period": "2010-Q2",
+      "review_count": 1190
+    },
+    {
+      "period": "2010-Q3",
+      "review_count": 1296
+    },
+    {
+      "period": "2010-Q4",
+      "review_count": 1369
+    }
+  ]
+}

@@ -16,9 +16,60 @@
 | `governance/` | 质量规则、血缘、问题台账 | R1 汇总 |
 | `scripts/` | 抽样、校验、打包 | R1 |
 
+## 配置
+
+仓库不包含数据包，也不提交任何本地路径。首次使用先复制配置模板：
+
+```bash
+cp .env.example .env
+```
+
+Windows PowerShell：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+然后编辑 `.env`，至少填写 `MOVIE_DATA_DB`：
+
+| 变量 | 必填 | 默认值 | 用途 |
+| --- | --- | --- | --- |
+| `MOVIE_DATA_DB` | 是 | 无 | 课程交付包 SQLite 路径 |
+| `SAMPLE_DB` | 否 | `data/sample.sqlite` | 抽样库输出/读取路径 |
+| `SAMPLE_ENTITIES_CSV` | 否 | `data/sample_entities.csv` | 抽样实体清单路径 |
+
+路径可以是绝对路径，也可以是相对仓库根目录的路径。读取优先级为：
+
+```text
+命令行参数 > 环境变量 > 仓库内默认值
+```
+
+`.env` 已被 `.gitignore` 忽略；数据包、抽样库和实体清单也不提交。
+
 ## 快速开始
 
-[todo] 环境准备、数据包获取、抽样库生成、首个查询运行步骤。
+1. 完成上方配置，确认 `MOVIE_DATA_DB` 指向交付包。
+2. 生成抽样库与实体清单：
+
+```bash
+python scripts/make_sample.py
+```
+
+3. 在抽样库上生成 B01–B04 的 golden：
+
+```bash
+python scripts/generate_golden.py
+```
+
+4. 启动前端查询页 Demo：
+
+```bash
+cd ui
+npm install
+npm run dev
+```
+
+抽样库 `data/sample.sqlite` 与实体清单不提交；golden 与参考 SQL 提交。
 
 ## 约定
 

@@ -1,0 +1,43 @@
+{
+  "query_id": "B04",
+  "dataset_version": "20261202",
+  "params": {
+    "year_from": 1900,
+    "year_to": 2030
+  },
+  "columns": [
+    "weekday",
+    "review_count"
+  ],
+  "row_count": 7,
+  "rows": [
+    {
+      "weekday": 1,
+      "review_count": 8726
+    },
+    {
+      "weekday": 2,
+      "review_count": 8447
+    },
+    {
+      "weekday": 3,
+      "review_count": 8039
+    },
+    {
+      "weekday": 4,
+      "review_count": 7923
+    },
+    {
+      "weekday": 5,
+      "review_count": 7707
+    },
+    {
+      "weekday": 6,
+      "review_count": 7802
+    },
+    {
+      "weekday": 7,
+      "review_count": 8201
+    }
+  ]
+}
