@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.idea/
+.vscode/
+*.log
+data/*.sqlite
+data/*.sqlite-*
+data/*.parquet
+data/*.csv
+bench/results/*
+!bench/results/.gitkeep
+warehouse/**/output/
