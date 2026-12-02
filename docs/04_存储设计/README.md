@@ -1,7 +1,9 @@
 # 存储设计
 
-| 文件 | 存储 | 负责人 |
-| --- | --- | --- |
-| `关系型.md` | PostgreSQL / openGauss | R2 |
-| `分布式.md` | Hive / Spark SQL | R3 |
-| `图.md` | Neo4j | R4 |
+| 文件 | 存储 | 负责人 | 状态 |
+| --- | --- | --- | --- |
+| `关系型.md` | PostgreSQL / openGauss | R2 | 参考模型已给出，待补实测 |
+| `分布式.md` | Hive / Spark SQL | R3 | 参考模型已给出，待补实测 |
+| `图.md` | Neo4j | R4 | 参考模型已给出，待补实测 |
+
+三库共享 `docs/01_数据字典与口径.md` 的逻辑 schema；物理模型可调整，但查询接口与输出列必须符合 `docs/02_查询目录.md`。
