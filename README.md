@@ -12,7 +12,7 @@
 | `warehouse/distributed/` | 分布式数仓 | R3 |
 | `warehouse/graph/` | 图数仓 | R4 |
 | `bench/` | 查询目录、参考实现、适配器基类、runner、结果 | R1 |
-| `ui/` | 查询与三库耗时展示 | R1 |
+| `ui/` | React + TypeScript 查询页 Demo（纯前端） | R1 |
 | `governance/` | 质量规则、血缘、问题台账 | R1 汇总 |
 | `scripts/` | 抽样、校验、打包 | R1 |
 
