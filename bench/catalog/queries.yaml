@@ -1,6 +1,6 @@
 # 查询目录（机器可读）。参数、输出列与口径见 docs/02_查询目录.md。
 # tier: core=三库必做；coverage=stores 列出的库必做；showcase=图库展示。
-# 当前 B01–B04 已补全参数、输出与 golden；B05–B14、S01–S03 待补。
+# 当前 B01–B05 已补全参数、输出与 golden；B06–B14、S01–S03 待补。
 
 - id: B01
   category: time
@@ -60,8 +60,14 @@
   title: 片名检索与版本数
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    keyword: {type: string, default: "Harry"}
+    limit: {type: int, default: 20}
+  output: [entity_id, display_title, year, version_count, product_count, review_count]
+  order: [review_count desc, product_count desc, entity_id asc]
   reference: reference/B05.sql
   golden: golden/B05.json
+  notes: "标题包含关键词，英文忽略大小写；版本数取 entity.size；商品数与评论数经 entity_product 汇总。"
 - id: B06
   category: director
   title: 导演作品数

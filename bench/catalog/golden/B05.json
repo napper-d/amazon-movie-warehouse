@@ -1,0 +1,78 @@
+{
+  "query_id": "B05",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {
+    "keyword": "Harry",
+    "limit": 20
+  },
+  "columns": [
+    "entity_id",
+    "display_title",
+    "year",
+    "version_count",
+    "product_count",
+    "review_count"
+  ],
+  "row_count": 7,
+  "rows": [
+    {
+      "entity_id": "E6300183750",
+      "display_title": "The Trouble With Harry, Alfred Hitchcock's",
+      "year": 1955,
+      "version_count": 4,
+      "product_count": 4,
+      "review_count": 45
+    },
+    {
+      "entity_id": "E6301511034",
+      "display_title": "Harry and Tonto",
+      "year": 1974,
+      "version_count": 2,
+      "product_count": 2,
+      "review_count": 33
+    },
+    {
+      "entity_id": "E6302111099",
+      "display_title": "Strange Affair of Uncle Harry",
+      "year": 1945,
+      "version_count": 1,
+      "product_count": 1,
+      "review_count": 1
+    },
+    {
+      "entity_id": "EB0059GVBIK",
+      "display_title": "Langdon, Harry Comedy Classics: Boobs In The Woods",
+      "year": 1925,
+      "version_count": 1,
+      "product_count": 1,
+      "review_count": 1
+    },
+    {
+      "entity_id": "EB000ZECQ08",
+      "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
+      "year": 2009,
+      "version_count": 9,
+      "product_count": 9,
+      "review_count": 0
+    },
+    {
+      "entity_id": "EB003VZNAUS",
+      "display_title": "Who Is Harry Nilsson? (and Why Is Everybody Talking about Him?)",
+      "year": 2010,
+      "version_count": 1,
+      "product_count": 1,
+      "review_count": 0
+    },
+    {
+      "entity_id": "EB004X63S7Y",
+      "display_title": "Harry In Your Pocket",
+      "year": 1973,
+      "version_count": 1,
+      "product_count": 1,
+      "review_count": 0
+    }
+  ]
+}

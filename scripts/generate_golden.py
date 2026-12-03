@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """在抽样库上执行参考 SQL，生成 golden 标准结果。
 
-默认只生成 B01-B04：
+默认生成 B01-B05：
     python scripts/generate_golden.py
-    python scripts/generate_golden.py --queries B01 B02 B03 B04
+    python scripts/generate_golden.py --queries B01 B02 B03 B04 B05
     python scripts/generate_golden.py --db data/sample.sqlite
 
 B03 会同时生成默认 month 版本与 quarter 版本。
@@ -29,7 +29,7 @@ from scripts.config import get_path  # noqa: E402
 
 DEFAULT_DB = REPO_ROOT / "data" / "sample.sqlite"
 DEFAULT_CATALOG = REPO_ROOT / "bench" / "catalog" / "queries.yaml"
-DEFAULT_QUERIES = ["B01", "B02", "B03", "B04"]
+DEFAULT_QUERIES = ["B01", "B02", "B03", "B04", "B05"]
 
 
 def source_dataset_version() -> str:
