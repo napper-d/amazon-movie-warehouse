@@ -49,9 +49,10 @@ Copy-Item .env.example .env
 ## 快速开始
 
 1. 完成上方配置，确认 `MOVIE_DATA_DB` 指向交付包。
-2. 生成抽样库与实体清单：
+2. 校验交付包，再生成抽样库与实体清单：
 
 ```bash
+python scripts/verify_package.py
 python scripts/make_sample.py
 ```
 
@@ -101,3 +102,4 @@ npm run dev
 - `docs/06_报告与PPT/`
 - `docs/07_任务与协作.md`
 - `docs/08_组员启动与前置工作.md`
+- `docs/09_阶段目标与提交节奏.md`

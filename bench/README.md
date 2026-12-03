@@ -16,6 +16,8 @@
 
 ## B01–B04 当前状态
 
+查询分两层：核心对比集（B01、B02、B05、B06、B07、B08、B09、B11）三库必做；特色集按存储优势分配，见 `docs/02` 第 3 节。`queries.yaml` 用 `tier` 和 `stores` 标记。
+
 - 查询契约已补全：参数、输出列、排序与口径见 `catalog/queries.yaml`。
 - 参考 SQL 已写入 `catalog/reference/B01.sql`–`B04.sql`。
 - 抽样库上的 golden 已生成：`catalog/golden/B01.json`–`B04.json`，B03 另有季度版本。

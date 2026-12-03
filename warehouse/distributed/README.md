@@ -8,7 +8,7 @@
 | --- | --- |
 | `ddl/` | 库表 DDL、分区、分桶、外部表 |
 | `load/` | SQLite → Parquet/CSV → Hive 装载脚本 |
-| `queries/` | B01–B14 Spark SQL；S01–S03 可选 |
+| `queries/` | 核心对比集 Spark SQL；分布式特色集 B03–B04 |
 | `optimization/` | 分区裁剪、分桶、广播、CBO 与文件合并 |
 | `quality/` | `quality_report.json` 与检查说明 |
 | `adapter.py` | 适配器入口 |

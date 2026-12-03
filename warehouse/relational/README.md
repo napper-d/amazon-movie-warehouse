@@ -8,7 +8,7 @@
 | --- | --- |
 | `ddl/` | 建表、主外键、索引、分区、物化视图 |
 | `load/` | 全量装载脚本与行数校验 |
-| `queries/` | B01–B14 SQL；S01–S03 可选 |
+| `queries/` | 核心对比集 SQL；关系型特色集 B12–B14 |
 | `optimization/` | 优化前后 SQL 与 `EXPLAIN ANALYZE` |
 | `quality/` | `quality_report.json` 与检查说明 |
 | `adapter.py` | 适配器入口 |
