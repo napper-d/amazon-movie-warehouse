@@ -61,7 +61,19 @@ python scripts/make_sample.py
 python scripts/generate_golden.py
 ```
 
-4. 启动前端查询页 Demo：
+4. 跑通 B01 最小闭环：
+
+```bash
+python bench/runner.py \
+  --query B01 \
+  --engine sqlite-reference \
+  --adapter bench/reference_adapter.py \
+  --db data/sample.sqlite \
+  --dataset-version 20261202-sample \
+  --golden bench/catalog/golden/B01.json
+```
+
+5. 启动前端查询页 Demo：
 
 ```bash
 cd ui
@@ -69,7 +81,7 @@ npm install
 npm run dev
 ```
 
-抽样库 `data/sample.sqlite` 与实体清单不提交；golden 与参考 SQL 提交。
+抽样库 `data/sample.sqlite` 与实体清单不提交；golden 与参考 SQL 提交；`bench/results/` 当前默认忽略，最终全量结果是否入库再决定。
 
 ## 约定
 
@@ -88,3 +100,4 @@ npm run dev
 - `docs/05_数据治理.md`
 - `docs/06_报告与PPT/`
 - `docs/07_任务与协作.md`
+- `docs/08_组员启动与前置工作.md`

@@ -45,6 +45,7 @@ def serve(adapter: Adapter, stdin=None, stdout=None, stderr=None) -> None:
                     "ok": True,
                     "query_id": query_id,
                     "engine": adapter.engine,
+                    "engine_version": getattr(adapter, "engine_version", ""),
                     "rows": rows,
                     "row_count": len(rows),
                     "engine_ms": round(elapsed, 3),
@@ -56,6 +57,7 @@ def serve(adapter: Adapter, stdin=None, stdout=None, stderr=None) -> None:
                     "ok": False,
                     "query_id": query_id,
                     "engine": adapter.engine,
+                    "engine_version": getattr(adapter, "engine_version", ""),
                     "error": {"code": "QUERY_FAILED", "message": str(exc)},
                 }
             stdout.write(json.dumps(response, ensure_ascii=False) + "\n")

@@ -24,3 +24,5 @@ python scripts/generate_golden.py
 python scripts/make_sample.py --source /path/to/电影数据交付包.sqlite
 python scripts/generate_golden.py --db data/sample.sqlite
 ```
+
+抽样 golden 的 `dataset_version` 使用 `<源版本>-sample`，并记录 `source_dataset_version`、`dataset_scope` 与 `source_db`。

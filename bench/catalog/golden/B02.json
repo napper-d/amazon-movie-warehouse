@@ -1,6 +1,9 @@
 {
   "query_id": "B02",
-  "dataset_version": "20261202",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
   "params": {
     "year_from": 1900,
     "year_to": 2030

@@ -14,128 +14,25 @@ B03 会同时生成默认 month 版本与 quarter 版本。
 from __future__ import annotations
 
 import argparse
-import ast
 import json
 import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
 
-from config import get_path
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from bench.catalog import default_params, load_catalog  # noqa: E402
+from scripts.config import get_path  # noqa: E402
+
 DEFAULT_DB = REPO_ROOT / "data" / "sample.sqlite"
 DEFAULT_CATALOG = REPO_ROOT / "bench" / "catalog" / "queries.yaml"
 DEFAULT_QUERIES = ["B01", "B02", "B03", "B04"]
 
 
-def split_top_level(text: str) -> list[str]:
-    parts: list[str] = []
-    buffer: list[str] = []
-    depth = 0
-    quote: str | None = None
-    for char in text:
-        if quote:
-            buffer.append(char)
-            if char == quote:
-                quote = None
-            continue
-        if char in ("'", '"'):
-            quote = char
-            buffer.append(char)
-        elif char in "[{(":
-            depth += 1
-            buffer.append(char)
-        elif char in "]})":
-            depth -= 1
-            buffer.append(char)
-        elif char == "," and depth == 0:
-            parts.append("".join(buffer).strip())
-            buffer = []
-        else:
-            buffer.append(char)
-    if buffer or text.strip():
-        parts.append("".join(buffer).strip())
-    return [part for part in parts if part]
-
-
-def parse_scalar(value: str) -> Any:
-    value = value.strip()
-    if not value:
-        return None
-    if value.startswith("[") and value.endswith("]"):
-        inner = value[1:-1].strip()
-        return [parse_scalar(item) for item in split_top_level(inner)] if inner else []
-    if value.startswith("{") and value.endswith("}"):
-        result: dict[str, Any] = {}
-        for item in split_top_level(value[1:-1]):
-            key, _, raw = item.partition(":")
-            result[key.strip()] = parse_scalar(raw)
-        return result
-    if (value.startswith('"') and value.endswith('"')) or (
-        value.startswith("'") and value.endswith("'")
-    ):
-        try:
-            return ast.literal_eval(value)
-        except (SyntaxError, ValueError):
-            return value[1:-1]
-    lowered = value.lower()
-    if lowered in {"true", "false"}:
-        return lowered == "true"
-    if lowered in {"null", "none", "~"}:
-        return None
-    try:
-        return int(value)
-    except ValueError:
-        pass
-    try:
-        return float(value)
-    except ValueError:
-        return value
-
-
-def load_catalog(path: Path) -> list[dict[str, Any]]:
-    """解析本项目使用的简单 YAML 子集，避免额外依赖 PyYAML。"""
-    entries: list[dict[str, Any]] = []
-    current: dict[str, Any] | None = None
-    in_params = False
-
-    for raw in path.read_text(encoding="utf-8").splitlines():
-        if not raw.strip() or raw.lstrip().startswith("#"):
-            continue
-        if raw.startswith("- id:"):
-            if current is not None:
-                entries.append(current)
-            current = {
-                "id": raw.split(":", 1)[1].strip(),
-                "params": {},
-                "output": [],
-            }
-            in_params = False
-            continue
-        if current is None:
-            continue
-
-        indent = len(raw) - len(raw.lstrip(" "))
-        line = raw.strip()
-        if indent == 2:
-            key, _, value = line.partition(":")
-            key = key.strip()
-            if key == "params":
-                in_params = True
-            else:
-                in_params = False
-                current[key] = parse_scalar(value)
-        elif indent == 4 and in_params:
-            key, _, value = line.partition(":")
-            current["params"][key.strip()] = parse_scalar(value)
-
-    if current is not None:
-        entries.append(current)
-    return entries
-
-
-def dataset_version() -> str:
+def source_dataset_version() -> str:
     for name in ("manifest.json", "manifest.example.json"):
         path = REPO_ROOT / "data" / name
         if path.exists():
@@ -145,7 +42,19 @@ def dataset_version() -> str:
                 ]
             except (KeyError, json.JSONDecodeError):
                 pass
-    return "sample"
+    return "unknown"
+
+
+def display_path(path: Path) -> str:
+    """golden 中只记录仓库内相对路径，避免泄露本机目录。"""
+    try:
+        return path.resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return path.name
+
+
+def golden_dataset_version() -> str:
+    return f"{source_dataset_version()}-sample"
 
 
 def run_query(
@@ -165,10 +74,14 @@ def write_golden(
     params: dict[str, Any],
     columns: list[str],
     rows: list[dict[str, Any]],
+    db_path: Path,
 ) -> None:
     payload = {
         "query_id": query_id,
-        "dataset_version": dataset_version(),
+        "dataset_version": golden_dataset_version(),
+        "source_dataset_version": source_dataset_version(),
+        "dataset_scope": "sample",
+        "source_db": display_path(db_path),
         "params": params,
         "columns": columns,
         "row_count": len(rows),
@@ -227,11 +140,7 @@ def main() -> int:
                 return 1
 
             sql = (catalog_dir / reference).read_text(encoding="utf-8")
-            defaults = {
-                key: value["default"]
-                for key, value in entry.get("params", {}).items()
-                if isinstance(value, dict) and "default" in value
-            }
+            defaults = default_params(entry)
 
             variants = [(golden, defaults)]
             if query_id == "B03" and entry.get("golden_quarter"):
@@ -242,7 +151,7 @@ def main() -> int:
             for golden_path, params in variants:
                 columns, rows = run_query(connection, sql, params)
                 output = catalog_dir / golden_path
-                write_golden(output, query_id, params, columns, rows)
+                write_golden(output, query_id, params, columns, rows, db_path)
                 print(
                     f"{query_id} {params} -> {output} "
                     f"({len(rows)} rows)"
