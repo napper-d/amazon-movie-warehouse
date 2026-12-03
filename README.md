@@ -44,7 +44,7 @@ Copy-Item .env.example .env
 命令行参数 > 环境变量 > 仓库内默认值
 ```
 
-`.env` 已被 `.gitignore` 忽略；数据包、抽样库和实体清单也不提交。
+`.env` 已被 `.gitignore` 忽略；数据包、抽样库和实体清单也不提交。下载地址、压缩包哈希与校验步骤见 `data/DOWNLOAD.md`。
 
 ## 快速开始
 
