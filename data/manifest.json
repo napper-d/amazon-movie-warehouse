@@ -1,0 +1,26 @@
+{
+  "dataset_version": "20261202",
+  "file": "电影数据交付包.sqlite",
+  "bytes": 2400796672,
+  "sha256": "9deb675a6f3d0bb60caf8b21e43f49e30ef87fae182e671b0ff38613e8f30414",
+  "generated_at": "2026-12-02T03:46:16Z",
+  "verified_at": "2026-12-03T15:18:17.872900+00:00",
+  "source_versions": {
+    "product_classification": "v8_20261130",
+    "movie_graph": "v8_20261201",
+    "review_clean": "v2_full"
+  },
+  "counts": {
+    "product": 253059,
+    "review": 1916021,
+    "entity": 109402,
+    "entity_product": 160584,
+    "genre_dim": 27,
+    "product_genre": 235868,
+    "entity_genre": 140479,
+    "person": 226220,
+    "person_alias": 231643,
+    "entity_person": 583641
+  },
+  "notes": "2026-12-02 打包后执行过 ANALYZE（sqlite_stat1），10 张表行数未变；交付包只读，禁止再次执行 ANALYZE、VACUUM、CREATE INDEX 等写操作。"
+}

@@ -3,6 +3,7 @@
 | 脚本 | 用途 |
 | --- | --- |
 | `config.py` | 读取 `.env` 与环境变量，统一解析路径 |
+| `verify_package.py` | 校验交付包大小、SHA-256、quick_check 与行数 |
 | `make_sample.py` | 生成抽样库与抽样实体清单 |
 | `generate_golden.py` | 在抽样库上执行参考 SQL，生成 B01–B04 的 golden |
 | `validate_counts.py` | 对照 manifest 校验行数 |
@@ -14,9 +15,12 @@
 
 ```bash
 cp .env.example .env
+python scripts/verify_package.py
 python scripts/make_sample.py
 python scripts/generate_golden.py
 ```
+
+`make_sample.py` 只读挂载交付包，并且只对目标抽样库执行 `ANALYZE main`；交付包本身不会被写入。
 
 `make_sample.py` 可显式覆盖路径：
 

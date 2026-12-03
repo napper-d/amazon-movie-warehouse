@@ -126,6 +126,7 @@ def main() -> int:
         f"{db_path.as_uri()}?mode=ro",
         uri=True,
     )
+    connection.execute("PRAGMA query_only=ON")
 
     try:
         for query_id in args.queries:

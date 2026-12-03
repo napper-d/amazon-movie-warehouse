@@ -83,7 +83,9 @@ def parse_args() -> argparse.Namespace:
 
 def connect_readonly(path: Path) -> sqlite3.Connection:
     uri = f"{path.resolve().as_uri()}?mode=ro"
-    return sqlite3.connect(uri, uri=True)
+    connection = sqlite3.connect(uri, uri=True)
+    connection.execute("PRAGMA query_only=ON")
+    return connection
 
 
 def select_entities(
@@ -165,7 +167,11 @@ def copy_selected_data(
         [(entity_id,) for entity_id in selected_entities],
     )
 
-    target.execute("ATTACH DATABASE ? AS src", (str(source_path),))
+    # 只读挂载源库，避免任何写操作落回交付包。
+    target.execute(
+        "ATTACH DATABASE ? AS src",
+        (f"{source_path.as_uri()}?mode=ro",),
+    )
 
     statements = [
         "INSERT INTO main.entity SELECT * FROM src.entity "
@@ -266,7 +272,8 @@ def main() -> int:
         output_path.unlink()
 
     source = connect_readonly(source_path)
-    target = sqlite3.connect(output_path)
+    # 以 URI 打开目标库，使 ATTACH 也按 URI 解释，从而能只读挂载源库。
+    target = sqlite3.connect(f"{output_path.as_uri()}?mode=rwc", uri=True)
     target.execute("PRAGMA journal_mode=OFF")
     target.execute("PRAGMA synchronous=OFF")
     target.execute("PRAGMA temp_store=MEMORY")
@@ -284,7 +291,8 @@ def main() -> int:
             rng,
         )
         create_indexes(source, target)
-        target.execute("ANALYZE")
+        # 只分析目标库；裸 ANALYZE 会分析所有 ATTACH 的库，包括只读源库。
+        target.execute("ANALYZE main")
         target.commit()
 
         entities_csv.parent.mkdir(parents=True, exist_ok=True)
