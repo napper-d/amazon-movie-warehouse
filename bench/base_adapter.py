@@ -25,10 +25,23 @@ class Adapter:
         """释放连接。"""
 
 
+def _configure_utf8(stream) -> None:
+    """确保 JSON Lines 与日志按 UTF-8 输出，避免 Windows 默认代码页乱码。"""
+    reconfigure = getattr(stream, "reconfigure", None)
+    if reconfigure is None:
+        return
+    try:
+        reconfigure(encoding="utf-8")
+    except (OSError, ValueError):
+        pass
+
+
 def serve(adapter: Adapter, stdin=None, stdout=None, stderr=None) -> None:
     stdin = stdin or sys.stdin
     stdout = stdout or sys.stdout
     stderr = stderr or sys.stderr
+    _configure_utf8(stdout)
+    _configure_utf8(stderr)
     adapter.connect()
     try:
         for line in stdin:

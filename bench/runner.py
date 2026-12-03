@@ -70,7 +70,9 @@ class AdapterProcess:
             stderr=subprocess.PIPE,
             text=True,
             encoding="utf-8",
+            errors="replace",
             bufsize=1,
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
         )
         threading.Thread(target=self._read_stdout, daemon=True).start()
         threading.Thread(target=self._read_stderr, daemon=True).start()
