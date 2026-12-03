@@ -1,10 +1,12 @@
 # 查询目录（机器可读）。参数、输出列与口径见 docs/02_查询目录.md。
+# tier: core=三库必做；coverage=stores 列出的库必做；showcase=图库展示。
 # 当前 B01–B04 已补全参数、输出与 golden；B05–B14、S01–S03 待补。
 
 - id: B01
   category: time
   title: 年度电影数
-  benchmark: true
+  tier: core
+  stores: [relational, distributed, graph]
   params:
     year_from: {type: int, default: 1900}
     year_to: {type: int, default: 2030}
@@ -16,7 +18,8 @@
 - id: B02
   category: time
   title: 年度评论量与均分
-  benchmark: true
+  tier: core
+  stores: [relational, distributed, graph]
   params:
     year_from: {type: int, default: 1900}
     year_to: {type: int, default: 2030}
@@ -28,7 +31,8 @@
 - id: B03
   category: time
   title: 月度/季度评论量
-  benchmark: true
+  tier: coverage
+  stores: [distributed]
   params:
     year: {type: int, default: 2010}
     granularity: {type: string, default: month, enum: [month, quarter]}
@@ -41,7 +45,8 @@
 - id: B04
   category: time
   title: 周几评论量
-  benchmark: true
+  tier: coverage
+  stores: [distributed]
   params:
     year_from: {type: int, default: 1900}
     year_to: {type: int, default: 2030}
@@ -53,78 +58,91 @@
 - id: B05
   category: title
   title: 片名检索与版本数
-  benchmark: true
+  tier: core
+  stores: [relational, distributed, graph]
   reference: reference/B05.sql
   golden: golden/B05.json
 - id: B06
   category: director
   title: 导演作品数
-  benchmark: true
+  tier: core
+  stores: [relational, distributed, graph]
   reference: reference/B06.sql
   golden: golden/B06.json
 - id: B07
   category: actor
   title: 演员作品数
-  benchmark: true
+  tier: core
+  stores: [relational, distributed, graph]
   reference: reference/B07.sql
   golden: golden/B07.json
 - id: B08
   category: genre
   title: 类型电影数
-  benchmark: true
+  tier: core
+  stores: [relational, distributed, graph]
   reference: reference/B08.sql
   golden: golden/B08.json
 - id: B09
   category: relation
   title: 演员—演员合作 TopN
-  benchmark: true
+  tier: core
+  stores: [relational, distributed, graph]
   reference: reference/B09.sql
   golden: golden/B09.json
 - id: B10
   category: relation
   title: 导演—演员合作 TopN
-  benchmark: true
+  tier: coverage
+  stores: [graph]
   reference: reference/B10.sql
   golden: golden/B10.json
 - id: B11
   category: rating
   title: 高分电影 TopN
-  benchmark: true
+  tier: core
+  stores: [relational, distributed, graph]
   reference: reference/B11.sql
   golden: golden/B11.json
 - id: B12
   category: combo
   title: 类型 + 年代统计
-  benchmark: true
+  tier: coverage
+  stores: [relational]
   reference: reference/B12.sql
   golden: golden/B12.json
 - id: B13
   category: lineage
   title: 非电影数据量
-  benchmark: true
+  tier: coverage
+  stores: [relational]
   reference: reference/B13.sql
   golden: golden/B13.json
 - id: B14
   category: lineage
   title: 哈利波特系列溯源
-  benchmark: true
+  tier: coverage
+  stores: [relational]
   reference: reference/B14.sql
   golden: golden/B14.json
 - id: S01
   category: showcase
   title: 实体全景
-  benchmark: false
+  tier: showcase
+  stores: [graph]
   reference: reference/S01.sql
   golden: golden/S01.json
 - id: S02
   category: showcase
   title: 类型内演员组合
-  benchmark: false
+  tier: showcase
+  stores: [graph]
   reference: reference/S02.sql
   golden: golden/S02.json
 - id: S03
   category: showcase
   title: 正面评价占比
-  benchmark: false
+  tier: showcase
+  stores: [graph]
   reference: reference/S03.sql
   golden: golden/S03.json
