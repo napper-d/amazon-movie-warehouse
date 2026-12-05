@@ -129,6 +129,8 @@ def default_params(entry: dict[str, Any]) -> dict[str, Any]:
 
 
 def _coerce_value(query_id: str, name: str, spec: dict[str, Any], value: Any) -> Any:
+    if value is None:
+        return None
     kind = spec.get("type")
     try:
         if kind == "int":
