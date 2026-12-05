@@ -1,0 +1,163 @@
+{
+  "query_id": "S03",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {
+    "genre_id": null,
+    "year_from": 1900,
+    "year_to": 2030,
+    "top_n": 20
+  },
+  "columns": [
+    "entity_id",
+    "display_title",
+    "review_count",
+    "positive_count",
+    "positive_ratio"
+  ],
+  "row_count": 20,
+  "rows": [
+    {
+      "entity_id": "EB00004XMV9",
+      "display_title": "Friendly Persuasion (DVD)",
+      "review_count": 113,
+      "positive_count": 113,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E6301976894",
+      "display_title": "The Russians Are Coming, The Russians Are Coming VHS",
+      "review_count": 85,
+      "positive_count": 85,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E6304029284",
+      "display_title": "The Three Lives of Thomasina",
+      "review_count": 48,
+      "positive_count": 48,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB00067REYM",
+      "display_title": "Wee Sing Together",
+      "review_count": 42,
+      "positive_count": 42,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E6301967682",
+      "display_title": "Boys Town (DVD)",
+      "review_count": 40,
+      "positive_count": 40,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E6304006063",
+      "display_title": "The Secret of Santa Vittoria [DVD]",
+      "review_count": 36,
+      "positive_count": 36,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB00004CYSL",
+      "display_title": "It [VHS]",
+      "review_count": 29,
+      "positive_count": 29,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E6301978765",
+      "display_title": "3 Godfathers (DVD) (Commemorative Amaray)",
+      "review_count": 28,
+      "positive_count": 28,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E0780620496",
+      "display_title": "For Roseanna [VHS]",
+      "review_count": 24,
+      "positive_count": 24,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E6305131104",
+      "display_title": "Man With The Movie Camera (Enhanced) (1929)",
+      "review_count": 24,
+      "positive_count": 24,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB00005KHLO",
+      "display_title": "(Bible) Salesman",
+      "review_count": 24,
+      "positive_count": 24,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB00007CVS4",
+      "display_title": "Trouble in Paradise (The Criterion Collection) [DVD]",
+      "review_count": 24,
+      "positive_count": 24,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB000FL7CAA",
+      "display_title": "Veronica Mars - The Complete First Two Seasons",
+      "review_count": 24,
+      "positive_count": 24,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB004D9ADD8",
+      "display_title": "Bachelor Mother",
+      "review_count": 24,
+      "positive_count": 24,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E6304819358",
+      "display_title": "Hollywood Classics Collectors Edition - College [VHS]",
+      "review_count": 23,
+      "positive_count": 23,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB00005JNGA",
+      "display_title": "The King of Kings (The Criterion Collection) [DVD]",
+      "review_count": 22,
+      "positive_count": 22,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "E6302247004",
+      "display_title": "Man Facing Southeast [VHS]",
+      "review_count": 21,
+      "positive_count": 21,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB00005YRTB",
+      "display_title": "A Vow To Cherish",
+      "review_count": 20,
+      "positive_count": 20,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB00008Z44E",
+      "display_title": "The Desperate Hours [DVD]",
+      "review_count": 20,
+      "positive_count": 20,
+      "positive_ratio": 1.0
+    },
+    {
+      "entity_id": "EB000EXDRVM",
+      "display_title": "Deadwood - The Complete First Two Seasons",
+      "review_count": 19,
+      "positive_count": 19,
+      "positive_ratio": 1.0
+    }
+  ]
+}

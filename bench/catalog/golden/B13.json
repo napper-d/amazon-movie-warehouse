@@ -1,0 +1,51 @@
+{
+  "query_id": "B13",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {},
+  "columns": [
+    "v8_class",
+    "product_count",
+    "share"
+  ],
+  "row_count": 7,
+  "rows": [
+    {
+      "v8_class": "movie",
+      "product_count": 9628,
+      "share": 0.9413
+    },
+    {
+      "v8_class": "collection",
+      "product_count": 100,
+      "share": 0.0098
+    },
+    {
+      "v8_class": "concert_or_other",
+      "product_count": 100,
+      "share": 0.0098
+    },
+    {
+      "v8_class": "non_movie",
+      "product_count": 100,
+      "share": 0.0098
+    },
+    {
+      "v8_class": "not_applicable",
+      "product_count": 100,
+      "share": 0.0098
+    },
+    {
+      "v8_class": "series",
+      "product_count": 100,
+      "share": 0.0098
+    },
+    {
+      "v8_class": "uncertain",
+      "product_count": 100,
+      "share": 0.0098
+    }
+  ]
+}

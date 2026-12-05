@@ -1,0 +1,162 @@
+{
+  "query_id": "B10",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {
+    "min_collaborations": 2,
+    "top_n": 20,
+    "strict": true
+  },
+  "columns": [
+    "director_id",
+    "director_name",
+    "actor_id",
+    "actor_name",
+    "collaboration_count"
+  ],
+  "row_count": 20,
+  "rows": [
+    {
+      "director_id": "nm0000428",
+      "director_name": "D.W. Griffith",
+      "actor_id": "nm0001273",
+      "actor_name": "Lillian Gish",
+      "collaboration_count": 8
+    },
+    {
+      "director_id": "nm0437356",
+      "director_name": "Joseph Kane",
+      "actor_id": "nm0001678",
+      "actor_name": "Roy Rogers",
+      "collaboration_count": 7
+    },
+    {
+      "director_id": "nm0627864",
+      "director_name": "Sam Newfield",
+      "actor_id": "nm0011389",
+      "actor_name": "Ted Adams",
+      "collaboration_count": 7
+    },
+    {
+      "director_id": "nm0000122",
+      "director_name": "Charles Chaplin",
+      "actor_id": "nm0074788",
+      "actor_name": "Henry Bergman",
+      "collaboration_count": 6
+    },
+    {
+      "director_id": "nm0000428",
+      "director_name": "D.W. Griffith",
+      "actor_id": "nm0115524",
+      "actor_name": "Kate Bruce",
+      "collaboration_count": 6
+    },
+    {
+      "director_id": "nm0437356",
+      "director_name": "Joseph Kane",
+      "actor_id": "nm0371025",
+      "actor_name": "George 'Gabby' Hayes",
+      "collaboration_count": 6
+    },
+    {
+      "director_id": "nm0627864",
+      "director_name": "Sam Newfield",
+      "actor_id": "nm0454559",
+      "actor_name": "Charles King",
+      "collaboration_count": 6
+    },
+    {
+      "director_id": "nm0781292",
+      "director_name": "Edward Sedgwick",
+      "actor_id": "nm0112395",
+      "actor_name": "Edward Brophy",
+      "collaboration_count": 6
+    },
+    {
+      "director_id": "nm0936823",
+      "director_name": "William Witney",
+      "actor_id": "nm0001678",
+      "actor_name": "Roy Rogers",
+      "collaboration_count": 6
+    },
+    {
+      "director_id": "nm0936823",
+      "director_name": "William Witney",
+      "actor_id": "nm1022326",
+      "actor_name": "Trigger",
+      "collaboration_count": 6
+    },
+    {
+      "director_id": "nm0000041",
+      "director_name": "Akira Kurosawa",
+      "actor_id": "nm0001536",
+      "actor_name": "Toshirō Mifune",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0000041",
+      "director_name": "Akira Kurosawa",
+      "actor_id": "nm0793766",
+      "actor_name": "Takashi Shimura",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0000406",
+      "director_name": "John Ford",
+      "actor_id": "nm0000078",
+      "actor_name": "John Wayne",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0000428",
+      "director_name": "D.W. Griffith",
+      "actor_id": "nm0366008",
+      "actor_name": "Robert Harron",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0102908",
+      "director_name": "Robert N. Bradbury",
+      "actor_id": "nm0245429",
+      "actor_name": "Earl Dwire",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0102908",
+      "director_name": "Robert N. Bradbury",
+      "actor_id": "nm0371025",
+      "actor_name": "George 'Gabby' Hayes",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0102908",
+      "director_name": "Robert N. Bradbury",
+      "actor_id": "nm0824496",
+      "actor_name": "Bob Steele",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0347451",
+      "director_name": "Fred Guiol",
+      "actor_id": "nm0001316",
+      "actor_name": "Oliver Hardy",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0347451",
+      "director_name": "Fred Guiol",
+      "actor_id": "nm0491048",
+      "actor_name": "Stan Laurel",
+      "collaboration_count": 5
+    },
+    {
+      "director_id": "nm0627864",
+      "director_name": "Sam Newfield",
+      "actor_id": "nm0003706",
+      "actor_name": "Tim McCoy",
+      "collaboration_count": 5
+    }
+  ]
+}
