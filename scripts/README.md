@@ -33,17 +33,23 @@ python scripts/generate_golden.py --db data/sample.sqlite
 
 ## 行数校验
 
-各库装载完成后输出 `warehouse/<store>/quality/counts.json`：
+各库装载完成后输出 `warehouse/<store>/quality/counts.json`，模板见
+`warehouse/<store>/quality/counts.example.json`：
 
 ```json
 {
-  "product": 253059,
-  "review": 1916021,
-  "entity": 109402
+  "engine": "relational",
+  "dataset_version": "20261202",
+  "tables": {
+    "product": 253059,
+    "review": 1916021,
+    "entity": 109402
+  }
 }
 ```
 
-也可以直接使用 `quality_report.json` 的 `tables` 结构（读取每张表的 `rows`）。
+也可以直接使用 `quality_report.json` 的 `tables` 结构（读取每张表的 `rows`），模板见
+`warehouse/<store>/quality/quality_report.example.json`。字段与检查项见 `docs/05_数据治理.md`。
 然后运行：
 
 ```bash
