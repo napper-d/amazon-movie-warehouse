@@ -5,7 +5,7 @@
 | `config.py` | 读取 `.env` 与环境变量，统一解析路径 |
 | `verify_package.py` | 校验交付包大小、SHA-256、quick_check 与行数 |
 | `make_sample.py` | 生成抽样库与抽样实体清单 |
-| `generate_golden.py` | 在抽样库上执行参考 SQL，生成 B01–B05 的 golden |
+| `generate_golden.py` | 在抽样库上执行参考 SQL，生成 B01–B11 的 golden |
 | `validate_counts.py` | 对照 manifest 校验各库装载行数 |
 | `package_submission.py` | 生成提交包 |
 

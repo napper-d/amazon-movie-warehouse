@@ -4,7 +4,7 @@
 
 - 文件格式：查询 ID、数据集版本、参数、列名、行数与 rows。
 - 抽样 golden 使用 `dataset_version: <源版本>-sample`，并记录 `source_dataset_version`、`dataset_scope: sample`、`source_db`。
-- B01–B05 默认参数见 `../queries.yaml`。
+- B01–B11 默认参数见 `../queries.yaml`。
 - B03 同时保留 `B03.json`（month）与 `B03.quarter.json`（quarter）。
 - golden 只用于语义校验；全量基准结果由 runner 写入 `bench/results/`。
 
