@@ -1,0 +1,162 @@
+{
+  "query_id": "B11",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {
+    "min_reviews": 5,
+    "min_rating": 4.0,
+    "top_n": 20
+  },
+  "columns": [
+    "entity_id",
+    "display_title",
+    "year",
+    "review_count",
+    "avg_rating"
+  ],
+  "row_count": 20,
+  "rows": [
+    {
+      "entity_id": "E079289944X",
+      "display_title": "Madhouse [VHS]",
+      "year": 1990,
+      "review_count": 14,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB000O7863W",
+      "display_title": "Joe Rogan Live",
+      "year": 2006,
+      "review_count": 12,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "E6305132429",
+      "display_title": "Henry Fonda's Clarence Darrow",
+      "year": 1974,
+      "review_count": 10,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB004H0M32M",
+      "display_title": "The World, The Flesh And The Devil [Remaster]",
+      "year": 1959,
+      "review_count": 9,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "E630018191X",
+      "display_title": "Buck Privates [Blu-ray]",
+      "year": 1941,
+      "review_count": 8,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB0002VGS08",
+      "display_title": "Rice Girl [DVD]",
+      "year": 2014,
+      "review_count": 8,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB000HC2LIU",
+      "display_title": "A Time To Remember (2003)",
+      "year": 2003,
+      "review_count": 8,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "E6302004500",
+      "display_title": "Don Juan (Silent)",
+      "year": 1926,
+      "review_count": 7,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB00004Z4VE",
+      "display_title": "Destiny",
+      "year": 1921,
+      "review_count": 7,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB001PB5Q8E",
+      "display_title": "Road of Hope: The Spiritual Journey of Cardinal Nguyen Van Thuan",
+      "year": 2009,
+      "review_count": 7,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB001T4Y1II",
+      "display_title": "Autistic-Like: Graham's Story",
+      "year": 2008,
+      "review_count": 7,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "E6302004470",
+      "display_title": "Cameraman [VHS]",
+      "year": 1928,
+      "review_count": 6,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "E6302478588",
+      "display_title": "They Shall Have Music 1939",
+      "year": 1939,
+      "review_count": 6,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "E6304542593",
+      "display_title": "Free Energy:the Race to Zero Point [VHS]",
+      "year": 1997,
+      "review_count": 6,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB0000064NB",
+      "display_title": "Sons of the Desert [VHS]",
+      "year": 1933,
+      "review_count": 6,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB0000AGVOE",
+      "display_title": "The Man From U.N.C.L.E [Region 2 Import - Non USA Format]",
+      "year": 2015,
+      "review_count": 6,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB004S801XG",
+      "display_title": "People on Sunday (The Criterion Collection) [Blu-ray]",
+      "year": 1930,
+      "review_count": 6,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "EB006LQFIWC",
+      "display_title": "Shooting Robert King",
+      "year": 2008,
+      "review_count": 6,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "E0767010434",
+      "display_title": "Testament of Youth",
+      "year": 2014,
+      "review_count": 5,
+      "avg_rating": 5.0
+    },
+    {
+      "entity_id": "E6303827942",
+      "display_title": "Apollo 13: To the Edge and Back [VHS]",
+      "year": 1994,
+      "review_count": 5,
+      "avg_rating": 5.0
+    }
+  ]
+}
