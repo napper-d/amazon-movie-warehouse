@@ -1,0 +1,486 @@
+{
+  "version": "20261202",
+  "manifest_sha256": "0e4f3ebfcb4b70a4d6e4138455216593498c859195aecfd26fda10d1f96515db",
+  "checked_at": "2026-12-09T00:10:36.331273+08:00",
+  "graph_checks": 11,
+  "coverage": {
+    "isolated_by_label": {
+      "Product": 34206
+    },
+    "isolated_product_by_class": {
+      "collection": 903,
+      "concert_or_other": 1401,
+      "non_movie": 5847,
+      "not_applicable": 23698,
+      "series": 1577,
+      "uncertain": 780
+    },
+    "missing_product_title": 40477,
+    "no_review_entities": 29520,
+    "pair_keys": 118323
+  },
+  "regression": {
+    "sample": 15,
+    "full": 17
+  },
+  "once_matches": {
+    "sample": 12,
+    "full": 8
+  },
+  "optimization_trials": 4,
+  "sample_cases": 16,
+  "full_sql_matches": 12,
+  "checks": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0
+  },
+  "sample": {
+    "B01": {
+      "params": {
+        "year_from": 1900,
+        "year_to": 2030
+      },
+      "engine_ms": {
+        "median_ms": 10.089,
+        "min_ms": 9.051,
+        "max_ms": 10.742,
+        "rows": 120,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "559fcf8601144f9c100fcec8b935eac830f901370b44d31152e33d06f5c76f7b",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 10.424,
+        "min_ms": 9.392,
+        "max_ms": 11.219
+      }
+    },
+    "B02": {
+      "params": {
+        "year_from": 1900,
+        "year_to": 2030
+      },
+      "engine_ms": {
+        "median_ms": 45.242,
+        "min_ms": 40.451,
+        "max_ms": 47.79,
+        "rows": 15,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "a7057e95e55770ccac1e77e9fe22e3de6364ec0feefc561f330580c64a427f2e",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 45.568,
+        "min_ms": 40.724,
+        "max_ms": 48.087
+      }
+    },
+    "B05": {
+      "params": {
+        "keyword": "Harry",
+        "limit": 20
+      },
+      "engine_ms": {
+        "median_ms": 5.761,
+        "min_ms": 5.558,
+        "max_ms": 7.202,
+        "rows": 7,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "2f687b3c6d098472a206e29a6b948f4d1bbe6b1a0581a74b7cbff4c236569094",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 6.026,
+        "min_ms": 5.874,
+        "max_ms": 7.528
+      }
+    },
+    "B06": {
+      "params": {
+        "person_id": null,
+        "person_name": "Alfred Hitchcock",
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 3.551,
+        "min_ms": 3.052,
+        "max_ms": 3.648,
+        "rows": 1,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "c635563d28a0c273a1dc4dce4aaea9b6a63d4833582da53db7b56bcf77e2c8b7",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 3.752,
+        "min_ms": 3.209,
+        "max_ms": 3.88
+      }
+    },
+    "B07": {
+      "params": {
+        "person_id": null,
+        "person_name": "Charles King",
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 7.747,
+        "min_ms": 7.299,
+        "max_ms": 158.016,
+        "rows": 2,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "de16c6595f46678d3f8f22cadff8488e797aca369c835b6f3d3674841735f18d",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 8.11,
+        "min_ms": 7.677,
+        "max_ms": 158.356
+      }
+    },
+    "B08": {
+      "params": {
+        "genre_id": null,
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 16.3,
+        "min_ms": 13.602,
+        "max_ms": 37.253,
+        "rows": 25,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "7fd3dee8f1aed9dbcd168dce1a3ebfee2f3ed1c1054bb85fa06553631eea207c",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 16.6,
+        "min_ms": 13.931,
+        "max_ms": 37.606
+      }
+    },
+    "B09": {
+      "params": {
+        "min_collaborations": 2,
+        "top_n": 20,
+        "genre_id": null,
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 5.929,
+        "min_ms": 5.219,
+        "max_ms": 6.572,
+        "rows": 20,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "cd576783d27e2e57c2b5b3a850b42031877abf3ec11ce587e15881623d9dea4e",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 6.205,
+        "min_ms": 5.442,
+        "max_ms": 6.945
+      }
+    },
+    "B10": {
+      "params": {
+        "min_collaborations": 2,
+        "top_n": 20,
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 4.871,
+        "min_ms": 4.564,
+        "max_ms": 5.335,
+        "rows": 20,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "d013d2d1005bcf0ad37b59cdf985be26e41a539f2300a957b35413405b49dc7c",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 5.18,
+        "min_ms": 4.826,
+        "max_ms": 5.668
+      }
+    },
+    "B11": {
+      "params": {
+        "min_reviews": 5,
+        "min_rating": 4.0,
+        "top_n": 20
+      },
+      "engine_ms": {
+        "median_ms": 24.123,
+        "min_ms": 23.382,
+        "max_ms": 32.681,
+        "rows": 20,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "bcd747d718e81a29f285de24d7a4ba14c623567214c61535c4c44cccb456217d",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 24.41,
+        "min_ms": 23.672,
+        "max_ms": 32.988
+      }
+    },
+    "S01": {
+      "params": {
+        "entity_id": "EB000L212HC",
+        "tconst": null
+      },
+      "engine_ms": {
+        "median_ms": 2.937,
+        "min_ms": 2.861,
+        "max_ms": 4.644,
+        "rows": 1,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "2668e58f1e3a6a94b454cadd5b5352339299ab7b9edbd8cf54bad55753da05e3",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 3.162,
+        "min_ms": 3.03,
+        "max_ms": 4.899
+      }
+    },
+    "S02": {
+      "params": {
+        "genre_id": "G_DRAMA",
+        "top_n": 20,
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 293.414,
+        "min_ms": 281.409,
+        "max_ms": 301.092,
+        "rows": 20,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "84a7c6e81da8a91ea77a72633c247aacff7dc7c4f380d42ee18123041a3c2809",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 293.724,
+        "min_ms": 281.7,
+        "max_ms": 301.383
+      }
+    },
+    "S03": {
+      "params": {
+        "genre_id": null,
+        "year_from": 1900,
+        "year_to": 2030,
+        "top_n": 20
+      },
+      "engine_ms": {
+        "median_ms": 32.405,
+        "min_ms": 31.643,
+        "max_ms": 121.956,
+        "rows": 20,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "cc0b545e88eb4cf8e35883c9935bc0fd1d14d57109dd4cea24f6d6189a407646",
+        "golden_match": true
+      },
+      "wall_ms": {
+        "median_ms": 32.694,
+        "min_ms": 31.941,
+        "max_ms": 122.394
+      }
+    }
+  },
+  "full": {
+    "B01": {
+      "params": {
+        "year_from": 1900,
+        "year_to": 2030
+      },
+      "engine_ms": {
+        "median_ms": 13.801,
+        "min_ms": 9.895,
+        "max_ms": 17.417,
+        "rows": 120,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "8cf709f0e5f5158b991a649f85dcc021eda893d0d7d2faf508a99539b38e5d87",
+        "golden_match": null
+      },
+      "wall_ms": {
+        "median_ms": 14.149,
+        "min_ms": 10.366,
+        "max_ms": 17.878
+      }
+    },
+    "B02": {
+      "params": {
+        "year_from": 1900,
+        "year_to": 2030
+      },
+      "engine_ms": {
+        "median_ms": 943.016,
+        "min_ms": 936.402,
+        "max_ms": 969.548,
+        "rows": 16,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "651bfa6f125c595c4697e0f78c98aeaada562eea452f11e230b879f3e8cbc210",
+        "golden_match": null
+      },
+      "wall_ms": {
+        "median_ms": 943.3,
+        "min_ms": 936.723,
+        "max_ms": 969.849
+      }
+    },
+    "B05": {
+      "params": {
+        "keyword": "Harry",
+        "limit": 20
+      },
+      "engine_ms": {
+        "median_ms": 7.395,
+        "min_ms": 7.121,
+        "max_ms": 9.293,
+        "rows": 20,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "f5e7e2a8944f0ca66293584ee92d7e3c81da7fb22e49d756433dc8a592f2cb3c",
+        "golden_match": null
+      },
+      "wall_ms": {
+        "median_ms": 7.727,
+        "min_ms": 7.419,
+        "max_ms": 9.745
+      }
+    },
+    "B06": {
+      "params": {
+        "person_id": null,
+        "person_name": "Alfred Hitchcock",
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 5.093,
+        "min_ms": 3.314,
+        "max_ms": 5.795,
+        "rows": 1,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "2ae6eb10f5f74cf3cbc7057b6a2305ca6c6c24c9dea1bc28044155c502622b69",
+        "golden_match": null
+      },
+      "wall_ms": {
+        "median_ms": 5.326,
+        "min_ms": 3.492,
+        "max_ms": 6.071
+      }
+    },
+    "B07": {
+      "params": {
+        "person_id": null,
+        "person_name": "Charles King",
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 4.603,
+        "min_ms": 3.798,
+        "max_ms": 4.719,
+        "rows": 4,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "749c479a9f7af09843537f0831427ab47b3f18e85207901f8cc7944bbcd1bdd8",
+        "golden_match": null
+      },
+      "wall_ms": {
+        "median_ms": 4.837,
+        "min_ms": 4.025,
+        "max_ms": 4.953
+      }
+    },
+    "B08": {
+      "params": {
+        "genre_id": null,
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 102.612,
+        "min_ms": 100.344,
+        "max_ms": 108.129,
+        "rows": 27,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "47d022aff87e16cb3cf1385812e59483a3ff2a15951b752df626af249f26fdcf",
+        "golden_match": null
+      },
+      "wall_ms": {
+        "median_ms": 102.906,
+        "min_ms": 100.709,
+        "max_ms": 108.432
+      }
+    },
+    "B09": {
+      "params": {
+        "min_collaborations": 2,
+        "top_n": 20,
+        "genre_id": null,
+        "strict": true
+      },
+      "engine_ms": {
+        "median_ms": 221.752,
+        "min_ms": 214.377,
+        "max_ms": 227.944,
+        "rows": 20,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "196c96f9cb6402972232ac5596aa0c56bedaa08350cac04e947c946865ec1722",
+        "golden_match": null
+      },
+      "wall_ms": {
+        "median_ms": 222.01,
+        "min_ms": 214.655,
+        "max_ms": 228.218
+      }
+    },
+    "B11": {
+      "params": {
+        "min_reviews": 5,
+        "min_rating": 4.0,
+        "top_n": 20
+      },
+      "engine_ms": {
+        "median_ms": 495.517,
+        "min_ms": 489.922,
+        "max_ms": 521.46,
+        "rows": 20,
+        "status": "ok",
+        "consistent": true,
+        "result_hash": "95c20630b587ad7b195f9b22b01b7bec9c706c42e5f3699e52dc485b47bebe94",
+        "golden_match": null
+      },
+      "wall_ms": {
+        "median_ms": 495.851,
+        "min_ms": 490.242,
+        "max_ms": 521.924
+      }
+    }
+  },
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_count": 22,
+    "ram_gb": null,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.8",
+    "sqlite": "3.45.3"
+  },
+  "engine": "Neo4j/5.26.12",
+  "cache": "warm"
+}

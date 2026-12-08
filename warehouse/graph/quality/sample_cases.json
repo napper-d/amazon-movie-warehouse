@@ -1,0 +1,192 @@
+[
+  {
+    "query": "B01",
+    "params": {
+      "year_from": 2030,
+      "year_to": 2031
+    },
+    "rows": 0,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "ea6d797e2e2a8d5cf167d88dfef94a8a8555c0c6d0eaefbddbb4477b11b70fbe",
+    "sql_hash": "ea6d797e2e2a8d5cf167d88dfef94a8a8555c0c6d0eaefbddbb4477b11b70fbe"
+  },
+  {
+    "query": "B02",
+    "params": {
+      "year_from": 2008,
+      "year_to": 2008
+    },
+    "rows": 1,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "cc863afe6af536a45628cfdfbf2424b367cd488b066acded25abb90a10e7284c",
+    "sql_hash": "cc863afe6af536a45628cfdfbf2424b367cd488b066acded25abb90a10e7284c"
+  },
+  {
+    "query": "B05",
+    "params": {
+      "keyword": "hArRy",
+      "limit": 3
+    },
+    "rows": 3,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "5c5554120a197687f2933c152d3d1b84469ebe54c9255dcc22fa7b65628f968f",
+    "sql_hash": "5c5554120a197687f2933c152d3d1b84469ebe54c9255dcc22fa7b65628f968f"
+  },
+  {
+    "query": "B06",
+    "params": {
+      "person_name": "alfred hitchcock",
+      "strict": false
+    },
+    "rows": 1,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "c635563d28a0c273a1dc4dce4aaea9b6a63d4833582da53db7b56bcf77e2c8b7",
+    "sql_hash": "c635563d28a0c273a1dc4dce4aaea9b6a63d4833582da53db7b56bcf77e2c8b7"
+  },
+  {
+    "query": "B07",
+    "params": {
+      "person_id": "nm0000288",
+      "strict": false
+    },
+    "rows": 1,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "619a587bd512b2094d94fd25786fcaedf4bcdcdf43b07617140dda4f9dbbb588",
+    "sql_hash": "619a587bd512b2094d94fd25786fcaedf4bcdcdf43b07617140dda4f9dbbb588"
+  },
+  {
+    "query": "B08",
+    "params": {
+      "strict": false,
+      "genre_id": "G_DRAMA"
+    },
+    "rows": 1,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "4067267b72a1f144a4e55f71684a1d4a20c99d78b80ec149de4c2ed68ca9787b",
+    "sql_hash": "4067267b72a1f144a4e55f71684a1d4a20c99d78b80ec149de4c2ed68ca9787b"
+  },
+  {
+    "query": "B09",
+    "params": {
+      "genre_id": "G_DRAMA",
+      "strict": false
+    },
+    "rows": 20,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "b21c22e1d4d7fe6918a14bf3409fd85de7055c5e88b598e33245063008a8c04e",
+    "sql_hash": "b21c22e1d4d7fe6918a14bf3409fd85de7055c5e88b598e33245063008a8c04e"
+  },
+  {
+    "query": "B09",
+    "params": {
+      "min_collaborations": 1
+    },
+    "rows": 20,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "cd576783d27e2e57c2b5b3a850b42031877abf3ec11ce587e15881623d9dea4e",
+    "sql_hash": "cd576783d27e2e57c2b5b3a850b42031877abf3ec11ce587e15881623d9dea4e"
+  },
+  {
+    "query": "B09",
+    "params": {
+      "strict": false
+    },
+    "rows": 20,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "b97a81248427d6796eff55ef8672a4efa14d159e3e7bac3c383c83cb6a3b435d",
+    "sql_hash": "b97a81248427d6796eff55ef8672a4efa14d159e3e7bac3c383c83cb6a3b435d"
+  },
+  {
+    "query": "B10",
+    "params": {
+      "min_collaborations": 1,
+      "strict": false
+    },
+    "rows": 20,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "0d85a428b41e17d7d78353ad425ae1546b9097ffe2bbf82e7b4970012ff679a2",
+    "sql_hash": "0d85a428b41e17d7d78353ad425ae1546b9097ffe2bbf82e7b4970012ff679a2"
+  },
+  {
+    "query": "B10",
+    "params": {
+      "strict": false
+    },
+    "rows": 20,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "0d85a428b41e17d7d78353ad425ae1546b9097ffe2bbf82e7b4970012ff679a2",
+    "sql_hash": "0d85a428b41e17d7d78353ad425ae1546b9097ffe2bbf82e7b4970012ff679a2"
+  },
+  {
+    "query": "B11",
+    "params": {
+      "min_reviews": 10,
+      "min_rating": 4.5
+    },
+    "rows": 20,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "2131430dd5092098ca430207a2d1b50167caacfcaf4757b1c4e38127b8ed97e2",
+    "sql_hash": "2131430dd5092098ca430207a2d1b50167caacfcaf4757b1c4e38127b8ed97e2"
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": null,
+      "tconst": "tt0482571"
+    },
+    "rows": 1,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "2668e58f1e3a6a94b454cadd5b5352339299ab7b9edbd8cf54bad55753da05e3",
+    "sql_hash": "2668e58f1e3a6a94b454cadd5b5352339299ab7b9edbd8cf54bad55753da05e3"
+  },
+  {
+    "query": "S02",
+    "params": {
+      "genre_id": "G_ACTION_ADVENTURE",
+      "strict": false
+    },
+    "rows": 20,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "e6df3e1c3f8d08f2c48e8cf7dc5193610ac5430e1179b1f21cb506c94a531a33",
+    "sql_hash": "e6df3e1c3f8d08f2c48e8cf7dc5193610ac5430e1179b1f21cb506c94a531a33"
+  },
+  {
+    "query": "S02",
+    "params": {
+      "genre_id": "G_ACTION",
+      "strict": false
+    },
+    "rows": 0,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "240a80b958b907dd4cfbf8f3bcdb866116eba89e89520fcc1546db9043fc5d1c",
+    "sql_hash": "240a80b958b907dd4cfbf8f3bcdb866116eba89e89520fcc1546db9043fc5d1c"
+  },
+  {
+    "query": "S03",
+    "params": {
+      "genre_id": "G_DRAMA",
+      "year_from": 1990,
+      "year_to": 2010
+    },
+    "rows": 20,
+    "equal": true,
+    "ordered": true,
+    "graph_hash": "481ca257ebf8b64947b1622d83eb690d3158453b2691451754f6c832e619f930",
+    "sql_hash": "481ca257ebf8b64947b1622d83eb690d3158453b2691451754f6c832e619f930"
+  }
+]

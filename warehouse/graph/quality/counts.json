@@ -1,0 +1,17 @@
+{
+  "engine": "graph",
+  "dataset_version": "20261202",
+  "loaded_at": "2026-12-07T05:50:52.567Z",
+  "tables": {
+    "product": 253059,
+    "review": 1916021,
+    "entity": 109402,
+    "person": 226220,
+    "genre_dim": 27,
+    "person_alias": 231643,
+    "entity_product": 160584,
+    "entity_genre": 140479,
+    "product_genre": 235868,
+    "entity_person": 583641
+  }
+}
