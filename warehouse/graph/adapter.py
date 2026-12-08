@@ -31,6 +31,10 @@ from scripts.config import load_dotenv
 
 GRAPH = Path(__file__).resolve().parent
 CATALOG = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
+# Graph-only extension. Keep the shared S02 contract and golden unchanged.
+CATALOG["G03"] = {**CATALOG["S02"], "id": "G03", "title": "类型内三人演员组合",
+                  "output": ["person1_id", "person1_name", "person2_id", "person2_name",
+                             "person3_id", "person3_name", "entity_count", "review_count"]}
 QUERIES = {p.stem: p.read_text(encoding="utf-8") for p in (GRAPH / "queries").glob("*.cypher")}
 ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
 
