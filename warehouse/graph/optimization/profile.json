@@ -1,0 +1,719 @@
+{
+  "version": "20261202",
+  "manifest_sha256": "0e4f3ebfcb4b70a4d6e4138455216593498c859195aecfd26fda10d1f96515db",
+  "engine": "Neo4j/5.26.12",
+  "cache": "warm",
+  "concurrency": 1,
+  "warmup": 1,
+  "runs": 5,
+  "trials": {
+    "year": {
+      "params": {
+        "year_from": 2001,
+        "year_to": 2001
+      },
+      "rows": 1,
+      "result_hash": "2f6ef60835209a76969ed0c3fd44c86602df2c93a14d2d43c48d33a1c705691c",
+      "speedup": 4.19,
+      "before": {
+        "cypher": "MATCH (e:Entity) USING SCAN e:Entity\nWHERE $year_from <= e.year <= $year_to\nRETURN e.year AS year, count(*) AS entity_count ORDER BY year\n",
+        "times_ms": [
+          38.406,
+          32.495,
+          33.691,
+          33.418,
+          34.751
+        ],
+        "median_ms": 33.691,
+        "min_ms": 32.495,
+        "max_ms": 38.406,
+        "db_hits": 218805,
+        "plan": {
+          "operator": "ProduceResults@neo4j",
+          "details": "year, entity_count",
+          "rows": 1,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "Sort@neo4j",
+              "details": "year ASC",
+              "rows": 1,
+              "db_hits": 0,
+              "children": [
+                {
+                  "operator": "EagerAggregation@neo4j",
+                  "details": "cache[e.year] AS year, count(*) AS entity_count",
+                  "rows": 1,
+                  "db_hits": 0,
+                  "children": [
+                    {
+                      "operator": "Filter@neo4j",
+                      "details": "(cache[e.year] >= $year_from AND cache[e.year] <= $year_to)",
+                      "rows": 1267,
+                      "db_hits": 109402,
+                      "children": [
+                        {
+                          "operator": "NodeByLabelScan@neo4j",
+                          "details": "e:Entity",
+                          "rows": 109402,
+                          "db_hits": 109403,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "cypher": "MATCH (e:Entity)\nWHERE $year_from <= e.year <= $year_to\nRETURN e.year AS year, count(*) AS entity_count ORDER BY year\n",
+        "times_ms": [
+          8.436,
+          8.035,
+          6.805,
+          8.771,
+          7.441
+        ],
+        "median_ms": 8.035,
+        "min_ms": 6.805,
+        "max_ms": 8.771,
+        "db_hits": 1268,
+        "plan": {
+          "operator": "ProduceResults@neo4j",
+          "details": "year, entity_count",
+          "rows": 1,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "OrderedAggregation@neo4j",
+              "details": "cache[e.year] AS year, count(*) AS entity_count",
+              "rows": 1,
+              "db_hits": 0,
+              "children": [
+                {
+                  "operator": "NodeIndexSeekByRange@neo4j",
+                  "details": "RANGE INDEX e:Entity(year) WHERE year >= $year_from AND year <= $year_to, cache[e.year]",
+                  "rows": 1267,
+                  "db_hits": 1268,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fulltext": {
+      "params": {
+        "title": "the prestige",
+        "phrase": "\"the prestige\""
+      },
+      "rows": 2,
+      "result_hash": "01a467bae450209c093c18812e564404dd8e0d44135c866dc8fa8ed4f42aa51d",
+      "speedup": 13.19,
+      "before": {
+        "cypher": "MATCH (p:Product) WHERE toLower(p.title)=$title RETURN p.asin AS asin ORDER BY asin",
+        "times_ms": [
+          108.246,
+          76.341,
+          80.805,
+          77.387,
+          79.985
+        ],
+        "median_ms": 79.985,
+        "min_ms": 76.341,
+        "max_ms": 108.246,
+        "db_hits": 506121,
+        "plan": {
+          "operator": "ProduceResults@neo4j",
+          "details": "asin",
+          "rows": 2,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "Sort@neo4j",
+              "details": "asin ASC",
+              "rows": 2,
+              "db_hits": 0,
+              "children": [
+                {
+                  "operator": "Projection@neo4j",
+                  "details": "p.asin AS asin",
+                  "rows": 2,
+                  "db_hits": 2,
+                  "children": [
+                    {
+                      "operator": "Filter@neo4j",
+                      "details": "toLower(p.title) = $title",
+                      "rows": 2,
+                      "db_hits": 253059,
+                      "children": [
+                        {
+                          "operator": "NodeByLabelScan@neo4j",
+                          "details": "p:Product",
+                          "rows": 253059,
+                          "db_hits": 253060,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "cypher": "CALL db.index.fulltext.queryNodes('product_title',$phrase) YIELD node AS p WITH p WHERE toLower(p.title)=$title RETURN p.asin AS asin ORDER BY asin",
+        "times_ms": [
+          6.584,
+          6.064,
+          6.305,
+          5.616,
+          4.588
+        ],
+        "median_ms": 6.064,
+        "min_ms": 4.588,
+        "max_ms": 6.584,
+        "db_hits": 4,
+        "plan": {
+          "operator": "ProduceResults@neo4j",
+          "details": "asin",
+          "rows": 2,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "Sort@neo4j",
+              "details": "asin ASC",
+              "rows": 2,
+              "db_hits": 0,
+              "children": [
+                {
+                  "operator": "Projection@neo4j",
+                  "details": "p.asin AS asin",
+                  "rows": 2,
+                  "db_hits": 2,
+                  "children": [
+                    {
+                      "operator": "Filter@neo4j",
+                      "details": "toLower(p.title) = $title",
+                      "rows": 2,
+                      "db_hits": 2,
+                      "children": [
+                        {
+                          "operator": "ProcedureCall@neo4j",
+                          "details": "db.index.fulltext.queryNodes($autostring_0, $phrase) :: (p :: NODE)",
+                          "rows": null,
+                          "db_hits": null,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "B10": {
+      "params": {
+        "min_collaborations": 2,
+        "top_n": 20,
+        "strict": true
+      },
+      "rows": 20,
+      "result_hash": "1bde68f568fd4172392f7ab379eb3f1c069f4fa4dff659dd5d14fc2f6a7d7f48",
+      "speedup": 26.67,
+      "before": {
+        "cypher": "MATCH (a:Person)-[x:DIRECTED]->(e:Entity)<-[y:ACTED_IN]-(b:Person)\nWHERE a.person_id <> b.person_id\n  AND (NOT $strict OR (x.sources IN ['imdb','imdb,page'] AND y.sources IN ['imdb','imdb,page']))\nWITH a,b,count(*) AS collaboration_count\nWHERE collaboration_count >= $min_collaborations\nRETURN a.person_id AS director_id, a.name AS director_name, b.person_id AS actor_id, b.name AS actor_name, collaboration_count\nORDER BY collaboration_count DESC, director_id, actor_id LIMIT $top_n\n",
+        "times_ms": [
+          802.125,
+          791.86,
+          808.141,
+          829.233,
+          779.606
+        ],
+        "median_ms": 802.125,
+        "min_ms": 779.606,
+        "max_ms": 829.233,
+        "db_hits": 3284384,
+        "plan": {
+          "operator": "ProduceResults@neo4j",
+          "details": "director_id, director_name, actor_id, actor_name, collaboration_count",
+          "rows": 20,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "Projection@neo4j",
+              "details": "a.name AS director_name, b.name AS actor_name",
+              "rows": 20,
+              "db_hits": 40,
+              "children": [
+                {
+                  "operator": "Top@neo4j",
+                  "details": "collaboration_count DESC, director_id ASC, actor_id ASC LIMIT $top_n",
+                  "rows": 20,
+                  "db_hits": 0,
+                  "children": [
+                    {
+                      "operator": "Projection@neo4j",
+                      "details": "cache[a.person_id] AS director_id, cache[b.person_id] AS actor_id",
+                      "rows": 17815,
+                      "db_hits": 35630,
+                      "children": [
+                        {
+                          "operator": "Filter@neo4j",
+                          "details": "collaboration_count >= $min_collaborations",
+                          "rows": 17815,
+                          "db_hits": 0,
+                          "children": [
+                            {
+                              "operator": "EagerAggregation@neo4j",
+                              "details": "a, b, count(*) AS collaboration_count",
+                              "rows": 356540,
+                              "db_hits": 0,
+                              "children": [
+                                {
+                                  "operator": "Filter@neo4j",
+                                  "details": "(NOT $strict OR y.sources IN $autolist_1) AND NOT cache[a.person_id] = cache[b.person_id] AND b:Person",
+                                  "rows": 382791,
+                                  "db_hits": 1207253,
+                                  "children": [
+                                    {
+                                      "operator": "Expand(All)@neo4j",
+                                      "details": "(e)<-[y:ACTED_IN]-(b)",
+                                      "rows": 438676,
+                                      "db_hits": 767979,
+                                      "children": [
+                                        {
+                                          "operator": "CacheProperties@neo4j",
+                                          "details": "cache[a.person_id]",
+                                          "rows": 45921,
+                                          "db_hits": 45921,
+                                          "children": [
+                                            {
+                                              "operator": "Filter@neo4j",
+                                              "details": "(NOT $strict OR x.sources IN $autolist_0) AND a:Person",
+                                              "rows": 45921,
+                                              "db_hits": 124933,
+                                              "children": [
+                                                {
+                                                  "operator": "Expand(All)@neo4j",
+                                                  "details": "(e)<-[x:DIRECTED]-(a)",
+                                                  "rows": 79012,
+                                                  "db_hits": 993225,
+                                                  "children": [
+                                                    {
+                                                      "operator": "NodeByLabelScan@neo4j",
+                                                      "details": "e:Entity",
+                                                      "rows": 109402,
+                                                      "db_hits": 109403,
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "cypher": "MATCH (a:Person)-[r:WORKED_WITH]->(b:Person)\nWITH a,b, CASE WHEN $strict THEN r.supported ELSE r.total END AS collaboration_count\nWHERE collaboration_count >= $min_collaborations\nRETURN a.person_id AS director_id, a.name AS director_name, b.person_id AS actor_id, b.name AS actor_name, collaboration_count\nORDER BY collaboration_count DESC, director_id, actor_id LIMIT $top_n\n",
+        "times_ms": [
+          29.592,
+          30.072,
+          29.605,
+          30.081,
+          32.533
+        ],
+        "median_ms": 30.072,
+        "min_ms": 29.592,
+        "max_ms": 32.533,
+        "db_hits": 174683,
+        "plan": {
+          "operator": "ProduceResults@neo4j",
+          "details": "director_id, director_name, actor_id, actor_name, collaboration_count",
+          "rows": 20,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "Projection@neo4j",
+              "details": "a.name AS director_name, b.name AS actor_name",
+              "rows": 20,
+              "db_hits": 40,
+              "children": [
+                {
+                  "operator": "Top@neo4j",
+                  "details": "collaboration_count DESC, director_id ASC, actor_id ASC LIMIT $top_n",
+                  "rows": 20,
+                  "db_hits": 0,
+                  "children": [
+                    {
+                      "operator": "Projection@neo4j",
+                      "details": "a.person_id AS director_id, b.person_id AS actor_id",
+                      "rows": 17815,
+                      "db_hits": 35630,
+                      "children": [
+                        {
+                          "operator": "Filter@neo4j",
+                          "details": "collaboration_count >= $min_collaborations",
+                          "rows": 17815,
+                          "db_hits": 0,
+                          "children": [
+                            {
+                              "operator": "Projection@neo4j",
+                              "details": "CASE\r\n  WHEN $strict THEN r.supported\r\n  ELSE r.total\r\nEND AS collaboration_count",
+                              "rows": 34753,
+                              "db_hits": 34753,
+                              "children": [
+                                {
+                                  "operator": "Filter@neo4j",
+                                  "details": "(a:Person AND b:Person)",
+                                  "rows": 34753,
+                                  "db_hits": 69506,
+                                  "children": [
+                                    {
+                                      "operator": "DirectedRelationshipTypeScan@neo4j",
+                                      "details": "(a)-[r:WORKED_WITH]->(b)",
+                                      "rows": 34753,
+                                      "db_hits": 34754,
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "B09": {
+      "params": {
+        "min_collaborations": 2,
+        "top_n": 20,
+        "genre_id": null,
+        "strict": true
+      },
+      "rows": 20,
+      "result_hash": "196c96f9cb6402972232ac5596aa0c56bedaa08350cac04e947c946865ec1722",
+      "speedup": 10.85,
+      "before": {
+        "cypher": "MATCH (a:Person)-[x:ACTED_IN]->(e:Entity)<-[y:ACTED_IN]-(b:Person)\nWHERE a.person_id < b.person_id\n  AND (NOT $strict OR (x.sources IN ['imdb','imdb,page'] AND y.sources IN ['imdb','imdb,page']))\n  AND ($genre_id IS NULL OR EXISTS {\n    MATCH (e)-[g:HAS_GENRE]->(:Genre {genre_id:$genre_id}) WHERE NOT $strict OR g.source='imdb'\n  })\nWITH a,b,count(*) AS collaboration_count\nWHERE collaboration_count >= $min_collaborations\nRETURN a.person_id AS person1_id, a.name AS person1_name, b.person_id AS person2_id, b.name AS person2_name, collaboration_count\nORDER BY collaboration_count DESC, person1_id, person2_id LIMIT $top_n\n",
+        "times_ms": [
+          2673.544,
+          2668.871,
+          2730.113,
+          2768.286,
+          2902.551
+        ],
+        "median_ms": 2730.113,
+        "min_ms": 2668.871,
+        "max_ms": 2902.551,
+        "db_hits": 4709488,
+        "plan": {
+          "operator": "ProduceResults@neo4j",
+          "details": "person1_id, person1_name, person2_id, person2_name, collaboration_count",
+          "rows": 20,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "Projection@neo4j",
+              "details": "b.name AS person2_name, a.name AS person1_name",
+              "rows": 20,
+              "db_hits": 40,
+              "children": [
+                {
+                  "operator": "Top@neo4j",
+                  "details": "collaboration_count DESC, person1_id ASC, person2_id ASC LIMIT $top_n",
+                  "rows": 20,
+                  "db_hits": 0,
+                  "children": [
+                    {
+                      "operator": "Projection@neo4j",
+                      "details": "cache[a.person_id] AS person1_id, cache[b.person_id] AS person2_id",
+                      "rows": 43642,
+                      "db_hits": 87284,
+                      "children": [
+                        {
+                          "operator": "Filter@neo4j",
+                          "details": "collaboration_count >= $min_collaborations",
+                          "rows": 43642,
+                          "db_hits": 0,
+                          "children": [
+                            {
+                              "operator": "EagerAggregation@neo4j",
+                              "details": "a, b, count(*) AS collaboration_count",
+                              "rows": 1477996,
+                              "db_hits": 0,
+                              "children": [
+                                {
+                                  "operator": "Filter@neo4j",
+                                  "details": "cache[a.person_id] < cache[b.person_id] AND NOT y = x",
+                                  "rows": 1538107,
+                                  "db_hits": 0,
+                                  "children": [
+                                    {
+                                      "operator": "NodeHashJoin@neo4j",
+                                      "details": "e",
+                                      "rows": 3427860,
+                                      "db_hits": 0,
+                                      "children": [
+                                        {
+                                          "operator": "CacheProperties@neo4j",
+                                          "details": "cache[a.person_id]",
+                                          "rows": 351646,
+                                          "db_hits": 351646,
+                                          "children": [
+                                            {
+                                              "operator": "Filter@neo4j",
+                                              "details": "(NOT $strict OR x.sources IN $autolist_0) AND a:Person",
+                                              "rows": 351646,
+                                              "db_hits": 856275,
+                                              "children": [
+                                                {
+                                                  "operator": "Expand(All)@neo4j",
+                                                  "details": "(e)<-[x:ACTED_IN]-(a)",
+                                                  "rows": 504629,
+                                                  "db_hits": 993758,
+                                                  "children": [
+                                                    {
+                                                      "operator": "SelectOrSemiApply@neo4j",
+                                                      "details": "$genre_id IS NULL",
+                                                      "rows": 109402,
+                                                      "db_hits": 0,
+                                                      "children": [
+                                                        {
+                                                          "operator": "NodeByLabelScan@neo4j",
+                                                          "details": "e:Entity",
+                                                          "rows": 109402,
+                                                          "db_hits": 109403,
+                                                          "children": []
+                                                        },
+                                                        {
+                                                          "operator": "Filter@neo4j",
+                                                          "details": "cache[anon_0.genre_id] = $genre_id AND (NOT $strict OR cache[g.source] = $autostring_2) AND anon_0:Genre",
+                                                          "rows": 0,
+                                                          "db_hits": 0,
+                                                          "children": [
+                                                            {
+                                                              "operator": "Expand(All)@neo4j",
+                                                              "details": "(e)-[g:HAS_GENRE]->(anon_0)",
+                                                              "rows": 0,
+                                                              "db_hits": 0,
+                                                              "children": [
+                                                                {
+                                                                  "operator": "Argument@neo4j",
+                                                                  "details": "e",
+                                                                  "rows": 0,
+                                                                  "db_hits": 0,
+                                                                  "children": []
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "operator": "CacheProperties@neo4j",
+                                          "details": "cache[b.person_id]",
+                                          "rows": 351646,
+                                          "db_hits": 351646,
+                                          "children": [
+                                            {
+                                              "operator": "Filter@neo4j",
+                                              "details": "(NOT $strict OR y.sources IN $autolist_1) AND b:Person",
+                                              "rows": 351646,
+                                              "db_hits": 856275,
+                                              "children": [
+                                                {
+                                                  "operator": "Expand(All)@neo4j",
+                                                  "details": "(e)<-[y:ACTED_IN]-(b)",
+                                                  "rows": 504629,
+                                                  "db_hits": 993758,
+                                                  "children": [
+                                                    {
+                                                      "operator": "SelectOrSemiApply@neo4j",
+                                                      "details": "$genre_id IS NULL",
+                                                      "rows": 109402,
+                                                      "db_hits": 0,
+                                                      "children": [
+                                                        {
+                                                          "operator": "NodeByLabelScan@neo4j",
+                                                          "details": "e:Entity",
+                                                          "rows": 109402,
+                                                          "db_hits": 109403,
+                                                          "children": []
+                                                        },
+                                                        {
+                                                          "operator": "Filter@neo4j",
+                                                          "details": "cache[anon_0.genre_id] = $genre_id AND (NOT $strict OR cache[g.source] = $autostring_2) AND anon_0:Genre",
+                                                          "rows": 0,
+                                                          "db_hits": 0,
+                                                          "children": [
+                                                            {
+                                                              "operator": "Expand(All)@neo4j",
+                                                              "details": "(e)-[g:HAS_GENRE]->(anon_0)",
+                                                              "rows": 0,
+                                                              "db_hits": 0,
+                                                              "children": [
+                                                                {
+                                                                  "operator": "Argument@neo4j",
+                                                                  "details": "e",
+                                                                  "rows": 0,
+                                                                  "db_hits": 0,
+                                                                  "children": []
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "cypher": "MATCH (a:Person)-[r:CO_ACTED_WITH]->(b:Person)\nWITH a,b, CASE WHEN $strict THEN r.supported ELSE r.total END AS collaboration_count\nWHERE collaboration_count >= $min_collaborations\nRETURN a.person_id AS person1_id, a.name AS person1_name, b.person_id AS person2_id, b.name AS person2_name, collaboration_count\nORDER BY collaboration_count DESC, person1_id, person2_id LIMIT $top_n\n",
+        "times_ms": [
+          260.612,
+          229.738,
+          247.06,
+          251.659,
+          252.454
+        ],
+        "median_ms": 251.659,
+        "min_ms": 229.738,
+        "max_ms": 260.612,
+        "db_hits": 1623310,
+        "plan": {
+          "operator": "ProduceResults@neo4j",
+          "details": "person1_id, person1_name, person2_id, person2_name, collaboration_count",
+          "rows": 20,
+          "db_hits": 0,
+          "children": [
+            {
+              "operator": "Projection@neo4j",
+              "details": "b.name AS person2_name, a.name AS person1_name",
+              "rows": 20,
+              "db_hits": 40,
+              "children": [
+                {
+                  "operator": "Top@neo4j",
+                  "details": "collaboration_count DESC, person1_id ASC, person2_id ASC LIMIT $top_n",
+                  "rows": 20,
+                  "db_hits": 0,
+                  "children": [
+                    {
+                      "operator": "Projection@neo4j",
+                      "details": "a.person_id AS person1_id, b.person_id AS person2_id",
+                      "rows": 43642,
+                      "db_hits": 87284,
+                      "children": [
+                        {
+                          "operator": "Filter@neo4j",
+                          "details": "collaboration_count >= $min_collaborations",
+                          "rows": 43642,
+                          "db_hits": 0,
+                          "children": [
+                            {
+                              "operator": "Projection@neo4j",
+                              "details": "CASE\r\n  WHEN $strict THEN r.supported\r\n  ELSE r.total\r\nEND AS collaboration_count",
+                              "rows": 83570,
+                              "db_hits": 83570,
+                              "children": [
+                                {
+                                  "operator": "Filter@neo4j",
+                                  "details": "a:Person",
+                                  "rows": 83570,
+                                  "db_hits": 83570,
+                                  "children": [
+                                    {
+                                      "operator": "Expand(All)@neo4j",
+                                      "details": "(b)<-[r:CO_ACTED_WITH]-(a)",
+                                      "rows": 83570,
+                                      "db_hits": 1142625,
+                                      "children": [
+                                        {
+                                          "operator": "NodeByLabelScan@neo4j",
+                                          "details": "b:Person",
+                                          "rows": 226220,
+                                          "db_hits": 226221,
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
