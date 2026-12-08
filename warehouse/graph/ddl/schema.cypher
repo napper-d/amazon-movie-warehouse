@@ -1,0 +1,14 @@
+CREATE CONSTRAINT key_Entity IF NOT EXISTS FOR (n:Entity) REQUIRE n.entity_id IS UNIQUE;
+CREATE CONSTRAINT key_Product IF NOT EXISTS FOR (n:Product) REQUIRE n.asin IS UNIQUE;
+CREATE CONSTRAINT key_Genre IF NOT EXISTS FOR (n:Genre) REQUIRE n.genre_id IS UNIQUE;
+CREATE CONSTRAINT key_Person IF NOT EXISTS FOR (n:Person) REQUIRE n.person_id IS UNIQUE;
+CREATE CONSTRAINT key_Reviewer IF NOT EXISTS FOR (n:Reviewer) REQUIRE n.reviewer_id IS UNIQUE;
+CREATE CONSTRAINT key_alias IF NOT EXISTS FOR (n:Alias) REQUIRE (n.person_id,n.raw_name) IS UNIQUE;
+CREATE CONSTRAINT key_review IF NOT EXISTS FOR ()-[r:REVIEWED]-() REQUIRE r.review_id IS UNIQUE;
+CREATE INDEX entity_year IF NOT EXISTS FOR (e:Entity) ON (e.year);
+CREATE INDEX entity_tconst IF NOT EXISTS FOR (e:Entity) ON (e.tconst);
+CREATE INDEX person_name IF NOT EXISTS FOR (p:Person) ON (p.name);
+CREATE INDEX person_key IF NOT EXISTS FOR (p:Person) ON (p.name_key);
+CREATE TEXT INDEX entity_title IF NOT EXISTS FOR (e:Entity) ON (e.title_key);
+CREATE FULLTEXT INDEX product_title IF NOT EXISTS FOR (p:Product) ON EACH [p.title];
+CALL db.awaitIndexes(600);

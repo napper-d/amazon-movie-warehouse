@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """图适配器入口。
 
-协议见 `docs/00_架构与接口.md`。R4 只需实现 `connect` / `execute` / `close`；
+连接 Neo4j 并按共享目录校验参数。
 JSON Lines、`engine_ms` 计时与异常包装由 `bench/base_adapter.py` 负责。
 
 用法：
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import os
 import json
 import sys
 from pathlib import Path
@@ -24,24 +25,62 @@ if str(REPO_ROOT) not in sys.path:
 from bench.base_adapter import Adapter as BaseAdapter, serve  # noqa: E402
 
 
+from neo4j import GraphDatabase
+from bench.catalog import catalog_by_id, resolve_params
+from scripts.config import load_dotenv
+
+GRAPH = Path(__file__).resolve().parent
+CATALOG = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
+QUERIES = {p.stem: p.read_text(encoding="utf-8") for p in (GRAPH / "queries").glob("*.cypher")}
+ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+
+
+def prepare(query_id, overrides):
+    if query_id not in CATALOG or query_id not in QUERIES:
+        raise ValueError(f"图库不支持 {query_id}")
+    params = resolve_params(CATALOG[query_id], overrides)
+    # The shared runner injects the default entity_id even for a tconst-only request.
+    if query_id == "S01":
+        for key in ("entity_id", "tconst"):
+            params[key] = (params[key] or "").strip() or None
+        if params["tconst"]:
+            params["entity_id"] = None
+    if query_id == "B05":
+        params["keyword"] = params["keyword"].translate(ASCII_LOWER)
+    if query_id in ("B06", "B07"):
+        name = params["person_name"]
+        params["key"] = name.translate(ASCII_LOWER) if name is not None else None
+    if query_id in ("B09", "B10") and (
+        params.get("genre_id") is not None or params["min_collaborations"] < 2
+    ):
+        query_id += "_live"
+    return QUERIES[query_id], params
+
+
 class Adapter(BaseAdapter):
     engine = "graph"
 
-    def connect(self) -> None:
-        """TODO(R4)：建立 Neo4j 驱动与会话，保存到 self.driver。"""
-        # 示例：self.driver = GraphDatabase.driver(os.environ["NEO4J_URI"], ...)
-        pass
-
-    def execute(self, query_id: str, params: dict) -> list[dict]:
-        """TODO(R4)：按 query_id 执行 Cypher，返回列名与查询目录一致的 dict 列表。"""
-        raise NotImplementedError(
-            f"R4 尚未实现 {query_id}：请在 warehouse/graph/adapter.py "
-            "的 execute() 中执行 Cypher"
+    def connect(self):
+        load_dotenv()
+        self.driver = GraphDatabase.driver(
+            os.getenv("NEO4J_URI", "bolt://127.0.0.1:7687"),
+            auth=(os.getenv("NEO4J_USER", "neo4j"), os.environ["NEO4J_PASSWORD"]),
         )
+        self.engine_version = self.driver.get_server_info().agent
+        self.session = self.driver.session(database=os.getenv("NEO4J_DATABASE", "neo4j"))
 
-    def close(self) -> None:
-        """TODO(R4)：关闭驱动。"""
-        pass
+    def execute(self, query_id, params):
+        cypher, values = prepare(query_id, params)
+        rows = self.session.run(cypher, values).data()
+        if query_id == "S01":
+            for row in rows:
+                for key in ("genres", "directors", "cast"):
+                    row[key] = json.dumps(row[key], ensure_ascii=False, separators=(",", ":"))
+        return rows
+
+    def close(self):
+        self.session.close()
+        self.driver.close()
 
 
 def load_params(raw: str | None) -> dict[str, Any]:
@@ -58,6 +97,7 @@ def load_params(raw: str | None) -> dict[str, Any]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="图适配器")
+    parser.add_argument("--db", help="runner 记录的源库路径，图查询只经 Bolt 执行")
     parser.add_argument("--serve", action="store_true", help="JSON Lines 常驻模式")
     parser.add_argument("--once", action="store_true", help="执行一次并退出")
     parser.add_argument("--query", help="--once 使用的查询 ID")
