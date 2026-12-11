@@ -1,0 +1,25 @@
+{
+  "query_id": "B06",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "sample.sqlite",
+  "params": {
+    "person_id": "",
+    "person_name": "Alfred Hitchcock",
+    "strict": true
+  },
+  "columns": [
+    "person_id",
+    "name",
+    "directed_count"
+  ],
+  "row_count": 1,
+  "rows": [
+    {
+      "person_id": "nm0000033",
+      "name": "Alfred Hitchcock",
+      "directed_count": 20
+    }
+  ]
+}

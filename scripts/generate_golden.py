@@ -24,7 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from bench.catalog import default_params, load_catalog  # noqa: E402
+from bench.catalog import default_params, load_catalog, sql_params  # noqa: E402
 from scripts.config import get_path  # noqa: E402
 
 DEFAULT_DB = REPO_ROOT / "data" / "sample.sqlite"
@@ -150,7 +150,7 @@ def main() -> int:
                 variants.append((entry["golden_quarter"], quarter))
 
             for golden_path, params in variants:
-                columns, rows = run_query(connection, sql, params)
+                columns, rows = run_query(connection, sql, sql_params(entry, params))
                 output = catalog_dir / golden_path
                 write_golden(output, query_id, params, columns, rows, db_path)
                 print(

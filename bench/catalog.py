@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 from typing import Any
+import unicodedata
 
 
 def split_top_level(text: str) -> list[str]:
@@ -126,6 +127,21 @@ def default_params(entry: dict[str, Any]) -> dict[str, Any]:
         for key, spec in entry.get("params", {}).items()
         if isinstance(spec, dict) and "default" in spec
     }
+
+
+def sql_params(entry: dict[str, Any], params: dict[str, Any]) -> dict[str, Any]:
+    """为按人名检索的 SQL 补充与交付包一致的名字键。"""
+    if not entry.get("normalize_person_name"):
+        return params
+    folded = unicodedata.normalize("NFC", params["person_name"]).casefold()
+    separated = "".join(char if char.isalnum() else " " for char in folded)
+    decomposed = unicodedata.normalize("NFKD", separated)
+    words = "".join(
+        char if char.isalnum() else " "
+        for char in decomposed
+        if not unicodedata.combining(char)
+    )
+    return {**params, "person_name_key": " ".join(words.split())}
 
 
 def _coerce_value(query_id: str, name: str, spec: dict[str, Any], value: Any) -> Any:

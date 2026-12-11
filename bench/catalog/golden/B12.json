@@ -1,0 +1,111 @@
+{
+  "query_id": "B12",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "sample.sqlite",
+  "params": {
+    "genre_id": "G_DRAMA",
+    "year_from": 2010,
+    "year_to": 2024
+  },
+  "columns": [
+    "year",
+    "entity_count",
+    "review_count",
+    "avg_rating"
+  ],
+  "row_count": 15,
+  "rows": [
+    {
+      "year": 2010,
+      "entity_count": 33,
+      "review_count": 1110,
+      "avg_rating": 3.695
+    },
+    {
+      "year": 2011,
+      "entity_count": 32,
+      "review_count": 955,
+      "avg_rating": 3.969
+    },
+    {
+      "year": 2012,
+      "entity_count": 11,
+      "review_count": 278,
+      "avg_rating": 3.662
+    },
+    {
+      "year": 2013,
+      "entity_count": 6,
+      "review_count": 3,
+      "avg_rating": 3.333
+    },
+    {
+      "year": 2014,
+      "entity_count": 5,
+      "review_count": 38,
+      "avg_rating": 4.789
+    },
+    {
+      "year": 2015,
+      "entity_count": 3,
+      "review_count": 20,
+      "avg_rating": 4.35
+    },
+    {
+      "year": 2016,
+      "entity_count": 2,
+      "review_count": 1,
+      "avg_rating": 4.0
+    },
+    {
+      "year": 2017,
+      "entity_count": 5,
+      "review_count": 5,
+      "avg_rating": 2.6
+    },
+    {
+      "year": 2018,
+      "entity_count": 3,
+      "review_count": 71,
+      "avg_rating": 3.915
+    },
+    {
+      "year": 2019,
+      "entity_count": 7,
+      "review_count": 87,
+      "avg_rating": 4.609
+    },
+    {
+      "year": 2020,
+      "entity_count": 7,
+      "review_count": 29,
+      "avg_rating": 4.207
+    },
+    {
+      "year": 2021,
+      "entity_count": 3,
+      "review_count": 16,
+      "avg_rating": 4.375
+    },
+    {
+      "year": 2022,
+      "entity_count": 1,
+      "review_count": 1,
+      "avg_rating": 3.0
+    },
+    {
+      "year": 2023,
+      "entity_count": 3,
+      "review_count": 0,
+      "avg_rating": null
+    },
+    {
+      "year": 2024,
+      "entity_count": 3,
+      "review_count": 0,
+      "avg_rating": null
+    }
+  ]
+}

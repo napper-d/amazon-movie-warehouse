@@ -1,6 +1,6 @@
 # 查询目录（机器可读）。参数、输出列与口径见 docs/02_查询目录.md。
 # tier: core=三库必做；coverage=stores 列出的库必做；showcase=图库展示。
-# 当前 B01–B05 已补全参数、输出与 golden；B06–B14、S01–S03 待补。
+# 当前 B01–B09、B11–B14 已补全参数、输出与 golden；B10、S01–S03 待补。
 
 - id: B01
   category: time
@@ -73,29 +73,59 @@
   title: 导演作品数
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    person_id: {type: string, default: ""}
+    person_name: {type: string, default: "Alfred Hitchcock"}
+    strict: {type: bool, default: true}
+  normalize_person_name: true
+  output: [person_id, name, directed_count]
+  order: [directed_count desc, person_id asc]
   reference: reference/B06.sql
   golden: golden/B06.json
+  notes: "非空 person_id 优先；姓名精确匹配后按 name_key 回退。严格模式只统计有 IMDb 支撑的导演边。"
 - id: B07
   category: actor
-  title: 演员作品数
+  title: 演员参演与主演作品数
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    person_id: {type: string, default: ""}
+    person_name: {type: string, default: "Robert De Niro"}
+    strict: {type: bool, default: true}
+  normalize_person_name: true
+  output: [person_id, name, acted_count, lead_count]
+  order: [acted_count desc, person_id asc]
   reference: reference/B07.sql
   golden: golden/B07.json
+  notes: "只统计演员边。主演排序需为有效整数且不超过 5；严格模式只统计有 IMDb 支撑的边。"
 - id: B08
   category: genre
   title: 类型电影数
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    genre_id: {type: string, default: ""}
+    strict: {type: bool, default: true}
+  output: [genre_id, name_zh, entity_count]
+  order: [entity_count desc, genre_id asc]
   reference: reference/B08.sql
   golden: golden/B08.json
+  notes: "genre_id 为空时返回全部命中类型；严格口径只计 IMDb，两来源覆盖时按类型和作品去重。"
 - id: B09
   category: relation
   title: 演员—演员合作 TopN
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    min_collaborations: {type: int, default: 3}
+    top_n: {type: int, default: 20}
+    genre_id: {type: string, default: ""}
+    strict: {type: bool, default: true}
+  output: [person1_id, person1_name, person2_id, person2_name, collaboration_count]
+  order: [collaboration_count desc, person1_id asc, person2_id asc]
   reference: reference/B09.sql
   golden: golden/B09.json
+  notes: "每对演员按共同参演的不同作品计数。严格口径要求双方均有 IMDb 支撑；指定类型时也仅接受 IMDb 类型边。"
 - id: B10
   category: relation
   title: 导演—演员合作 TopN
@@ -108,29 +138,51 @@
   title: 高分电影 TopN
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    min_reviews: {type: int, default: 50}
+    min_rating: {type: float, default: 4.0}
+    top_n: {type: int, default: 10}
+  output: [entity_id, display_title, year, review_count, avg_rating]
+  order: [avg_rating_raw desc, review_count desc, entity_id asc]
   reference: reference/B11.sql
   golden: golden/B11.json
+  notes: "作品汇总独立评论，空评分不参与平均。按原始均分筛选和排序，输出均分保留三位小数。"
 - id: B12
   category: combo
   title: 类型 + 年代统计
   tier: coverage
   stores: [relational]
+  params:
+    genre_id: {type: string, default: "G_DRAMA"}
+    year_from: {type: int, default: 2010}
+    year_to: {type: int, default: 2024}
+  output: [year, entity_count, review_count, avg_rating]
+  order: [year]
   reference: reference/B12.sql
   golden: golden/B12.json
+  notes: "按 IMDb 类型和作品上映年筛选。保留零评论作品，均分按非空评论评分计算。"
 - id: B13
   category: lineage
   title: 非电影数据量
   tier: coverage
   stores: [relational]
+  output: [v8_class, product_count, share]
+  order: [product_count desc, v8_class asc]
   reference: reference/B13.sql
   golden: golden/B13.json
+  notes: "保留全部 v8 分类，占比用当前数据集的商品总数作分母，以 0–1 的比例保留四位小数。"
 - id: B14
   category: lineage
   title: 哈利波特系列溯源
   tier: coverage
   stores: [relational]
+  params:
+    keyword: {type: string, default: "Harry Potter"}
+  output: [entity_count, product_count, review_count, first_entity_id, first_title, first_year, first_version_count, first_product_count, first_review_count]
+  order: []
   reference: reference/B14.sql
   golden: golden/B14.json
+  notes: "按片名关键词汇总作品、商品与独立评论。第一部按上映年、标题、实体 ID 升序确定，空年份排最后。"
 - id: S01
   category: showcase
   title: 实体全景

@@ -1,0 +1,144 @@
+{
+  "query_id": "B08",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "sample.sqlite",
+  "params": {
+    "genre_id": "",
+    "strict": true
+  },
+  "columns": [
+    "genre_id",
+    "name_zh",
+    "entity_count"
+  ],
+  "row_count": 25,
+  "rows": [
+    {
+      "genre_id": "G_DRAMA",
+      "name_zh": "剧情",
+      "entity_count": 2571
+    },
+    {
+      "genre_id": "G_COMEDY",
+      "name_zh": "喜剧",
+      "entity_count": 1374
+    },
+    {
+      "genre_id": "G_ACTION_ADVENTURE",
+      "name_zh": "动作冒险",
+      "entity_count": 1005
+    },
+    {
+      "genre_id": "G_ROMANCE",
+      "name_zh": "爱情",
+      "entity_count": 859
+    },
+    {
+      "genre_id": "G_CRIME",
+      "name_zh": "犯罪",
+      "entity_count": 654
+    },
+    {
+      "genre_id": "G_HORROR",
+      "name_zh": "恐怖",
+      "entity_count": 492
+    },
+    {
+      "genre_id": "G_THRILLER",
+      "name_zh": "惊悚",
+      "entity_count": 431
+    },
+    {
+      "genre_id": "G_DOCUMENTARY",
+      "name_zh": "纪录片",
+      "entity_count": 398
+    },
+    {
+      "genre_id": "G_WESTERN",
+      "name_zh": "西部",
+      "entity_count": 343
+    },
+    {
+      "genre_id": "G_FAMILY",
+      "name_zh": "家庭",
+      "entity_count": 322
+    },
+    {
+      "genre_id": "G_MYSTERY",
+      "name_zh": "悬疑",
+      "entity_count": 264
+    },
+    {
+      "genre_id": "G_SCI_FI",
+      "name_zh": "科幻",
+      "entity_count": 232
+    },
+    {
+      "genre_id": "G_FANTASY",
+      "name_zh": "奇幻",
+      "entity_count": 223
+    },
+    {
+      "genre_id": "G_SHORT",
+      "name_zh": "短片",
+      "entity_count": 222
+    },
+    {
+      "genre_id": "G_MUSIC",
+      "name_zh": "音乐",
+      "entity_count": 215
+    },
+    {
+      "genre_id": "G_WAR",
+      "name_zh": "战争",
+      "entity_count": 186
+    },
+    {
+      "genre_id": "G_MUSICAL",
+      "name_zh": "歌舞",
+      "entity_count": 183
+    },
+    {
+      "genre_id": "G_BIOGRAPHY",
+      "name_zh": "传记",
+      "entity_count": 177
+    },
+    {
+      "genre_id": "G_HISTORY",
+      "name_zh": "历史",
+      "entity_count": 159
+    },
+    {
+      "genre_id": "G_ANIMATION",
+      "name_zh": "动画",
+      "entity_count": 133
+    },
+    {
+      "genre_id": "G_FILM_NOIR",
+      "name_zh": "黑色电影",
+      "entity_count": 95
+    },
+    {
+      "genre_id": "G_SPORT",
+      "name_zh": "体育",
+      "entity_count": 86
+    },
+    {
+      "genre_id": "G_ADULT",
+      "name_zh": "成人",
+      "entity_count": 16
+    },
+    {
+      "genre_id": "G_NEWS",
+      "name_zh": "新闻",
+      "entity_count": 3
+    },
+    {
+      "genre_id": "G_REALITY_TV",
+      "name_zh": "真人秀",
+      "entity_count": 1
+    }
+  ]
+}

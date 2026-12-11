@@ -24,7 +24,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from bench.base_adapter import Adapter, serve  # noqa: E402
-from bench.catalog import catalog_by_id, resolve_params  # noqa: E402
+from bench.catalog import catalog_by_id, resolve_params, sql_params  # noqa: E402
 from scripts.config import get_path  # noqa: E402
 
 DEFAULT_DB = REPO_ROOT / "data" / "sample.sqlite"
@@ -69,7 +69,7 @@ class SQLiteReferenceAdapter(Adapter):
 
         resolved = resolve_params(entry, params)
         sql = self._load_sql(query_id, entry)
-        cursor = self.connection.execute(sql, resolved)
+        cursor = self.connection.execute(sql, sql_params(entry, resolved))
         columns = [description[0] for description in cursor.description or []]
         expected = list(entry.get("output") or columns)
         if columns != expected:

@@ -1,0 +1,27 @@
+{
+  "query_id": "B07",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "sample.sqlite",
+  "params": {
+    "person_id": "",
+    "person_name": "Robert De Niro",
+    "strict": true
+  },
+  "columns": [
+    "person_id",
+    "name",
+    "acted_count",
+    "lead_count"
+  ],
+  "row_count": 1,
+  "rows": [
+    {
+      "person_id": "nm0000134",
+      "name": "Robert De Niro",
+      "acted_count": 5,
+      "lead_count": 4
+    }
+  ]
+}

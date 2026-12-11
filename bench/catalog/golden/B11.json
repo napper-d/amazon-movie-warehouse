@@ -1,0 +1,92 @@
+{
+  "query_id": "B11",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "sample.sqlite",
+  "params": {
+    "min_reviews": 50,
+    "min_rating": 4.0,
+    "top_n": 10
+  },
+  "columns": [
+    "entity_id",
+    "display_title",
+    "year",
+    "review_count",
+    "avg_rating"
+  ],
+  "row_count": 10,
+  "rows": [
+    {
+      "entity_id": "E0792841050",
+      "display_title": "Sergeant York: Special Edition (Dbl DVD)",
+      "year": 1941,
+      "review_count": 118,
+      "avg_rating": 4.898
+    },
+    {
+      "entity_id": "EB000063K2W",
+      "display_title": "The Women (Snap case)",
+      "year": 1939,
+      "review_count": 146,
+      "avg_rating": 4.877
+    },
+    {
+      "entity_id": "E0780022343",
+      "display_title": "The Passion of Joan of Arc",
+      "year": 1928,
+      "review_count": 106,
+      "avg_rating": 4.868
+    },
+    {
+      "entity_id": "EB00004XMV9",
+      "display_title": "Friendly Persuasion (DVD)",
+      "year": 1956,
+      "review_count": 113,
+      "avg_rating": 4.85
+    },
+    {
+      "entity_id": "E0790743442",
+      "display_title": "Yankee Doodle Dandy (Classic Musicals Collection)",
+      "year": 1942,
+      "review_count": 129,
+      "avg_rating": 4.837
+    },
+    {
+      "entity_id": "EB000KGGJ1I",
+      "display_title": "The Heiress [DVD]",
+      "year": 1949,
+      "review_count": 119,
+      "avg_rating": 4.832
+    },
+    {
+      "entity_id": "E1559408685",
+      "display_title": "A Night to Remember (The Criterion Collection) [Blu-ray]",
+      "year": 1958,
+      "review_count": 82,
+      "avg_rating": 4.829
+    },
+    {
+      "entity_id": "E6302428122",
+      "display_title": "Bill Cosby, Himself [VHS]",
+      "year": 1983,
+      "review_count": 174,
+      "avg_rating": 4.81
+    },
+    {
+      "entity_id": "E6304490399",
+      "display_title": "On Any Sunday [VHS]",
+      "year": 1971,
+      "review_count": 82,
+      "avg_rating": 4.805
+    },
+    {
+      "entity_id": "E6301976894",
+      "display_title": "The Russians Are Coming, The Russians Are Coming VHS",
+      "year": 1966,
+      "review_count": 85,
+      "avg_rating": 4.8
+    }
+  ]
+}
