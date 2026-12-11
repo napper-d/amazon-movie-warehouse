@@ -13,35 +13,131 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+import psycopg
+from psycopg import sql
+from psycopg.rows import dict_row
+
+RELATIONAL_DIR = Path(__file__).resolve().parent
+REPO_ROOT = RELATIONAL_DIR.parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from bench.base_adapter import Adapter as BaseAdapter, serve  # noqa: E402
+from bench.catalog import catalog_by_id, resolve_params, sql_params  # noqa: E402
+from scripts.config import load_dotenv  # noqa: E402
+
+
+CORE_QUERIES = ("B01", "B02", "B05", "B06", "B07", "B08", "B09", "B11")
+SAMPLE_QUERIES = ("B12", "B13", "B14")
+SAMPLE_TABLES = {
+    "entity": "dim_entity",
+    "product": "dim_product",
+    "review": "fact_review",
+    "entity_product": "bridge_entity_product",
+    "entity_person": "bridge_entity_person",
+    "entity_genre": "bridge_entity_genre",
+    "person": "dim_person",
+    "genre_dim": "dim_genre",
+}
 
 
 class Adapter(BaseAdapter):
     engine = "relational"
 
+    def __init__(self, scope: str = "sample") -> None:
+        if scope not in ("sample", "full"):
+            raise ValueError(f"未知数据范围：{scope}")
+        self.scope = scope
+        self.entries = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
+        schema = f"relational_{scope}"
+        tables = {
+            canonical: sql.Identifier(schema, sample if scope == "sample" else canonical)
+            for canonical, sample in SAMPLE_TABLES.items()
+        }
+        query_ids = CORE_QUERIES + SAMPLE_QUERIES if scope == "sample" else CORE_QUERIES
+        self.queries = {}
+        for query_id in query_ids:
+            statement = (RELATIONAL_DIR / "queries" / f"{query_id}.sql").read_text(encoding="utf-8")
+            self.queries[query_id] = (
+                sql.SQL(statement).format(**tables) if query_id in CORE_QUERIES else statement
+            )
+        self.summary_queries = {}
+        self.b09_materialized = {}
+        self.connection = None
+
     def connect(self) -> None:
-        """TODO(R2)：建立 PostgreSQL/openGauss 连接，保存到 self.connection。"""
-        # 示例：self.connection = psycopg.connect(os.environ["RELATIONAL_DSN"])
-        pass
+        load_dotenv()
+        dsn = os.environ.get("RELATIONAL_DSN")
+        if not dsn:
+            raise RuntimeError("请设置 PostgreSQL 连接变量 RELATIONAL_DSN")
+        self.connection = psycopg.connect(dsn, autocommit=True, row_factory=dict_row)
+        with self.connection.cursor() as cursor:
+            cursor.execute("SHOW server_version")
+            self.engine_version = f"PostgreSQL {cursor.fetchone()['server_version']}"
+            if self.scope == "full":
+                cursor.execute("""
+                    SELECT
+                        to_regclass('relational_full.movie_review_year') IS NOT NULL AS annual_reviews_ready,
+                        to_regclass('relational_full.entity_review_score') IS NOT NULL AS entity_scores_ready,
+                        to_regclass('relational_full.genre_entity_count') IS NOT NULL AS genre_counts_ready,
+                        EXISTS (
+                            SELECT 1 FROM pg_matviews
+                            WHERE schemaname = 'relational_full' AND matviewname = 'mv_person_pair'
+                              AND ispopulated
+                        ) AS person_pairs_ready
+                """)
+                derived = cursor.fetchone()
+                for query_id, ready in (
+                    ("B02", derived["annual_reviews_ready"]),
+                    ("B05", derived["entity_scores_ready"]),
+                    ("B08", derived["genre_counts_ready"]),
+                    ("B11", derived["entity_scores_ready"]),
+                ):
+                    if ready:
+                        self.summary_queries[query_id] = (
+                            RELATIONAL_DIR / "queries" / f"{query_id}_summary.sql"
+                        ).read_text(encoding="utf-8")
+                if derived["person_pairs_ready"]:
+                    template = sql.SQL(
+                        (RELATIONAL_DIR / "queries/B09_materialized.sql").read_text(encoding="utf-8")
+                    )
+                    self.b09_materialized = {
+                        True: template.format(count_column=sql.Identifier("imdb_collaboration_count")),
+                        False: template.format(count_column=sql.Identifier("collaboration_count")),
+                    }
+
+    def query_statement(self, query_id: str, params: dict) -> str | sql.Composable:
+        """根据已解析的参数选择实际执行的 SQL。"""
+        statement = self.queries.get(query_id)
+        if statement is None:
+            raise ValueError(f"关系型适配器在 {self.scope} 范围尚未实现 {query_id}")
+        if query_id == "B09" and self.b09_materialized and not params["genre_id"]:
+            statement = self.b09_materialized[params["strict"]]
+        return self.summary_queries.get(query_id, statement)
 
     def execute(self, query_id: str, params: dict) -> list[dict]:
-        """TODO(R2)：按 query_id 执行 SQL，返回列名与查询目录一致的 dict 列表。"""
-        raise NotImplementedError(
-            f"R2 尚未实现 {query_id}：请在 warehouse/relational/adapter.py "
-            "的 execute() 中执行 SQL"
-        )
+        if self.connection is None:
+            raise RuntimeError("适配器尚未连接 PostgreSQL")
+        entry = self.entries.get(query_id)
+        if entry is None:
+            raise ValueError(f"查询目录中没有 {query_id}")
+        resolved = resolve_params(entry, params)
+        statement = self.query_statement(query_id, resolved)
+        with self.connection.cursor() as cursor:
+            cursor.execute(statement, sql_params(entry, resolved))
+            return cursor.fetchall()
 
     def close(self) -> None:
-        """TODO(R2)：释放连接。"""
-        pass
+        if self.connection is not None:
+            self.connection.close()
+            self.connection = None
+        self.summary_queries.clear()
+        self.b09_materialized.clear()
 
 
 def load_params(raw: str | None) -> dict[str, Any]:
@@ -51,8 +147,11 @@ def load_params(raw: str | None) -> dict[str, Any]:
     if text.startswith("{"):
         return json.loads(text)
     candidate = Path(raw)
-    if candidate.exists():
-        return json.loads(candidate.read_text(encoding="utf-8-sig"))
+    try:
+        if candidate.exists():
+            return json.loads(candidate.read_text(encoding="utf-8-sig"))
+    except OSError:
+        pass
     return json.loads(text)
 
 
@@ -62,6 +161,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--once", action="store_true", help="执行一次并退出")
     parser.add_argument("--query", help="--once 使用的查询 ID")
     parser.add_argument("--params", help="JSON 字符串或参数 JSON 文件")
+    parser.add_argument("--scope", choices=("sample", "full"), default="sample", help="PostgreSQL 数据范围")
     return parser.parse_args()
 
 
@@ -74,19 +174,16 @@ def main() -> int:
         print("--once 需要 --query", file=sys.stderr)
         return 2
 
-    adapter = Adapter()
-    if args.serve:
-        serve(adapter)
-        return 0
-
-    request = {
-        "query_id": args.query,
-        "params": load_params(args.params),
-    }
-    serve(
-        adapter,
-        stdin=io.StringIO(json.dumps(request, ensure_ascii=False) + "\n"),
-    )
+    try:
+        adapter = Adapter(args.scope)
+        if args.serve:
+            serve(adapter)
+        else:
+            request = {"query_id": args.query, "params": load_params(args.params)}
+            serve(adapter, stdin=io.StringIO(json.dumps(request, ensure_ascii=False) + "\n"))
+    except (OSError, RuntimeError, ValueError, psycopg.Error) as exc:
+        print(f"关系型适配器失败：{exc}", file=sys.stderr)
+        return 1
     return 0
 
 

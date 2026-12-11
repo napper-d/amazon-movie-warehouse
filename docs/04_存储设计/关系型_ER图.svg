@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1593" height="755" viewBox="0 0 1593 755" role="img" aria-labelledby="title description">
+  <title id="title">电影数据仓库概念 ER 图</title>
+  <desc id="description">五个实体用矩形表示。六个联系用具名菱形表示，连线端仅标最大基数 1、M 或 N。双椭圆表示可多值的别名、来源或角色。</desc>
+  <style>
+    text { font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#172639; }
+    .mono { font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace; }
+    .title { font-size:30px; font-weight:700; }
+    .subtitle { font-size:15px; fill:#415469; }
+    .entity { fill:#fff; stroke:#34475d; stroke-width:1.4; }
+    .entity-header { fill:#e9f0f9; stroke:#34475d; stroke-width:1.4; }
+    .entity-name { font-size:20px; font-weight:700; }
+    .table-name { font-size:14px; fill:#415469; }
+    .field { font-size:15px; }
+    .identifier { font-weight:700; text-decoration:underline; }
+    .divider { stroke:#cbd6e3; stroke-width:1; }
+    .connection { fill:none; stroke:#42556b; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round; }
+    .diamond { fill:#f6f9fc; stroke:#34475d; stroke-width:1.4; }
+    .concept-label { font-size:16px; font-weight:600; text-anchor:middle; dominant-baseline:central; }
+    .multiplicity { font-size:17px; font-weight:700; text-anchor:middle; paint-order:stroke; stroke:#fff; stroke-width:5; }
+    .attribute { fill:#fff; stroke:#42556b; stroke-width:1.2; }
+    .legend { font-size:14px; fill:#34475d; }
+  </style>
+  <rect width="1593" height="755" fill="#fff"/>
+  <text x="42" y="52" class="title">电影数据仓库概念 ER 图</text>
+  <text x="44" y="82" class="subtitle">PostgreSQL <tspan class="mono">relational_full</tspan>　·　5 个实体　·　6 个联系</text>
+  <path class="divider" d="M42 105H1551"/>
+  <g id="reviews" data-storage="review.asin">
+    <title>收到评论 · review.asin</title>
+    <polyline class="connection" data-endpoint="review" points="232,312 251,312"/>
+    <text x="241" y="302" class="mono multiplicity" data-endpoint="review">N</text>
+    <polyline class="connection" data-endpoint="product" points="381,312 363,312"/>
+    <text x="372" y="302" class="mono multiplicity" data-endpoint="product">1</text>
+    <polygon class="diamond" points="251,312 307,281 363,312 307,343"/>
+    <text x="307" y="312" class="concept-label">收到评论</text>
+  </g>
+  <g id="versions" data-storage="entity_product">
+    <title>版本归属 · entity_product</title>
+    <polyline class="connection" data-endpoint="product" points="597,312 712,312"/>
+    <text x="619" y="302" class="mono multiplicity" data-endpoint="product">N</text>
+    <polyline class="connection" data-endpoint="entity" points="940,312 824,312"/>
+    <text x="918" y="302" class="mono multiplicity" data-endpoint="entity">1</text>
+    <polygon class="diamond" points="712,312 768,281 824,312 768,343"/>
+    <text x="768" y="312" class="concept-label">版本归属</text>
+  </g>
+  <g id="representative" data-storage="entity.representative_asin">
+    <title>选作代表 · entity.representative_asin</title>
+    <polyline class="connection" data-endpoint="product" points="489,279 489,166 712,166"/>
+    <text x="503" y="263" class="mono multiplicity" data-endpoint="product">1</text>
+    <polyline class="connection" data-endpoint="entity" points="1065,279 1065,166 824,166"/>
+    <text x="1079" y="263" class="mono multiplicity" data-endpoint="entity">N</text>
+    <polygon class="diamond" points="712,166 768,135 824,166 768,197"/>
+    <text x="768" y="166" class="concept-label">选作代表</text>
+  </g>
+  <g id="credits" data-storage="entity_person">
+    <title>演职署名 · entity_person</title>
+    <polyline class="connection" data-endpoint="entity" points="1190,312 1211,312"/>
+    <text x="1200" y="302" class="mono multiplicity" data-endpoint="entity">M</text>
+    <polyline class="connection" data-endpoint="person" points="1344,312 1323,312"/>
+    <text x="1334" y="302" class="mono multiplicity" data-endpoint="person">N</text>
+    <polygon class="diamond" points="1211,312 1267,281 1323,312 1267,343"/>
+    <text x="1267" y="312" class="concept-label">演职署名</text>
+  </g>
+  <g id="product_types" data-storage="product_genre">
+    <title>商品分类 · product_genre</title>
+    <polyline class="connection" data-endpoint="product" points="489,414 489,455"/>
+    <text x="503" y="439" class="mono multiplicity" data-endpoint="product">M</text>
+    <polyline class="connection" data-endpoint="genre_dim" points="672,578 489,578 489,517"/>
+    <text x="650" y="568" class="mono multiplicity" data-endpoint="genre_dim">N</text>
+    <polygon class="diamond" points="433,486 489,455 545,486 489,517"/>
+    <text x="489" y="486" class="concept-label">商品分类</text>
+  </g>
+  <g id="work_types" data-storage="entity_genre">
+    <title>作品分类 · entity_genre</title>
+    <polyline class="connection" data-endpoint="entity" points="1065,414 1065,455"/>
+    <text x="1079" y="439" class="mono multiplicity" data-endpoint="entity">M</text>
+    <polyline class="connection" data-endpoint="genre_dim" points="888,578 1065,578 1065,517"/>
+    <text x="910" y="568" class="mono multiplicity" data-endpoint="genre_dim">N</text>
+    <polygon class="diamond" points="1009,486 1065,455 1121,486 1065,517"/>
+    <text x="1065" y="486" class="concept-label">作品分类</text>
+  </g>
+  <g id="product_source" data-attribute="product_genre.source">
+    <title>来源 · product_genre.source</title>
+    <polyline class="connection"  points="545,486 584,486"/>
+    <ellipse cx="637" cy="486" rx="53" ry="22" class="attribute"/>
+    <ellipse cx="637" cy="486" rx="49" ry="18" class="attribute"/>
+    <text x="637" y="486" class="concept-label">来源</text>
+  </g>
+  <g id="work_source" data-attribute="entity_genre.source">
+    <title>来源 · entity_genre.source</title>
+    <polyline class="connection"  points="1009,486 970,486"/>
+    <ellipse cx="917" cy="486" rx="53" ry="22" class="attribute"/>
+    <ellipse cx="917" cy="486" rx="49" ry="18" class="attribute"/>
+    <text x="917" y="486" class="concept-label">来源</text>
+  </g>
+  <g id="credit_role" data-attribute="entity_person.role">
+    <title>角色 · entity_person.role</title>
+    <polyline class="connection"  points="1267,281 1267,236"/>
+    <ellipse cx="1267" cy="214" rx="53" ry="22" class="attribute"/>
+    <ellipse cx="1267" cy="214" rx="49" ry="18" class="attribute"/>
+    <text x="1267" y="214" class="concept-label">角色</text>
+  </g>
+  <g id="alias" data-attribute="person_alias.raw_name">
+    <title>别名 · person_alias.raw_name</title>
+    <polyline class="connection"  points="1447,388 1447,483"/>
+    <ellipse cx="1447" cy="505" rx="60" ry="22" class="attribute"/>
+    <ellipse cx="1447" cy="505" rx="56" ry="18" class="attribute"/>
+    <text x="1447" y="505" class="concept-label">别名</text>
+  </g>
+  <g id="review" data-entity="review" transform="translate(42 283)">
+    <rect class="entity" width="190" height="135"/>
+    <rect class="entity-header" width="190" height="57"/>
+    <text x="12" y="24" class="entity-name">评论</text>
+    <text x="12" y="45" class="mono table-name">review</text>
+    <text x="12" y="75" class="mono field identifier">review_id</text>
+    <path class="divider" d="M1 83H189"/>
+    <text x="12" y="101" class="mono field">rating</text>
+    <path class="divider" d="M1 109H189"/>
+    <text x="12" y="127" class="mono field">review_date</text>
+  </g>
+  <g id="product" data-entity="product" transform="translate(381 279)">
+    <rect class="entity" width="216" height="135"/>
+    <rect class="entity-header" width="216" height="57"/>
+    <text x="12" y="24" class="entity-name">商品</text>
+    <text x="12" y="45" class="mono table-name">product</text>
+    <text x="12" y="75" class="mono field identifier">asin</text>
+    <path class="divider" d="M1 83H215"/>
+    <text x="12" y="101" class="mono field">title</text>
+    <path class="divider" d="M1 109H215"/>
+    <text x="12" y="127" class="mono field">v8_class</text>
+  </g>
+  <g id="entity" data-entity="entity" transform="translate(940 279)">
+    <rect class="entity" width="250" height="135"/>
+    <rect class="entity-header" width="250" height="57"/>
+    <text x="12" y="24" class="entity-name">作品</text>
+    <text x="12" y="45" class="mono table-name">entity</text>
+    <text x="12" y="75" class="mono field identifier">entity_id</text>
+    <path class="divider" d="M1 83H249"/>
+    <text x="12" y="101" class="mono field">display_title</text>
+    <path class="divider" d="M1 109H249"/>
+    <text x="12" y="127" class="mono field">year</text>
+  </g>
+  <g id="person" data-entity="person" transform="translate(1344 279)">
+    <rect class="entity" width="207" height="109"/>
+    <rect class="entity-header" width="207" height="57"/>
+    <text x="12" y="24" class="entity-name">人物</text>
+    <text x="12" y="45" class="mono table-name">person</text>
+    <text x="12" y="75" class="mono field identifier">person_id</text>
+    <path class="divider" d="M1 83H206"/>
+    <text x="12" y="101" class="mono field">name</text>
+  </g>
+  <g id="genre_dim" data-entity="genre_dim" transform="translate(672 544)">
+    <rect class="entity" width="216" height="109"/>
+    <rect class="entity-header" width="216" height="57"/>
+    <text x="12" y="24" class="entity-name">类型</text>
+    <text x="12" y="45" class="mono table-name">genre_dim</text>
+    <text x="12" y="75" class="mono field identifier">genre_id</text>
+    <path class="divider" d="M1 83H215"/>
+    <text x="12" y="101" class="mono field">name_zh</text>
+  </g>
+  <g id="legend" aria-label="图例">
+    <path class="divider" d="M42 689H1551"/>
+    <rect x="43" y="710" width="24" height="17" class="entity-header"/>
+    <text x="79" y="724" class="legend">实体</text>
+    <polygon points="176,718 193,708 210,718 193,728" class="diamond"/>
+    <text x="222" y="724" class="legend">联系</text>
+    <ellipse cx="350" cy="718" rx="18" ry="10" class="attribute"/>
+    <ellipse cx="350" cy="718" rx="14" ry="7" class="attribute"/>
+    <text x="380" y="724" class="legend">多值属性</text>
+    <text x="519" y="724" class="legend"><tspan class="mono">1 / M / N</tspan><tspan>　最大基数</tspan></text>
+    <text x="728" y="724" class="legend"><tspan class="mono identifier">entity_id</tspan><tspan>　实体标识</tspan></text>
+  </g>
+</svg>

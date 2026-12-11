@@ -1,0 +1,1367 @@
+{
+  "engine": "relational",
+  "engine_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1)",
+  "database": "movie_sample",
+  "schema": "relational_full",
+  "dataset_version": "20261202",
+  "loaded_at": "2026-12-10T15:41:32+08:00",
+  "loaded_at_source": "装载器提交后写入 counts.json 的修改时间",
+  "checked_at": "2026-12-11T15:28:54+08:00",
+  "tables": {
+    "product": {
+      "rows": 253059,
+      "expected": 253059,
+      "status": "pass"
+    },
+    "review": {
+      "rows": 1916021,
+      "expected": 1916021,
+      "status": "pass"
+    },
+    "entity": {
+      "rows": 109402,
+      "expected": 109402,
+      "status": "pass"
+    },
+    "entity_product": {
+      "rows": 160584,
+      "expected": 160584,
+      "status": "pass"
+    },
+    "genre_dim": {
+      "rows": 27,
+      "expected": 27,
+      "status": "pass"
+    },
+    "product_genre": {
+      "rows": 235868,
+      "expected": 235868,
+      "status": "pass"
+    },
+    "entity_genre": {
+      "rows": 140479,
+      "expected": 140479,
+      "status": "pass"
+    },
+    "person": {
+      "rows": 226220,
+      "expected": 226220,
+      "status": "pass"
+    },
+    "person_alias": {
+      "rows": 231643,
+      "expected": 231643,
+      "status": "pass"
+    },
+    "entity_person": {
+      "rows": 583641,
+      "expected": 583641,
+      "status": "pass"
+    }
+  },
+  "checks": [
+    {
+      "id": "ROWS_product",
+      "type": "row_count",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 253059,
+      "actual": 253059,
+      "difference": 0
+    },
+    {
+      "id": "PK_product",
+      "type": "uniqueness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "asin"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_product_asin",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "asin",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_title",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "title",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_page_status",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "page_status",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_v8_class",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "v8_class",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_v8_confidence",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "v8_confidence",
+      "required": false,
+      "null_rows": 92475,
+      "null_rate": 0.36542862
+    },
+    {
+      "id": "NULL_product_category_l1",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "category_l1",
+      "required": false,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_category_path",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "category_path",
+      "required": false,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_media_format",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "media_format",
+      "required": false,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_runtime_minutes",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "runtime_minutes",
+      "required": false,
+      "null_rows": 143996,
+      "null_rate": 0.56902145
+    },
+    {
+      "id": "NULL_product_tconst",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "tconst",
+      "required": false,
+      "null_rows": 171155,
+      "null_rate": 0.67634425
+    },
+    {
+      "id": "NULL_product_imdb_match_status",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "imdb_match_status",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_director_count",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "director_count",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_actor_count",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "actor_count",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_genre_count",
+      "type": "completeness",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "genre_count",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "v8_class_enum",
+      "type": "validity",
+      "table": "product",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "商品分类应为已定义的七种取值"
+    },
+    {
+      "id": "ROWS_review",
+      "type": "row_count",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 1916021,
+      "actual": 1916021,
+      "difference": 0
+    },
+    {
+      "id": "PK_review",
+      "type": "uniqueness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "review_id"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_review_review_id",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "review_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_asin",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "asin",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_reviewer_id",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "reviewer_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_profile_name",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "profile_name",
+      "required": false,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_rating",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "rating",
+      "required": false,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_review_date",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "review_date",
+      "required": false,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_summary",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "summary",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_body",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "body",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_helpful_yes",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "helpful_yes",
+      "required": false,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_helpful_total",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "helpful_total",
+      "required": false,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_review_duplicate_count",
+      "type": "completeness",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "duplicate_count",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "rating_range",
+      "type": "validity",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "非空评分在 1 至 5 之间"
+    },
+    {
+      "id": "review_date_iso",
+      "type": "validity",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "非空评论日期是有效的 YYYY-MM-DD"
+    },
+    {
+      "id": "helpful_votes_nonnegative",
+      "type": "validity",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "有用票和总票数非负"
+    },
+    {
+      "id": "helpful_yes_le_total",
+      "type": "validity",
+      "table": "review",
+      "status": "fail",
+      "failed_rows": 8,
+      "rule": "有用票不超过总票数"
+    },
+    {
+      "id": "duplicate_count_positive",
+      "type": "validity",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "原始出现次数至少为 1"
+    },
+    {
+      "id": "ROWS_entity",
+      "type": "row_count",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 109402,
+      "actual": 109402,
+      "difference": 0
+    },
+    {
+      "id": "PK_entity",
+      "type": "uniqueness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "entity_id"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_entity_entity_id",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "entity_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_tconst",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "tconst",
+      "required": false,
+      "null_rows": 67574,
+      "null_rate": 0.61766695
+    },
+    {
+      "id": "NULL_entity_size",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "size",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_method",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "method",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_confidence",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "confidence",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_representative_asin",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "representative_asin",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_display_title",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "display_title",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_year",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "year",
+      "required": false,
+      "null_rows": 67589,
+      "null_rate": 0.61780406
+    },
+    {
+      "id": "NULL_entity_year_conflict",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "year_conflict",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_runtime_minutes",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "runtime_minutes",
+      "required": false,
+      "null_rows": 32811,
+      "null_rate": 0.29991225
+    },
+    {
+      "id": "NULL_entity_imdb_title_type",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "imdb_title_type",
+      "required": false,
+      "null_rows": 67574,
+      "null_rate": 0.61766695
+    },
+    {
+      "id": "NULL_entity_genre_count",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "genre_count",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_person_count",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "person_count",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_has_imdb_credit",
+      "type": "completeness",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "has_imdb_credit",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "entity_size_positive",
+      "type": "validity",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "作品关联的版本数至少为 1"
+    },
+    {
+      "id": "entity_year_conflict_flag",
+      "type": "validity",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "年份冲突标记取 0 或 1"
+    },
+    {
+      "id": "ROWS_entity_product",
+      "type": "row_count",
+      "table": "entity_product",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 160584,
+      "actual": 160584,
+      "difference": 0
+    },
+    {
+      "id": "PK_entity_product",
+      "type": "uniqueness",
+      "table": "entity_product",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "asin"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_entity_product_asin",
+      "type": "completeness",
+      "table": "entity_product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "asin",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_product_entity_id",
+      "type": "completeness",
+      "table": "entity_product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "entity_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "ROWS_genre_dim",
+      "type": "row_count",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 27,
+      "actual": 27,
+      "difference": 0
+    },
+    {
+      "id": "PK_genre_dim",
+      "type": "uniqueness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "genre_id"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_genre_dim_genre_id",
+      "type": "completeness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "genre_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_genre_dim_code",
+      "type": "completeness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "code",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_genre_dim_name_en",
+      "type": "completeness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "name_en",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_genre_dim_name_zh",
+      "type": "completeness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "name_zh",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_genre_dim_parent_id",
+      "type": "completeness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "parent_id",
+      "required": false,
+      "null_rows": 27,
+      "null_rate": 1.0
+    },
+    {
+      "id": "NULL_genre_dim_definition",
+      "type": "completeness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "definition",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_genre_dim_scope_note",
+      "type": "completeness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "scope_note",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_genre_dim_status",
+      "type": "completeness",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "status",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "genre_status_enum",
+      "type": "validity",
+      "table": "genre_dim",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "类型状态为 active 或 inactive"
+    },
+    {
+      "id": "ROWS_product_genre",
+      "type": "row_count",
+      "table": "product_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 235868,
+      "actual": 235868,
+      "difference": 0
+    },
+    {
+      "id": "PK_product_genre",
+      "type": "uniqueness",
+      "table": "product_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "asin",
+        "genre_id",
+        "source"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_product_genre_asin",
+      "type": "completeness",
+      "table": "product_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "asin",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_genre_genre_id",
+      "type": "completeness",
+      "table": "product_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "genre_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_product_genre_source",
+      "type": "completeness",
+      "table": "product_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "source",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "product_genre_source_enum",
+      "type": "validity",
+      "table": "product_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "商品类型来源为 imdb 或 amazon"
+    },
+    {
+      "id": "ROWS_entity_genre",
+      "type": "row_count",
+      "table": "entity_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 140479,
+      "actual": 140479,
+      "difference": 0
+    },
+    {
+      "id": "PK_entity_genre",
+      "type": "uniqueness",
+      "table": "entity_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "entity_id",
+        "genre_id",
+        "source"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_entity_genre_entity_id",
+      "type": "completeness",
+      "table": "entity_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "entity_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_genre_genre_id",
+      "type": "completeness",
+      "table": "entity_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "genre_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_genre_source",
+      "type": "completeness",
+      "table": "entity_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "source",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "entity_genre_source_enum",
+      "type": "validity",
+      "table": "entity_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "作品类型来源为 imdb 或 amazon"
+    },
+    {
+      "id": "ROWS_person",
+      "type": "row_count",
+      "table": "person",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 226220,
+      "actual": 226220,
+      "difference": 0
+    },
+    {
+      "id": "PK_person",
+      "type": "uniqueness",
+      "table": "person",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "person_id"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_person_person_id",
+      "type": "completeness",
+      "table": "person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "person_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_name",
+      "type": "completeness",
+      "table": "person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "name",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_name_key",
+      "type": "completeness",
+      "table": "person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "name_key",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_source",
+      "type": "completeness",
+      "table": "person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "source",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_name_form",
+      "type": "completeness",
+      "table": "person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "name_form",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_imdb_name_match",
+      "type": "completeness",
+      "table": "person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "imdb_name_match",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "ROWS_person_alias",
+      "type": "row_count",
+      "table": "person_alias",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 231643,
+      "actual": 231643,
+      "difference": 0
+    },
+    {
+      "id": "PK_person_alias",
+      "type": "uniqueness",
+      "table": "person_alias",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "person_id",
+        "raw_name"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_person_alias_person_id",
+      "type": "completeness",
+      "table": "person_alias",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "person_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_alias_raw_name",
+      "type": "completeness",
+      "table": "person_alias",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "raw_name",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_alias_name_key",
+      "type": "completeness",
+      "table": "person_alias",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "name_key",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_alias_source",
+      "type": "completeness",
+      "table": "person_alias",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "source",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_person_alias_name_form",
+      "type": "completeness",
+      "table": "person_alias",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "name_form",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "ROWS_entity_person",
+      "type": "row_count",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "expected": 583641,
+      "actual": 583641,
+      "difference": 0
+    },
+    {
+      "id": "PK_entity_person",
+      "type": "uniqueness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "columns": [
+        "entity_id",
+        "person_id",
+        "role"
+      ],
+      "null_rows": 0,
+      "duplicate_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "NULL_entity_person_entity_id",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "entity_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_person_person_id",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "person_id",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_person_role",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "role",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_person_sources",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "sources",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_person_confidence",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "confidence",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_person_link_method",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "link_method",
+      "required": true,
+      "null_rows": 0,
+      "null_rate": 0.0
+    },
+    {
+      "id": "NULL_entity_person_page_link_method",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "page_link_method",
+      "required": false,
+      "null_rows": 252802,
+      "null_rate": 0.4331464
+    },
+    {
+      "id": "NULL_entity_person_via_asin",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "via_asin",
+      "required": false,
+      "null_rows": 252802,
+      "null_rate": 0.4331464
+    },
+    {
+      "id": "NULL_entity_person_ordering",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "ordering",
+      "required": false,
+      "null_rows": 231995,
+      "null_rate": 0.39749606
+    },
+    {
+      "id": "NULL_entity_person_character",
+      "type": "completeness",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "character",
+      "required": false,
+      "null_rows": 243369,
+      "null_rate": 0.41698407
+    },
+    {
+      "id": "role_enum",
+      "type": "validity",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "人物关系角色为 actor 或 director"
+    },
+    {
+      "id": "entity_person_sources_enum",
+      "type": "validity",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "rule": "人物关系来源为 imdb、page 或 imdb,page"
+    },
+    {
+      "id": "FK_review_asin",
+      "type": "referential_integrity",
+      "table": "review",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "asin",
+      "references": "product.asin",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_entity_representative_asin",
+      "type": "referential_integrity",
+      "table": "entity",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "representative_asin",
+      "references": "product.asin",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_entity_product_asin",
+      "type": "referential_integrity",
+      "table": "entity_product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "asin",
+      "references": "product.asin",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_entity_product_entity_id",
+      "type": "referential_integrity",
+      "table": "entity_product",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "entity_id",
+      "references": "entity.entity_id",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_product_genre_asin",
+      "type": "referential_integrity",
+      "table": "product_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "asin",
+      "references": "product.asin",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_product_genre_genre_id",
+      "type": "referential_integrity",
+      "table": "product_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "genre_id",
+      "references": "genre_dim.genre_id",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_entity_genre_entity_id",
+      "type": "referential_integrity",
+      "table": "entity_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "entity_id",
+      "references": "entity.entity_id",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_entity_genre_genre_id",
+      "type": "referential_integrity",
+      "table": "entity_genre",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "genre_id",
+      "references": "genre_dim.genre_id",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_person_alias_person_id",
+      "type": "referential_integrity",
+      "table": "person_alias",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "person_id",
+      "references": "person.person_id",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_entity_person_entity_id",
+      "type": "referential_integrity",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "entity_id",
+      "references": "entity.entity_id",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    },
+    {
+      "id": "FK_entity_person_person_id",
+      "type": "referential_integrity",
+      "table": "entity_person",
+      "status": "pass",
+      "failed_rows": 0,
+      "column": "person_id",
+      "references": "person.person_id",
+      "orphan_rows": 0,
+      "constraint_validated": true
+    }
+  ],
+  "summary": {
+    "total": 120,
+    "passed": 119,
+    "failed": 1
+  }
+}

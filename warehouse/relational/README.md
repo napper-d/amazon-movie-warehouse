@@ -13,10 +13,214 @@
 | `quality/` | `quality_report.json` 与检查说明 |
 | `adapter.py` | 适配器入口 |
 
-## 本地运行
+## B01 抽样闭环
 
-[todo] 连接配置、初始化、装载与冒烟命令。
+以下命令在仓库根目录的 PowerShell 中运行。B01 使用 PostgreSQL 里的作品维表，SQLite 抽样库提供装载数据。
 
-## 状态
+### 1. 连接 PostgreSQL
 
-[todo] 模型、装载、查询、优化进度。
+如果有现成的 PostgreSQL 实例，在当前 PowerShell 或仓库根目录的本地 `.env` 中设置 `RELATIONAL_DSN`。账号需要能在目标数据库中创建 schema 和表。
+
+也可以启动 Docker Desktop 后，用以下命令启动本地 PostgreSQL 16。保持同一个 PowerShell 窗口，以便后续命令继承连接信息。
+
+```powershell
+$r2Password = [guid]::NewGuid().ToString('N')
+docker run --name amazon-movies-r2-b01 -e POSTGRES_USER=r2 -e "POSTGRES_PASSWORD=$r2Password" -e POSTGRES_DB=movie_sample -p 127.0.0.1:55432:5432 -d postgres:16
+$env:RELATIONAL_DSN = "host=127.0.0.1 port=55432 dbname=movie_sample user=r2 password=$r2Password"
+docker exec amazon-movies-r2-b01 pg_isready -h 127.0.0.1 -U r2 -d movie_sample
+```
+
+看到 `accepting connections` 后继续。如果容器已经启动，保留原来的数据库用户和密码。
+
+### 2. 安装驱动并装载抽样数据
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r warehouse/relational/requirements.txt
+```
+
+首次生成抽样库时，先在 `.env` 中设置 `MOVIE_DATA_DB`，再运行 `python scripts/make_sample.py`。已有抽样库时可以直接装载，脚本默认读取 `SAMPLE_DB`，或使用 `data/sample.sqlite`。
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/load/sample_entity.py
+```
+
+脚本按 `entity_id` 保持一条作品一行，保留空年份。每次运行会在同一事务里重新装载作品维表和作品—商品桥表，核对源和目标的行数。默认抽样应装载 5,000 条作品和 9,628 条作品—商品关系。
+
+### 3. 查询并比对 golden
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/adapter.py --once --query B01
+.\.venv\Scripts\python.exe bench/runner.py --query B01 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B01.json
+```
+
+B01 使用查询目录中的默认年份范围 1900 至 2030，并按年份统计作品数。runner 默认预热 1 次，正式跑 5 次。默认抽样的预期结果为 `relational B01: ok`、`rows=120`、`golden=match`，归档见 `bench/results/20261202-sample/relational/B01.json`。
+
+## 阶段 1 全量装载与行数校验
+
+全量业务表位于 `relational_full`。沿用前面已经连通的 `RELATIONAL_DSN`，并在 `.env` 中将 `MOVIE_DATA_DB` 指向完整交付包。若交付包路径另有配置，可为校验和装载命令分别传入 `--db`。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_package.py
+.\.venv\Scripts\python.exe warehouse/relational/load/full_tables.py
+```
+
+装载器先确认 SQLite 的 10 张业务表行数与 manifest 一致，再按外键依赖顺序分批执行 PostgreSQL `COPY`。这 10 张表保留源列与业务键，类型关系保留 `source`。每次装载会在同一事务中重装 `relational_full` 的这 10 张表。全部 PostgreSQL 实测行数一致后才提交，失败会回滚。
+
+成功提交后，装载器将 PostgreSQL 实测行数写入 `quality/counts.json`。用仓库统一校验脚本逐表核对。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/validate_counts.py --engine relational
+```
+
+对版本 `20261202`，预期装载 **3,856,944 行**，验收输出应为 10 张表全部 `pass`、差值均为 `0`。
+
+### 生成全量质量报告
+
+沿用 `RELATIONAL_DSN`，对 PostgreSQL 16 的 `relational_full` 执行只读检查。
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/quality/check_full.py
+```
+
+报告写入 `quality/quality_report.json`，记录行数、主键重复与空值、外键孤儿、逐列空值率和值域检查。允许为空的字段记录实际缺失率。有规则失败时仍会生成报告，退出码为 1。报告用 `counts.json` 的写入时间标记装载完成，并单独记录实际检查时间。
+
+## B02 年度评论量与均分
+
+沿用 B01 的 `RELATIONAL_DSN` 和 `SAMPLE_DB`。先装载 B02 所需的抽样商品与评论到 `relational_sample`，预期 `dim_product` 有 10,228 行，`fact_review` 有 63,740 行。
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/load/sample_reviews.py
+```
+
+查询通过商品分类筛选电影，按评论日期取年。评论量按行计数，均分忽略空评分并保留三位小数。
+
+```powershell
+.\.venv\Scripts\python.exe bench/runner.py --query B02 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B02.json
+```
+
+预期输出为 `relational B02: ok`、`rows=15`、`golden=match`。明细归档在 `bench/results/20261202-sample/relational/B02.json`。
+
+## B05 片名检索与版本数
+
+用 `sample_entity.py` 更新抽样作品的 `size` 和作品—商品关系。B05 使用 B02 已装载的抽样评论。若首次部署，先按上一节装载抽样商品和评论。
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/load/sample_entity.py
+.\.venv\Scripts\python.exe bench/runner.py --query B05 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B05.json
+```
+
+默认用关键词 `Harry` 检索，最多返回 20 条。查询返回作品版本数、对应商品数和评论数，并保留零评论的命中作品。预期输出为 `relational B05: ok`、`rows=7`、`golden=match`。明细归档在 `bench/results/20261202-sample/relational/B05.json`。
+
+## B06 导演作品数
+
+先装载同一抽样库的人物维表和作品—人物桥表，再用 runner 比对仓库中的 B06 golden。
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/load/sample_people.py
+.\.venv\Scripts\python.exe bench/runner.py --query B06 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B06.json
+```
+
+默认按姓名查询 Alfred Hitchcock，严格口径只统计 IMDb 支撑的导演边。抽样结果预期为 1 行、20 部作品。需要从 SQLite 参考查询复算 golden 时，运行 `python scripts/generate_golden.py --queries B06`。
+
+## B07 演员参演与主演作品数
+
+重新运行人物装载命令，填充作品—人物桥表的 `ordering`。仓库的 B07 golden 来自同一份 SQLite 抽样库。
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/load/sample_people.py
+.\.venv\Scripts\python.exe bench/runner.py --query B07 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B07.json
+```
+
+默认查 Robert De Niro，严格口径下预期返回 1 行、参演 5 部、主演 4 部。主演依据有效演员排序是否不超过 5。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B07`。
+
+## B08 各类型电影数
+
+装载抽样类型维表和作品—类型桥表，再用 runner 比对同一份 SQLite 抽样库生成的 golden。
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/load/sample_genres.py
+.\.venv\Scripts\python.exe bench/runner.py --query B08 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B08.json
+```
+
+默认使用 IMDb 严格口径，返回 25 个有命中作品的类型。可通过 `genre_id` 指定类型，例如 `G_DRAMA`。覆盖口径下同一作品属于同一类型的两条来源记录只计一次。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B08`。
+
+## B09 演员—演员合作 TopN
+
+复用 B06、B07 装载的抽样人物及作品—人物关系，以及 B08 装载的作品—类型关系。首次部署时先运行 `sample_people.py` 和 `sample_genres.py`。
+
+```powershell
+.\.venv\Scripts\python.exe bench/runner.py --query B09 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B09.json
+```
+
+默认至少共同参演 3 部作品，返回前 20 对，采用 IMDb 严格口径。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B09`。
+
+## B11 高分电影 TopN
+
+复用已装载的抽样作品维表、作品—商品桥表和评论事实表。
+
+```powershell
+.\.venv\Scripts\python.exe bench/runner.py --query B11 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B11.json
+```
+
+默认每部作品至少 50 条评论、均分至少 4.0（满分 5），返回前 10 部。用原始均分筛选和排序，输出均分保留三位小数。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B11`。
+
+## B12 类型与年代统计
+
+复用已装载的抽样作品、评论和类型关系。默认查剧情类（`G_DRAMA`）2010–2024 年。查询按作品上映年分组，保留零评论作品，均分按非空评论评分计算。
+
+```powershell
+.\.venv\Scripts\python.exe bench/runner.py --query B12 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B12.json
+```
+
+默认预期 15 行。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B12`。
+
+## B13 非电影数据量
+
+复用 B02 的抽样商品维表，按 `v8_class` 统计全部分类。抽样 golden 的占比分母是 10,228 个抽样商品。
+
+```powershell
+.\.venv\Scripts\python.exe bench/runner.py --query B13 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B13.json
+```
+
+默认预期 7 行。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B13`。核对全量构成时，将 B13 SQL 的数据表换为 `relational_full.product`，全量占比分母为 253,059。
+
+## B14 哈利波特系列溯源
+
+复用 B05、B11 的抽样作品、作品—商品桥表和评论事实表。默认按影片标题中含 `Harry Potter` 的作品统计三项总量，并返回排序第一的匹配作品明细。
+
+```powershell
+.\.venv\Scripts\python.exe bench/runner.py --query B14 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B14.json
+```
+
+默认抽样结果有 1 个匹配作品、9 个商品、0 条评论。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B14`。
+
+## 阶段 4 PostgreSQL 全量基准
+
+设置 `RELATIONAL_DSN` 并完成全量装载。以下命令从仓库根目录逐条运行 8 条核心查询，使用目录默认参数。底层表为 `relational_full`，每条查询预热 1 次、正式运行 5 次。全量结果使用单独的数据版本目录。
+
+```powershell
+$fullSource = .\.venv\Scripts\python.exe -X utf8 -c "from scripts.config import get_path; print(get_path('MOVIE_DATA_DB', required=True))"
+.\.venv\Scripts\python.exe scripts/verify_package.py --db "$fullSource"
+if ($LASTEXITCODE -ne 0) { throw '交付包校验失败' }
+foreach ($query in 'B01','B02','B05','B06','B07','B08','B09','B11') {
+    .\.venv\Scripts\python.exe bench/runner.py --query $query --engine relational --adapter warehouse/relational/adapter.py --adapter-arg=--scope --adapter-arg=full --source-db "$fullSource" --dataset-version 20261202 --no-golden
+    if ($LASTEXITCODE -ne 0) { throw "$query 基准运行失败" }
+}
+```
+
+汇总位于 `bench/results/20261202/summary.csv`，每次运行的引擎耗时和端到端耗时可在同目录的 `relational/*.json` 查询。优化前快照位于 `bench/results/20261202/baseline/`。
+
+2026-12-11 在当前优化配置下统一复测 8 条核心查询，40 次正式运行与基线结果哈希一致。PostgreSQL 最终快照位于 `bench/results/20261202/final/`。 [最终全量复测](optimization/final_benchmark.md) · [R2 治理交接](../../governance/README.md#r2-postgresql-交接)
+
+全量 B09 的演员对预聚合、部署方式、执行计划和 runner 对比见 [B09 优化记录](optimization/B09.md)。
+
+全量 B02 的年度评论汇总、部署方式、执行计划和 runner 对比见 [B02 优化记录](optimization/B02.md)。
+
+全量 B11 的作品评分汇总、排名索引、执行计划和 runner 对比见 [B11 优化记录](optimization/B11.md)。
+
+全量 B05 的片名三元组索引、评论汇总复用、执行计划和 runner 对比见 [B05 优化记录](optimization/B05.md)。
+
+全量 B08 的双口径类型计数汇总、执行计划和 runner 对比见 [B08 优化记录](optimization/B08.md)。
+
+全量 B07 的人物查询索引、执行计划和 runner 对比见 [B07 优化记录](optimization/B07.md)。
