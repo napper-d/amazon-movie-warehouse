@@ -1,6 +1,6 @@
 {
   "engine": "distributed",
-  "loaded_at": "2026-12-07T16:43:33.610960+08:00",
+  "loaded_at": "2026-12-12T16:25:33.513265+08:00",
   "tables": {
     "genre_dim": 27,
     "product": 10228,

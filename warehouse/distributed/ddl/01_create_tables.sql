@@ -143,8 +143,9 @@ LOCATION '__DATA_ROOT__/entity_genre'
 TBLPROPERTIES ('parquet.compression' = 'snappy');
 
 -- ---------------------------------------------------------------------
--- 6. 人物表（226,220 行，6 列，按 person_id 分桶 16）
---    与 person_alias 同键分桶，可实现桶级 join 免 shuffle
+-- 6. 人物表（226,220 行，6 列）
+--    分桶说明：导出的 Parquet 未按 16 桶组织，声明 CLUSTERED BY 会触发
+--    INVALID_BUCKET_FILE。分桶作为 optimization/ 里的独立实验。
 -- ---------------------------------------------------------------------
 CREATE EXTERNAL TABLE IF NOT EXISTS person (
   person_id        STRING,
@@ -155,11 +156,12 @@ CREATE EXTERNAL TABLE IF NOT EXISTS person (
   imdb_name_match  BIGINT
 )
 USING PARQUET
-CLUSTERED BY (person_id) INTO 16 BUCKETS
 LOCATION '__DATA_ROOT__/person'
 TBLPROPERTIES ('parquet.compression' = 'snappy');
 
 -- 人物别名（231,643 行，5 列）
+-- 分桶说明：导出的 Parquet 未按 16 桶组织，声明 CLUSTERED BY 会触发
+-- INVALID_BUCKET_FILE。分桶作为 optimization/ 里的独立实验（rebuild_bucketed）。
 CREATE EXTERNAL TABLE IF NOT EXISTS person_alias (
   person_id  STRING,
   raw_name   STRING,
@@ -168,11 +170,10 @@ CREATE EXTERNAL TABLE IF NOT EXISTS person_alias (
   name_form  STRING
 )
 USING PARQUET
-CLUSTERED BY (person_id) INTO 16 BUCKETS
 LOCATION '__DATA_ROOT__/person_alias'
 TBLPROPERTIES ('parquet.compression' = 'snappy');
 
--- 实体—人物（583,641 行，10 列，按 entity_id 分桶 16）
+-- 实体—人物（583,641 行，10 列）
 -- 注意 ordering 是 TEXT，主演判定必须 CAST(ordering AS INT)
 CREATE EXTERNAL TABLE IF NOT EXISTS entity_person (
   entity_id         STRING,
@@ -187,6 +188,5 @@ CREATE EXTERNAL TABLE IF NOT EXISTS entity_person (
   character         STRING
 )
 USING PARQUET
-CLUSTERED BY (entity_id) INTO 16 BUCKETS
 LOCATION '__DATA_ROOT__/entity_person'
 TBLPROPERTIES ('parquet.compression' = 'snappy');

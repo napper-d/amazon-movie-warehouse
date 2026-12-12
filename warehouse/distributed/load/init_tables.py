@@ -175,9 +175,31 @@ def analyze(spark) -> None:
     print("统计信息已收集")
 
 
+def drop_all_tables(spark) -> None:
+    """删除 movie_dw 下全部表，用于 DDL 变更后重建。
+
+    CREATE EXTERNAL TABLE IF NOT EXISTS 不会更新已存在表的元数据，
+    表定义改了（例如去掉分桶）必须显式 DROP 再建。
+    只删元数据，Parquet 文件保留在磁盘上。
+    """
+    spark.sql("CREATE DATABASE IF NOT EXISTS movie_dw")
+    names = [
+        row["tableName"]
+        for row in spark.sql("SHOW TABLES IN movie_dw").collect()
+    ]
+    for name in names:
+        spark.sql(f"DROP TABLE IF EXISTS movie_dw.{name}")
+    print(f"已删除 {len(names)} 张表（Parquet 文件保留）")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="建表并装载 Parquet")
     parser.add_argument("--skip-analyze", action="store_true", help="跳过 ANALYZE")
+    parser.add_argument(
+        "--recreate",
+        action="store_true",
+        help="先删除已有表再重建（DDL 变更后使用）",
+    )
     args = parser.parse_args()
 
     if not DDL_FILE.exists():
@@ -197,6 +219,9 @@ def main() -> int:
     print(f"Spark {spark.version}")
 
     try:
+        if args.recreate:
+            drop_all_tables(spark)
+
         run_ddl(spark)
 
         print("\n分区注册：")
