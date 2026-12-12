@@ -1,0 +1,16 @@
+{
+  "engine": "distributed",
+  "loaded_at": "2026-12-07T16:43:33.610960+08:00",
+  "tables": {
+    "genre_dim": 27,
+    "product": 10228,
+    "review": 63740,
+    "entity": 5000,
+    "entity_product": 9628,
+    "product_genre": 25612,
+    "entity_genre": 13825,
+    "person": 34817,
+    "person_alias": 36809,
+    "entity_person": 53970
+  }
+}

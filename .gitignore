@@ -12,3 +12,14 @@ data/*.csv
 bench/results/*
 !bench/results/.gitkeep
 warehouse/**/output/
+
+# 各库派生数据：Parquet、metastore、warehouse 目录，不入库
+warehouse/*/data/
+# Windows Hadoop 原生库（hadoop.dll 为二进制发行物，不入库）
+warehouse/distributed/load/hadoop-bin/bin/*.dll
+warehouse/distributed/load/hadoop-bin/bin/*.exe
+# 本地临时目录
+_wheel_tmp/
+spark-warehouse/
+derby.log
+metastore_db/
