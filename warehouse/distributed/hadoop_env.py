@@ -162,6 +162,12 @@ def spark_builder(app_name: str):
         .config("spark.sql.sources.bucketing.enabled", "true")
         # 关闭 UI，避免端口占用和额外开销
         .config("spark.ui.enabled", "false")
+        # local 模式下若 driver 用主机名注册，会解析到 WSL/虚拟网卡地址，
+        # 导致 shuffle 拉取连接超时（Failed to connect to *.mshome.net）。
+        # 显式绑定回环地址，避免跨网卡通信。
+        .config("spark.driver.host", os.environ.get("SPARK_DRIVER_HOST", "127.0.0.1"))
+        .config("spark.driver.bindAddress", os.environ.get("SPARK_DRIVER_HOST", "127.0.0.1"))
+        .config("spark.blockManager.port", os.environ.get("SPARK_BLOCK_MANAGER_PORT", "0"))
         # JDK 17+ 反射访问 + hadoop.dll 的 java.library.path
         .config("spark.driver.extraJavaOptions", java_opts)
         .config("spark.executor.extraJavaOptions", java_opts)

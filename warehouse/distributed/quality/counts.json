@@ -1,16 +1,16 @@
 {
   "engine": "distributed",
-  "loaded_at": "2026-12-12T16:25:33.513265+08:00",
+  "loaded_at": "2026-12-12T16:30:26.469309+08:00",
   "tables": {
     "genre_dim": 27,
-    "product": 10228,
-    "review": 63740,
-    "entity": 5000,
-    "entity_product": 9628,
-    "product_genre": 25612,
-    "entity_genre": 13825,
-    "person": 34817,
-    "person_alias": 36809,
-    "entity_person": 53970
+    "product": 253059,
+    "review": 1916021,
+    "entity": 109402,
+    "entity_product": 160584,
+    "product_genre": 235868,
+    "entity_genre": 140479,
+    "person": 226220,
+    "person_alias": 231643,
+    "entity_person": 583641
   }
 }
