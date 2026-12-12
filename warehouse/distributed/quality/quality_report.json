@@ -1,0 +1,385 @@
+{
+  "engine": "distributed",
+  "engine_version": "Spark 3.5.10",
+  "dataset_version": "20261202",
+  "loaded_at": "2026-12-12T16:44:01.342776+08:00",
+  "tables": {
+    "genre_dim": {
+      "rows": 27,
+      "expected": 27,
+      "status": "pass"
+    },
+    "product": {
+      "rows": 253059,
+      "expected": 253059,
+      "status": "pass"
+    },
+    "review": {
+      "rows": 1916021,
+      "expected": 1916021,
+      "status": "pass"
+    },
+    "entity": {
+      "rows": 109402,
+      "expected": 109402,
+      "status": "pass"
+    },
+    "entity_product": {
+      "rows": 160584,
+      "expected": 160584,
+      "status": "pass"
+    },
+    "product_genre": {
+      "rows": 235868,
+      "expected": 235868,
+      "status": "pass"
+    },
+    "entity_genre": {
+      "rows": 140479,
+      "expected": 140479,
+      "status": "pass"
+    },
+    "person": {
+      "rows": 226220,
+      "expected": 226220,
+      "status": "pass"
+    },
+    "person_alias": {
+      "rows": 231643,
+      "expected": 231643,
+      "status": "pass"
+    },
+    "entity_person": {
+      "rows": 583641,
+      "expected": 583641,
+      "status": "pass"
+    }
+  },
+  "checks": [
+    {
+      "id": "ROWS_genre_dim",
+      "type": "row_count",
+      "table": "genre_dim",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_product",
+      "type": "row_count",
+      "table": "product",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_review",
+      "type": "row_count",
+      "table": "review",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_entity",
+      "type": "row_count",
+      "table": "entity",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_entity_product",
+      "type": "row_count",
+      "table": "entity_product",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_product_genre",
+      "type": "row_count",
+      "table": "product_genre",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_entity_genre",
+      "type": "row_count",
+      "table": "entity_genre",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_person",
+      "type": "row_count",
+      "table": "person",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_person_alias",
+      "type": "row_count",
+      "table": "person_alias",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "ROWS_entity_person",
+      "type": "row_count",
+      "table": "entity_person",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_genre_dim",
+      "type": "uniqueness",
+      "table": "genre_dim",
+      "columns": [
+        "genre_id"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_product",
+      "type": "uniqueness",
+      "table": "product",
+      "columns": [
+        "asin"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_entity",
+      "type": "uniqueness",
+      "table": "entity",
+      "columns": [
+        "entity_id"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_entity_product",
+      "type": "uniqueness",
+      "table": "entity_product",
+      "columns": [
+        "asin"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_product_genre",
+      "type": "uniqueness",
+      "table": "product_genre",
+      "columns": [
+        "asin",
+        "genre_id",
+        "source"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_entity_genre",
+      "type": "uniqueness",
+      "table": "entity_genre",
+      "columns": [
+        "entity_id",
+        "genre_id",
+        "source"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_person",
+      "type": "uniqueness",
+      "table": "person",
+      "columns": [
+        "person_id"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_entity_product_entity",
+      "type": "referential_integrity",
+      "table": "entity_product",
+      "column": "entity_id",
+      "references": "entity.entity_id",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_entity_product_product",
+      "type": "referential_integrity",
+      "table": "entity_product",
+      "column": "asin",
+      "references": "product.asin",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_product_genre_asin",
+      "type": "referential_integrity",
+      "table": "product_genre",
+      "column": "asin",
+      "references": "product.asin",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_product_genre_genre",
+      "type": "referential_integrity",
+      "table": "product_genre",
+      "column": "genre_id",
+      "references": "genre_dim.genre_id",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_entity_genre_entity",
+      "type": "referential_integrity",
+      "table": "entity_genre",
+      "column": "entity_id",
+      "references": "entity.entity_id",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_entity_genre_genre",
+      "type": "referential_integrity",
+      "table": "entity_genre",
+      "column": "genre_id",
+      "references": "genre_dim.genre_id",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_entity_person_entity",
+      "type": "referential_integrity",
+      "table": "entity_person",
+      "column": "entity_id",
+      "references": "entity.entity_id",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_entity_person_person",
+      "type": "referential_integrity",
+      "table": "entity_person",
+      "column": "person_id",
+      "references": "person.person_id",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_person_alias_person",
+      "type": "referential_integrity",
+      "table": "person_alias",
+      "column": "person_id",
+      "references": "person.person_id",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "null_review_rating",
+      "type": "null_rate",
+      "table": "review",
+      "column": "rating",
+      "null_rows": 0,
+      "null_rate": 0.0,
+      "status": "info"
+    },
+    {
+      "id": "null_review_date",
+      "type": "null_rate",
+      "table": "review",
+      "column": "review_date",
+      "null_rows": 0,
+      "null_rate": 0.0,
+      "status": "info"
+    },
+    {
+      "id": "null_entity_year",
+      "type": "null_rate",
+      "table": "entity",
+      "column": "year",
+      "null_rows": 67589,
+      "null_rate": 0.617804,
+      "status": "info"
+    },
+    {
+      "id": "null_entity_tconst",
+      "type": "null_rate",
+      "table": "entity",
+      "column": "tconst",
+      "null_rows": 67574,
+      "null_rate": 0.617667,
+      "status": "info"
+    },
+    {
+      "id": "null_person_name",
+      "type": "null_rate",
+      "table": "person",
+      "column": "name",
+      "null_rows": 0,
+      "null_rate": 0.0,
+      "status": "info"
+    },
+    {
+      "id": "null_entity_person_ordering",
+      "type": "null_rate",
+      "table": "entity_person",
+      "column": "ordering",
+      "null_rows": 231995,
+      "null_rate": 0.397496,
+      "status": "info"
+    },
+    {
+      "id": "range_rating_1_5",
+      "type": "validity",
+      "table": "review",
+      "column": "rating",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "range_entity_year",
+      "type": "validity",
+      "table": "entity",
+      "column": "year",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "range_entity_person_role",
+      "type": "validity",
+      "table": "entity_person",
+      "column": "role",
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PARTITION_product",
+      "type": "partition_coverage",
+      "table": "product",
+      "partitions": 7,
+      "expected_min": 1,
+      "status": "pass"
+    },
+    {
+      "id": "PARTITION_review",
+      "type": "partition_coverage",
+      "table": "review",
+      "partitions": 182,
+      "expected_min": 1,
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0,
+    "informational": 6
+  }
+}
