@@ -1,0 +1,480 @@
+{
+  "engine": "distributed",
+  "generated_at": "2026-12-12T16:41:55.362271+08:00",
+  "runs_per_experiment": 5,
+  "warmup": 1,
+  "experiments": [
+    {
+      "name": "分区裁剪",
+      "query": "B02 变体：某一年 vs 全部年份的评论聚合（用分区列过滤）",
+      "baseline": {
+        "label": "不带分区条件（全部分区）",
+        "median_ms": 2871.973,
+        "min_ms": 2775.296,
+        "max_ms": 3220.778,
+        "runs": [
+          3220.778,
+          2966.557,
+          2775.296,
+          2871.973,
+          2775.637
+        ],
+        "row_count": 1,
+        "plan_markers": [
+          "BroadcastHashJoinx2",
+          "Exchangex4",
+          "HashAggregatex4",
+          "ColumnarToRowx2",
+          "Scan parquetx4",
+          "FileScanx4"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   *(3) HashAggregate(keys=[], functions=[count(1), avg(rating#7)], output=[n#47L, avg_rating#48])",
+          "   +- ShuffleQueryStage 1",
+          "      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=266]",
+          "         +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_avg(rating#7)], output=[count#56L, sum#57, count#58L])",
+          "            +- *(2) Project [rating#7]",
+          "               +- *(2) BroadcastHashJoin [asin#4], [asin#16], Inner, BuildRight, false",
+          "                  :- *(2) Project [asin#4, rating#7]",
+          "                  :  +- *(2) Filter (isnotnull(review_date#8) AND isnotnull(asin#4))",
+          "                  :     +- *(2) ColumnarToRow",
+          "                  :        +- FileScan parquet spark_catalog.movie_dw.review[asin#4,rating#7,review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8), isnotnull(asin#4)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date), IsNotNull(asin)], ReadSchema: struct<asin:string,rating:double,review_date:date>",
+          "                  +- BroadcastQueryStage 0",
+          "                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=209]",
+          "                        +- *(1) Project [asin#16]",
+          "                           +- *(1) Filter isnotnull(asin#16)",
+          "                              +- *(1) ColumnarToRow",
+          "                                 +- FileScan parquet spark_catalog.movie_dw.product[asin#16,v8_class#29] Batched: true, DataFilters: [isnotnull(asin#16)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [isnotnull(v8_class#29), (v8_class#29 = movie)], PushedFilters: [IsNotNull(asin)], ReadSchema: struct<asin:string>"
+        ]
+      },
+      "optimized": {
+        "label": "review_year = 2010（单年分区）",
+        "median_ms": 453.994,
+        "min_ms": 427.753,
+        "max_ms": 502.178,
+        "runs": [
+          453.994,
+          427.753,
+          441.188,
+          458.965,
+          502.178
+        ],
+        "row_count": 1,
+        "plan_markers": [
+          "BroadcastHashJoinx2",
+          "Exchangex4",
+          "HashAggregatex4",
+          "ColumnarToRowx2",
+          "Scan parquetx4",
+          "FileScanx4"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   *(3) HashAggregate(keys=[], functions=[count(1), avg(rating#7)], output=[n#155L, avg_rating#156])",
+          "   +- ShuffleQueryStage 1",
+          "      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1130]",
+          "         +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_avg(rating#7)], output=[count#164L, sum#165, count#166L])",
+          "            +- *(2) Project [rating#7]",
+          "               +- *(2) BroadcastHashJoin [asin#4], [asin#16], Inner, BuildRight, false",
+          "                  :- *(2) Project [asin#4, rating#7]",
+          "                  :  +- *(2) Filter (isnotnull(review_date#8) AND isnotnull(asin#4))",
+          "                  :     +- *(2) ColumnarToRow",
+          "                  :        +- FileScan parquet spark_catalog.movie_dw.review[asin#4,rating#7,review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8), isnotnull(asin#4)], Format: Parquet, Location: InMemoryFileIndex(12 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_..., PartitionFilters: [isnotnull(review_year#14), (review_year#14 = 2010)], PushedFilters: [IsNotNull(review_date), IsNotNull(asin)], ReadSchema: struct<asin:string,rating:double,review_date:date>",
+          "                  +- BroadcastQueryStage 0",
+          "                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=1073]",
+          "                        +- *(1) Project [asin#16]",
+          "                           +- *(1) Filter isnotnull(asin#16)",
+          "                              +- *(1) ColumnarToRow",
+          "                                 +- FileScan parquet spark_catalog.movie_dw.product[asin#16,v8_class#29] Batched: true, DataFilters: [isnotnull(asin#16)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [isnotnull(v8_class#29), (v8_class#29 = movie)], PushedFilters: [IsNotNull(asin)], ReadSchema: struct<asin:string>"
+        ]
+      },
+      "extra": {
+        "total_partitions": 182,
+        "partitions_scanned_baseline": 0,
+        "partitions_scanned_optimized": 0
+      },
+      "id": "1",
+      "delta_ms": -2417.979,
+      "delta_pct": -84.19
+    },
+    {
+      "name": "广播 join",
+      "query": "B08 类型电影数（entity_genre join genre_dim）",
+      "baseline": {
+        "label": "禁用广播（SortMergeJoin）",
+        "median_ms": 392.675,
+        "min_ms": 354.932,
+        "max_ms": 435.099,
+        "runs": [
+          435.099,
+          392.675,
+          400.95,
+          379.673,
+          354.932
+        ],
+        "row_count": 27,
+        "plan_markers": [
+          "SortMergeJoinx2",
+          "Exchangex6",
+          "HashAggregatex8",
+          "ColumnarToRowx2",
+          "Scan parquetx4",
+          "FileScanx4"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   *(6) Sort [entity_count#314L DESC NULLS LAST], true, 0",
+          "   +- AQEShuffleRead coalesced",
+          "      +- ShuffleQueryStage 2",
+          "         +- Exchange rangepartitioning(entity_count#314L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=2334]",
+          "            +- *(5) HashAggregate(keys=[genre_id#280, name_zh#285], functions=[count(distinct entity_id#279)], output=[genre_id#280, name_zh#285, entity_count#314L])",
+          "               +- *(5) HashAggregate(keys=[genre_id#280, name_zh#285], functions=[partial_count(distinct entity_id#279)], output=[genre_id#280, name_zh#285, count#321L])",
+          "                  +- *(5) HashAggregate(keys=[genre_id#280, name_zh#285, entity_id#279], functions=[], output=[genre_id#280, name_zh#285, entity_id#279])",
+          "                     +- *(5) HashAggregate(keys=[genre_id#280, name_zh#285, entity_id#279], functions=[], output=[genre_id#280, name_zh#285, entity_id#279])",
+          "                        +- *(5) Project [entity_id#279, genre_id#280, name_zh#285]",
+          "                           +- *(5) SortMergeJoin [genre_id#280], [genre_id#282], Inner",
+          "                              :- *(3) Sort [genre_id#280 ASC NULLS FIRST], false, 0",
+          "                              :  +- AQEShuffleRead coalesced",
+          "                              :     +- ShuffleQueryStage 0",
+          "                              :        +- Exchange hashpartitioning(genre_id#280, 200), ENSURE_REQUIREMENTS, [plan_id=2169]",
+          "                              :           +- *(1) Project [entity_id#279, genre_id#280]",
+          "                              :              +- *(1) Filter ((isnotnull(source#281) AND (source#281 = imdb)) AND isnotnull(genre_id#280))"
+        ]
+      },
+      "optimized": {
+        "label": "自动广播（BroadcastHashJoin）",
+        "median_ms": 506.839,
+        "min_ms": 500.531,
+        "max_ms": 539.088,
+        "runs": [
+          516.005,
+          506.839,
+          539.088,
+          500.531,
+          501.203
+        ],
+        "row_count": 27,
+        "plan_markers": [
+          "BroadcastHashJoinx2",
+          "Exchangex8",
+          "HashAggregatex8",
+          "ColumnarToRowx2",
+          "Scan parquetx4",
+          "FileScanx4"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   *(5) Sort [entity_count#453L DESC NULLS LAST], true, 0",
+          "   +- AQEShuffleRead coalesced",
+          "      +- ShuffleQueryStage 3",
+          "         +- Exchange rangepartitioning(entity_count#453L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=4177]",
+          "            +- *(4) HashAggregate(keys=[genre_id#280, name_zh#285], functions=[count(distinct entity_id#279)], output=[genre_id#280, name_zh#285, entity_count#453L])",
+          "               +- AQEShuffleRead coalesced",
+          "                  +- ShuffleQueryStage 2",
+          "                     +- Exchange hashpartitioning(genre_id#280, name_zh#285, 200), ENSURE_REQUIREMENTS, [plan_id=4147]",
+          "                        +- *(3) HashAggregate(keys=[genre_id#280, name_zh#285], functions=[partial_count(distinct entity_id#279)], output=[genre_id#280, name_zh#285, count#460L])",
+          "                           +- *(3) HashAggregate(keys=[genre_id#280, name_zh#285, entity_id#279], functions=[], output=[genre_id#280, name_zh#285, entity_id#279])",
+          "                              +- AQEShuffleRead coalesced",
+          "                                 +- ShuffleQueryStage 1",
+          "                                    +- Exchange hashpartitioning(genre_id#280, name_zh#285, entity_id#279, 200), ENSURE_REQUIREMENTS, [plan_id=4099]",
+          "                                       +- *(2) HashAggregate(keys=[genre_id#280, name_zh#285, entity_id#279], functions=[], output=[genre_id#280, name_zh#285, entity_id#279])",
+          "                                          +- *(2) Project [entity_id#279, genre_id#280, name_zh#285]",
+          "                                             +- *(2) BroadcastHashJoin [genre_id#280], [genre_id#282], Inner, BuildRight, false"
+        ]
+      },
+      "extra": {
+        "genre_dim_rows": 27,
+        "entity_genre_rows": 140479,
+        "note": "单机 local 模式下广播需向 32 个 task 分发小表副本，收益可能为负；分布式集群上广播可避免大表 shuffle，结论相反。"
+      },
+      "id": "2",
+      "delta_ms": 114.164,
+      "delta_pct": 29.07
+    },
+    {
+      "name": "分桶 join",
+      "query": "person ⋈ person_alias on person_id",
+      "baseline": {
+        "label": "普通表 join",
+        "median_ms": 216.915,
+        "min_ms": 188.929,
+        "max_ms": 247.296,
+        "runs": [
+          247.296,
+          241.453,
+          205.314,
+          188.929,
+          216.915
+        ],
+        "row_count": 1,
+        "plan_markers": [
+          "BroadcastHashJoinx2",
+          "Exchangex4",
+          "HashAggregatex4",
+          "ColumnarToRowx2",
+          "Scan parquetx4",
+          "FileScanx4"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   *(3) HashAggregate(keys=[], functions=[count(1)], output=[n#571L])",
+          "   +- ShuffleQueryStage 1",
+          "      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5622]",
+          "         +- *(2) HashAggregate(keys=[], functions=[partial_count(1)], output=[count#575L])",
+          "            +- *(2) Project",
+          "               +- *(2) BroadcastHashJoin [person_id#555], [person_id#561], Inner, BuildLeft, false",
+          "                  :- BroadcastQueryStage 0",
+          "                  :  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5568]",
+          "                  :     +- *(1) Filter isnotnull(person_id#555)",
+          "                  :        +- *(1) ColumnarToRow",
+          "                  :           +- FileScan parquet spark_catalog.movie_dw.person[person_id#555] Batched: true, DataFilters: [isnotnull(person_id#555)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [], PushedFilters: [IsNotNull(person_id)], ReadSchema: struct<person_id:string>",
+          "                  +- *(2) Project [person_id#561]",
+          "                     +- *(2) Filter ((isnotnull(name_form#565) AND (name_form#565 = surname_only)) AND isnotnull(person_id#561))",
+          "                        +- *(2) ColumnarToRow",
+          "                           +- FileScan parquet spark_catalog.movie_dw.person_alias[person_id#561,name_form#565] Batched: true, DataFilters: [isnotnull(name_form#565), (name_form#565 = surname_only), isnotnull(person_id#561)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [], PushedFilters: [IsNotNull(name_form), EqualTo(name_form,surname_only), IsNotNull(person_id)], ReadSchema: struct<person_id:string,name_form:string>",
+          "+- == Initial Plan =="
+        ]
+      },
+      "optimized": {
+        "label": "同键 16 桶 join",
+        "median_ms": 432.615,
+        "min_ms": 356.805,
+        "max_ms": 455.955,
+        "runs": [
+          455.955,
+          449.22,
+          414.661,
+          356.805,
+          432.615
+        ],
+        "row_count": 1,
+        "plan_markers": [
+          "BroadcastHashJoinx2",
+          "Exchangex4",
+          "HashAggregatex4",
+          "ColumnarToRowx2",
+          "Scan parquetx4",
+          "FileScanx4"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   *(3) HashAggregate(keys=[], functions=[count(1)], output=[n#614L])",
+          "   +- ShuffleQueryStage 1",
+          "      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=6520]",
+          "         +- *(2) HashAggregate(keys=[], functions=[partial_count(1)], output=[count#618L])",
+          "            +- *(2) Project",
+          "               +- *(2) BroadcastHashJoin [person_id#598], [person_id#604], Inner, BuildLeft, false",
+          "                  :- BroadcastQueryStage 0",
+          "                  :  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6466]",
+          "                  :     +- *(1) Filter isnotnull(person_id#598)",
+          "                  :        +- *(1) ColumnarToRow",
+          "                  :           +- FileScan parquet spark_catalog.movie_dw.person_bucketed[person_id#598] Batched: true, Bucketed: true, DataFilters: [isnotnull(person_id#598)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/buckete..., PartitionFilters: [], PushedFilters: [IsNotNull(person_id)], ReadSchema: struct<person_id:string>, SelectedBucketsCount: 16 out of 16",
+          "                  +- *(2) Project [person_id#604]",
+          "                     +- *(2) Filter ((isnotnull(name_form#608) AND (name_form#608 = surname_only)) AND isnotnull(person_id#604))",
+          "                        +- *(2) ColumnarToRow",
+          "                           +- FileScan parquet spark_catalog.movie_dw.person_alias_bucketed[person_id#604,name_form#608] Batched: true, Bucketed: true, DataFilters: [isnotnull(name_form#608), (name_form#608 = surname_only), isnotnull(person_id#604)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/buckete..., PartitionFilters: [], PushedFilters: [IsNotNull(name_form), EqualTo(name_form,surname_only), IsNotNull(person_id)], ReadSchema: struct<person_id:string,name_form:string>, SelectedBucketsCount: 16 out of 16",
+          "+- == Initial Plan =="
+        ]
+      },
+      "extra": {
+        "buckets": 16
+      },
+      "id": "3",
+      "delta_ms": 215.7,
+      "delta_pct": 99.44
+    },
+    {
+      "name": "CBO",
+      "query": "B05 片名检索（entity / entity_product / review 三表）",
+      "baseline": {
+        "label": "CBO 关闭",
+        "median_ms": 7759.65,
+        "min_ms": 7514.218,
+        "max_ms": 8334.477,
+        "runs": [
+          8334.477,
+          7759.65,
+          7514.218,
+          7796.445,
+          7672.458
+        ],
+        "row_count": 20,
+        "plan_markers": [
+          "BroadcastHashJoinx4",
+          "SortMergeJoinx2",
+          "Exchangex10",
+          "HashAggregatex8",
+          "ColumnarToRowx4",
+          "Scan parquetx8",
+          "FileScanx8"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   TakeOrderedAndProject(limit=20, orderBy=[review_count#679L DESC NULLS LAST,product_count#678L DESC NULLS LAST,entity_id#646 ASC NULLS FIRST], output=[entity_id#646,display_title#652,year#653L,version_count#677L,product_count#678L,review_count#679L])",
+          "   +- *(8) Project [entity_id#646, display_title#652, year#653L, size#648L AS version_count#677L, coalesce(product_count#680L, 0) AS product_count#678L, coalesce(review_count#681L, 0) AS review_count#679L]",
+          "      +- *(8) SortMergeJoin [entity_id#646], [entity_id#685], LeftOuter",
+          "         :- *(6) Sort [entity_id#646 ASC NULLS FIRST], false, 0",
+          "         :  +- AQEShuffleRead coalesced",
+          "         :     +- ShuffleQueryStage 4",
+          "         :        +- Exchange hashpartitioning(entity_id#646, 200), ENSURE_REQUIREMENTS, [plan_id=7998]",
+          "         :           +- *(5) Project [entity_id#646, display_title#652, year#653L, size#648L, product_count#680L]",
+          "         :              +- *(5) BroadcastHashJoin [entity_id#646], [entity_id#661], LeftOuter, BuildRight, false",
+          "         :                 :- *(5) Filter (isnotnull(display_title#652) AND (instr(lower(display_title#652), harry) > 0))",
+          "         :                 :  +- *(5) ColumnarToRow",
+          "         :                 :     +- FileScan parquet spark_catalog.movie_dw.entity[entity_id#646,size#648L,display_title#652,year#653L] Batched: true, DataFilters: [isnotnull(display_title#652), (instr(lower(display_title#652), harry) > 0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [], PushedFilters: [IsNotNull(display_title)], ReadSchema: struct<entity_id:string,size:bigint,display_title:string,year:bigint>",
+          "         :                 +- BroadcastQueryStage 3",
+          "         :                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=7931]",
+          "         :                       +- *(4) HashAggregate(keys=[entity_id#661], functions=[count(1)], output=[entity_id#661, product_count#680L])",
+          "         :                          +- AQEShuffleRead coalesced"
+        ]
+      },
+      "optimized": {
+        "label": "CBO 开启",
+        "median_ms": 7811.469,
+        "min_ms": 7762.367,
+        "max_ms": 8414.153,
+        "runs": [
+          7811.469,
+          7762.367,
+          7764.258,
+          7830.318,
+          8414.153
+        ],
+        "row_count": 20,
+        "plan_markers": [
+          "BroadcastHashJoinx4",
+          "SortMergeJoinx2",
+          "Exchangex10",
+          "HashAggregatex8",
+          "ColumnarToRowx4",
+          "Scan parquetx8",
+          "FileScanx8"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   TakeOrderedAndProject(limit=20, orderBy=[review_count#799L DESC NULLS LAST,product_count#798L DESC NULLS LAST,entity_id#646 ASC NULLS FIRST], output=[entity_id#646,display_title#652,year#653L,version_count#797L,product_count#798L,review_count#799L])",
+          "   +- *(8) Project [entity_id#646, display_title#652, year#653L, size#648L AS version_count#797L, coalesce(product_count#800L, 0) AS product_count#798L, coalesce(review_count#801L, 0) AS review_count#799L]",
+          "      +- *(8) SortMergeJoin [entity_id#646], [entity_id#805], LeftOuter",
+          "         :- *(6) Sort [entity_id#646 ASC NULLS FIRST], false, 0",
+          "         :  +- AQEShuffleRead coalesced",
+          "         :     +- ShuffleQueryStage 4",
+          "         :        +- Exchange hashpartitioning(entity_id#646, 200), ENSURE_REQUIREMENTS, [plan_id=10920]",
+          "         :           +- *(5) Project [entity_id#646, display_title#652, year#653L, size#648L, product_count#800L]",
+          "         :              +- *(5) BroadcastHashJoin [entity_id#646], [entity_id#661], LeftOuter, BuildRight, false",
+          "         :                 :- *(5) Filter (isnotnull(display_title#652) AND (instr(lower(display_title#652), harry) > 0))",
+          "         :                 :  +- *(5) ColumnarToRow",
+          "         :                 :     +- FileScan parquet spark_catalog.movie_dw.entity[entity_id#646,size#648L,display_title#652,year#653L] Batched: true, DataFilters: [isnotnull(display_title#652), (instr(lower(display_title#652), harry) > 0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [], PushedFilters: [IsNotNull(display_title)], ReadSchema: struct<entity_id:string,size:bigint,display_title:string,year:bigint>",
+          "         :                 +- BroadcastQueryStage 3",
+          "         :                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=10853]",
+          "         :                       +- *(4) HashAggregate(keys=[entity_id#661], functions=[count(1)], output=[entity_id#661, product_count#800L])",
+          "         :                          +- AQEShuffleRead coalesced"
+        ]
+      },
+      "extra": {},
+      "id": "4",
+      "delta_ms": 51.819,
+      "delta_pct": 0.67
+    },
+    {
+      "name": "文件合并 / 扫描分区大小",
+      "query": "review 按年聚合",
+      "baseline": {
+        "label": "maxPartitionBytes=32MB（task 多）",
+        "median_ms": 7214.913,
+        "min_ms": 7168.246,
+        "max_ms": 8560.279,
+        "runs": [
+          8560.279,
+          7184.055,
+          7214.913,
+          7226.089,
+          7168.246
+        ],
+        "row_count": 16,
+        "plan_markers": [
+          "Exchangex2",
+          "HashAggregatex4",
+          "ColumnarToRowx1",
+          "Scan parquetx2",
+          "FileScanx2"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   *(2) HashAggregate(keys=[_groupingexpression#917], functions=[count(1)], output=[y#912, n#913L])",
+          "   +- AQEShuffleRead coalesced",
+          "      +- ShuffleQueryStage 0",
+          "         +- Exchange hashpartitioning(_groupingexpression#917, 200), ENSURE_REQUIREMENTS, [plan_id=13076]",
+          "            +- *(1) HashAggregate(keys=[_groupingexpression#917], functions=[partial_count(1)], output=[_groupingexpression#917, count#919L])",
+          "               +- *(1) Project [year(review_date#8) AS _groupingexpression#917]",
+          "                  +- *(1) Filter isnotnull(review_date#8)",
+          "                     +- *(1) ColumnarToRow",
+          "                        +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>",
+          "+- == Initial Plan ==",
+          "   HashAggregate(keys=[_groupingexpression#917], functions=[count(1)], output=[y#912, n#913L])",
+          "   +- Exchange hashpartitioning(_groupingexpression#917, 200), ENSURE_REQUIREMENTS, [plan_id=13054]",
+          "      +- HashAggregate(keys=[_groupingexpression#917], functions=[partial_count(1)], output=[_groupingexpression#917, count#919L])",
+          "         +- Project [year(review_date#8) AS _groupingexpression#917]",
+          "            +- Filter isnotnull(review_date#8)",
+          "               +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>"
+        ]
+      },
+      "optimized": {
+        "label": "maxPartitionBytes=256MB（task 少）",
+        "median_ms": 3173.632,
+        "min_ms": 3140.892,
+        "max_ms": 3237.229,
+        "runs": [
+          3147.447,
+          3237.229,
+          3180.577,
+          3140.892,
+          3173.632
+        ],
+        "row_count": 16,
+        "plan_markers": [
+          "Exchangex2",
+          "HashAggregatex4",
+          "ColumnarToRowx1",
+          "Scan parquetx2",
+          "FileScanx2"
+        ],
+        "plan_excerpt": [
+          "AdaptiveSparkPlan isFinalPlan=true",
+          "+- == Final Plan ==",
+          "   *(2) HashAggregate(keys=[_groupingexpression#965], functions=[count(1)], output=[y#960, n#961L])",
+          "   +- AQEShuffleRead coalesced",
+          "      +- ShuffleQueryStage 0",
+          "         +- Exchange hashpartitioning(_groupingexpression#965, 200), ENSURE_REQUIREMENTS, [plan_id=13418]",
+          "            +- *(1) HashAggregate(keys=[_groupingexpression#965], functions=[partial_count(1)], output=[_groupingexpression#965, count#967L])",
+          "               +- *(1) Project [year(review_date#8) AS _groupingexpression#965]",
+          "                  +- *(1) Filter isnotnull(review_date#8)",
+          "                     +- *(1) ColumnarToRow",
+          "                        +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>",
+          "+- == Initial Plan ==",
+          "   HashAggregate(keys=[_groupingexpression#965], functions=[count(1)], output=[y#960, n#961L])",
+          "   +- Exchange hashpartitioning(_groupingexpression#965, 200), ENSURE_REQUIREMENTS, [plan_id=13396]",
+          "      +- HashAggregate(keys=[_groupingexpression#965], functions=[partial_count(1)], output=[_groupingexpression#965, count#967L])",
+          "         +- Project [year(review_date#8) AS _groupingexpression#965]",
+          "            +- Filter isnotnull(review_date#8)",
+          "               +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>"
+        ]
+      },
+      "extra": {
+        "files_across_partitions": 1916021
+      },
+      "id": "5",
+      "delta_ms": -4041.281,
+      "delta_pct": -56.01
+    }
+  ]
+}
