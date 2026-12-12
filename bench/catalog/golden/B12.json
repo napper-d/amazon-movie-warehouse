@@ -1,0 +1,723 @@
+{
+  "query_id": "B12",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {
+    "genre_id": "G_DRAMA",
+    "year_from": 1900,
+    "year_to": 2030
+  },
+  "columns": [
+    "year",
+    "entity_count",
+    "review_count",
+    "avg_rating"
+  ],
+  "row_count": 117,
+  "rows": [
+    {
+      "year": 1911,
+      "entity_count": 3,
+      "review_count": 12,
+      "avg_rating": 3.167
+    },
+    {
+      "year": 1912,
+      "entity_count": 4,
+      "review_count": 7,
+      "avg_rating": 4.429
+    },
+    {
+      "year": 1913,
+      "entity_count": 6,
+      "review_count": 14,
+      "avg_rating": 3.357
+    },
+    {
+      "year": 1914,
+      "entity_count": 4,
+      "review_count": 15,
+      "avg_rating": 4.067
+    },
+    {
+      "year": 1915,
+      "entity_count": 3,
+      "review_count": 2,
+      "avg_rating": 4.0
+    },
+    {
+      "year": 1916,
+      "entity_count": 9,
+      "review_count": 12,
+      "avg_rating": 4.417
+    },
+    {
+      "year": 1917,
+      "entity_count": 4,
+      "review_count": 42,
+      "avg_rating": 4.333
+    },
+    {
+      "year": 1918,
+      "entity_count": 8,
+      "review_count": 18,
+      "avg_rating": 3.944
+    },
+    {
+      "year": 1919,
+      "entity_count": 11,
+      "review_count": 71,
+      "avg_rating": 4.169
+    },
+    {
+      "year": 1920,
+      "entity_count": 19,
+      "review_count": 88,
+      "avg_rating": 4.17
+    },
+    {
+      "year": 1921,
+      "entity_count": 14,
+      "review_count": 106,
+      "avg_rating": 4.0
+    },
+    {
+      "year": 1922,
+      "entity_count": 12,
+      "review_count": 31,
+      "avg_rating": 3.387
+    },
+    {
+      "year": 1923,
+      "entity_count": 14,
+      "review_count": 43,
+      "avg_rating": 4.093
+    },
+    {
+      "year": 1924,
+      "entity_count": 14,
+      "review_count": 54,
+      "avg_rating": 3.907
+    },
+    {
+      "year": 1925,
+      "entity_count": 18,
+      "review_count": 49,
+      "avg_rating": 3.939
+    },
+    {
+      "year": 1926,
+      "entity_count": 17,
+      "review_count": 96,
+      "avg_rating": 4.375
+    },
+    {
+      "year": 1927,
+      "entity_count": 28,
+      "review_count": 564,
+      "avg_rating": 4.199
+    },
+    {
+      "year": 1928,
+      "entity_count": 23,
+      "review_count": 213,
+      "avg_rating": 4.577
+    },
+    {
+      "year": 1929,
+      "entity_count": 25,
+      "review_count": 129,
+      "avg_rating": 4.271
+    },
+    {
+      "year": 1930,
+      "entity_count": 28,
+      "review_count": 200,
+      "avg_rating": 4.26
+    },
+    {
+      "year": 1931,
+      "entity_count": 32,
+      "review_count": 196,
+      "avg_rating": 4.168
+    },
+    {
+      "year": 1932,
+      "entity_count": 30,
+      "review_count": 207,
+      "avg_rating": 4.077
+    },
+    {
+      "year": 1933,
+      "entity_count": 29,
+      "review_count": 145,
+      "avg_rating": 3.897
+    },
+    {
+      "year": 1934,
+      "entity_count": 29,
+      "review_count": 119,
+      "avg_rating": 3.874
+    },
+    {
+      "year": 1935,
+      "entity_count": 24,
+      "review_count": 54,
+      "avg_rating": 3.926
+    },
+    {
+      "year": 1936,
+      "entity_count": 32,
+      "review_count": 143,
+      "avg_rating": 4.091
+    },
+    {
+      "year": 1937,
+      "entity_count": 32,
+      "review_count": 253,
+      "avg_rating": 4.368
+    },
+    {
+      "year": 1938,
+      "entity_count": 30,
+      "review_count": 296,
+      "avg_rating": 4.443
+    },
+    {
+      "year": 1939,
+      "entity_count": 27,
+      "review_count": 291,
+      "avg_rating": 4.595
+    },
+    {
+      "year": 1940,
+      "entity_count": 26,
+      "review_count": 125,
+      "avg_rating": 3.904
+    },
+    {
+      "year": 1941,
+      "entity_count": 25,
+      "review_count": 370,
+      "avg_rating": 4.449
+    },
+    {
+      "year": 1942,
+      "entity_count": 28,
+      "review_count": 405,
+      "avg_rating": 4.333
+    },
+    {
+      "year": 1943,
+      "entity_count": 28,
+      "review_count": 319,
+      "avg_rating": 4.42
+    },
+    {
+      "year": 1944,
+      "entity_count": 25,
+      "review_count": 334,
+      "avg_rating": 4.5
+    },
+    {
+      "year": 1945,
+      "entity_count": 30,
+      "review_count": 329,
+      "avg_rating": 4.283
+    },
+    {
+      "year": 1946,
+      "entity_count": 31,
+      "review_count": 138,
+      "avg_rating": 4.225
+    },
+    {
+      "year": 1947,
+      "entity_count": 34,
+      "review_count": 491,
+      "avg_rating": 4.411
+    },
+    {
+      "year": 1948,
+      "entity_count": 29,
+      "review_count": 260,
+      "avg_rating": 4.335
+    },
+    {
+      "year": 1949,
+      "entity_count": 31,
+      "review_count": 263,
+      "avg_rating": 4.327
+    },
+    {
+      "year": 1950,
+      "entity_count": 27,
+      "review_count": 288,
+      "avg_rating": 4.451
+    },
+    {
+      "year": 1951,
+      "entity_count": 25,
+      "review_count": 243,
+      "avg_rating": 4.272
+    },
+    {
+      "year": 1952,
+      "entity_count": 30,
+      "review_count": 516,
+      "avg_rating": 4.021
+    },
+    {
+      "year": 1953,
+      "entity_count": 27,
+      "review_count": 338,
+      "avg_rating": 4.34
+    },
+    {
+      "year": 1954,
+      "entity_count": 27,
+      "review_count": 505,
+      "avg_rating": 4.23
+    },
+    {
+      "year": 1955,
+      "entity_count": 28,
+      "review_count": 389,
+      "avg_rating": 4.283
+    },
+    {
+      "year": 1956,
+      "entity_count": 32,
+      "review_count": 269,
+      "avg_rating": 4.457
+    },
+    {
+      "year": 1957,
+      "entity_count": 26,
+      "review_count": 359,
+      "avg_rating": 4.248
+    },
+    {
+      "year": 1958,
+      "entity_count": 29,
+      "review_count": 267,
+      "avg_rating": 4.266
+    },
+    {
+      "year": 1959,
+      "entity_count": 30,
+      "review_count": 225,
+      "avg_rating": 3.991
+    },
+    {
+      "year": 1960,
+      "entity_count": 28,
+      "review_count": 487,
+      "avg_rating": 4.542
+    },
+    {
+      "year": 1961,
+      "entity_count": 23,
+      "review_count": 273,
+      "avg_rating": 4.212
+    },
+    {
+      "year": 1962,
+      "entity_count": 27,
+      "review_count": 353,
+      "avg_rating": 4.391
+    },
+    {
+      "year": 1963,
+      "entity_count": 27,
+      "review_count": 224,
+      "avg_rating": 4.219
+    },
+    {
+      "year": 1964,
+      "entity_count": 28,
+      "review_count": 428,
+      "avg_rating": 4.044
+    },
+    {
+      "year": 1965,
+      "entity_count": 21,
+      "review_count": 248,
+      "avg_rating": 4.274
+    },
+    {
+      "year": 1966,
+      "entity_count": 22,
+      "review_count": 362,
+      "avg_rating": 4.323
+    },
+    {
+      "year": 1967,
+      "entity_count": 26,
+      "review_count": 115,
+      "avg_rating": 3.696
+    },
+    {
+      "year": 1968,
+      "entity_count": 27,
+      "review_count": 208,
+      "avg_rating": 4.221
+    },
+    {
+      "year": 1969,
+      "entity_count": 28,
+      "review_count": 400,
+      "avg_rating": 4.103
+    },
+    {
+      "year": 1970,
+      "entity_count": 30,
+      "review_count": 283,
+      "avg_rating": 3.926
+    },
+    {
+      "year": 1971,
+      "entity_count": 21,
+      "review_count": 159,
+      "avg_rating": 4.088
+    },
+    {
+      "year": 1972,
+      "entity_count": 23,
+      "review_count": 158,
+      "avg_rating": 3.665
+    },
+    {
+      "year": 1973,
+      "entity_count": 26,
+      "review_count": 122,
+      "avg_rating": 4.115
+    },
+    {
+      "year": 1974,
+      "entity_count": 23,
+      "review_count": 182,
+      "avg_rating": 4.0
+    },
+    {
+      "year": 1975,
+      "entity_count": 27,
+      "review_count": 213,
+      "avg_rating": 4.23
+    },
+    {
+      "year": 1976,
+      "entity_count": 31,
+      "review_count": 163,
+      "avg_rating": 4.012
+    },
+    {
+      "year": 1977,
+      "entity_count": 24,
+      "review_count": 307,
+      "avg_rating": 4.228
+    },
+    {
+      "year": 1978,
+      "entity_count": 24,
+      "review_count": 283,
+      "avg_rating": 4.014
+    },
+    {
+      "year": 1979,
+      "entity_count": 24,
+      "review_count": 130,
+      "avg_rating": 3.892
+    },
+    {
+      "year": 1980,
+      "entity_count": 24,
+      "review_count": 285,
+      "avg_rating": 3.968
+    },
+    {
+      "year": 1981,
+      "entity_count": 21,
+      "review_count": 253,
+      "avg_rating": 4.217
+    },
+    {
+      "year": 1982,
+      "entity_count": 29,
+      "review_count": 465,
+      "avg_rating": 4.467
+    },
+    {
+      "year": 1983,
+      "entity_count": 26,
+      "review_count": 126,
+      "avg_rating": 4.286
+    },
+    {
+      "year": 1984,
+      "entity_count": 19,
+      "review_count": 84,
+      "avg_rating": 4.333
+    },
+    {
+      "year": 1985,
+      "entity_count": 23,
+      "review_count": 138,
+      "avg_rating": 4.167
+    },
+    {
+      "year": 1986,
+      "entity_count": 27,
+      "review_count": 274,
+      "avg_rating": 4.285
+    },
+    {
+      "year": 1987,
+      "entity_count": 26,
+      "review_count": 413,
+      "avg_rating": 4.036
+    },
+    {
+      "year": 1988,
+      "entity_count": 26,
+      "review_count": 205,
+      "avg_rating": 4.234
+    },
+    {
+      "year": 1989,
+      "entity_count": 22,
+      "review_count": 338,
+      "avg_rating": 4.476
+    },
+    {
+      "year": 1990,
+      "entity_count": 22,
+      "review_count": 182,
+      "avg_rating": 4.115
+    },
+    {
+      "year": 1991,
+      "entity_count": 21,
+      "review_count": 142,
+      "avg_rating": 4.077
+    },
+    {
+      "year": 1992,
+      "entity_count": 28,
+      "review_count": 72,
+      "avg_rating": 3.833
+    },
+    {
+      "year": 1993,
+      "entity_count": 24,
+      "review_count": 434,
+      "avg_rating": 4.007
+    },
+    {
+      "year": 1994,
+      "entity_count": 20,
+      "review_count": 147,
+      "avg_rating": 4.245
+    },
+    {
+      "year": 1995,
+      "entity_count": 39,
+      "review_count": 662,
+      "avg_rating": 4.302
+    },
+    {
+      "year": 1996,
+      "entity_count": 27,
+      "review_count": 108,
+      "avg_rating": 3.639
+    },
+    {
+      "year": 1997,
+      "entity_count": 30,
+      "review_count": 719,
+      "avg_rating": 4.389
+    },
+    {
+      "year": 1998,
+      "entity_count": 26,
+      "review_count": 350,
+      "avg_rating": 4.109
+    },
+    {
+      "year": 1999,
+      "entity_count": 33,
+      "review_count": 643,
+      "avg_rating": 4.247
+    },
+    {
+      "year": 2000,
+      "entity_count": 34,
+      "review_count": 268,
+      "avg_rating": 3.84
+    },
+    {
+      "year": 2001,
+      "entity_count": 36,
+      "review_count": 127,
+      "avg_rating": 3.717
+    },
+    {
+      "year": 2002,
+      "entity_count": 33,
+      "review_count": 269,
+      "avg_rating": 3.877
+    },
+    {
+      "year": 2003,
+      "entity_count": 31,
+      "review_count": 909,
+      "avg_rating": 4.132
+    },
+    {
+      "year": 2004,
+      "entity_count": 29,
+      "review_count": 489,
+      "avg_rating": 3.912
+    },
+    {
+      "year": 2005,
+      "entity_count": 24,
+      "review_count": 360,
+      "avg_rating": 3.539
+    },
+    {
+      "year": 2006,
+      "entity_count": 40,
+      "review_count": 1171,
+      "avg_rating": 3.74
+    },
+    {
+      "year": 2007,
+      "entity_count": 26,
+      "review_count": 631,
+      "avg_rating": 3.941
+    },
+    {
+      "year": 2008,
+      "entity_count": 40,
+      "review_count": 748,
+      "avg_rating": 3.159
+    },
+    {
+      "year": 2009,
+      "entity_count": 30,
+      "review_count": 574,
+      "avg_rating": 4.01
+    },
+    {
+      "year": 2010,
+      "entity_count": 33,
+      "review_count": 1110,
+      "avg_rating": 3.695
+    },
+    {
+      "year": 2011,
+      "entity_count": 32,
+      "review_count": 955,
+      "avg_rating": 3.969
+    },
+    {
+      "year": 2012,
+      "entity_count": 11,
+      "review_count": 278,
+      "avg_rating": 3.662
+    },
+    {
+      "year": 2013,
+      "entity_count": 6,
+      "review_count": 3,
+      "avg_rating": 3.333
+    },
+    {
+      "year": 2014,
+      "entity_count": 5,
+      "review_count": 38,
+      "avg_rating": 4.789
+    },
+    {
+      "year": 2015,
+      "entity_count": 3,
+      "review_count": 20,
+      "avg_rating": 4.35
+    },
+    {
+      "year": 2016,
+      "entity_count": 2,
+      "review_count": 1,
+      "avg_rating": 4.0
+    },
+    {
+      "year": 2017,
+      "entity_count": 5,
+      "review_count": 5,
+      "avg_rating": 2.6
+    },
+    {
+      "year": 2018,
+      "entity_count": 3,
+      "review_count": 71,
+      "avg_rating": 3.915
+    },
+    {
+      "year": 2019,
+      "entity_count": 7,
+      "review_count": 87,
+      "avg_rating": 4.609
+    },
+    {
+      "year": 2020,
+      "entity_count": 7,
+      "review_count": 29,
+      "avg_rating": 4.207
+    },
+    {
+      "year": 2021,
+      "entity_count": 3,
+      "review_count": 16,
+      "avg_rating": 4.375
+    },
+    {
+      "year": 2022,
+      "entity_count": 1,
+      "review_count": 1,
+      "avg_rating": 3.0
+    },
+    {
+      "year": 2023,
+      "entity_count": 3,
+      "review_count": 0,
+      "avg_rating": null
+    },
+    {
+      "year": 2024,
+      "entity_count": 3,
+      "review_count": 0,
+      "avg_rating": null
+    },
+    {
+      "year": 2025,
+      "entity_count": 1,
+      "review_count": 2,
+      "avg_rating": 5.0
+    },
+    {
+      "year": 2026,
+      "entity_count": 2,
+      "review_count": 5,
+      "avg_rating": 4.4
+    },
+    {
+      "year": 2027,
+      "entity_count": 1,
+      "review_count": 1,
+      "avg_rating": 4.0
+    }
+  ]
+}

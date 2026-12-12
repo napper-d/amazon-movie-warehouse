@@ -56,7 +56,7 @@ python scripts/verify_package.py
 python scripts/make_sample.py
 ```
 
-3. 在抽样库上生成 B01–B05 的 golden：
+3. 在抽样库上生成 B01–B14、S01–S03 的 golden：
 
 ```bash
 python scripts/generate_golden.py

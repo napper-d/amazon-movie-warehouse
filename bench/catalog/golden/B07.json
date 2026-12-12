@@ -1,0 +1,33 @@
+{
+  "query_id": "B07",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {
+    "person_id": null,
+    "person_name": "Charles King",
+    "strict": true
+  },
+  "columns": [
+    "person_id",
+    "name",
+    "acted_count",
+    "lead_count"
+  ],
+  "row_count": 2,
+  "rows": [
+    {
+      "person_id": "nm0454559",
+      "name": "Charles King",
+      "acted_count": 24,
+      "lead_count": 7
+    },
+    {
+      "person_id": "nm0454558",
+      "name": "Charles King",
+      "acted_count": 3,
+      "lead_count": 3
+    }
+  ]
+}

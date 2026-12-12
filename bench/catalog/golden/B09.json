@@ -1,0 +1,163 @@
+{
+  "query_id": "B09",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {
+    "min_collaborations": 2,
+    "top_n": 20,
+    "genre_id": null,
+    "strict": true
+  },
+  "columns": [
+    "person1_id",
+    "person1_name",
+    "person2_id",
+    "person2_name",
+    "collaboration_count"
+  ],
+  "row_count": 20,
+  "rows": [
+    {
+      "person1_id": "nm0001316",
+      "person1_name": "Oliver Hardy",
+      "person2_id": "nm0491048",
+      "person2_name": "Stan Laurel",
+      "collaboration_count": 17
+    },
+    {
+      "person1_id": "nm0001678",
+      "person1_name": "Roy Rogers",
+      "person2_id": "nm0371025",
+      "person2_name": "George 'Gabby' Hayes",
+      "collaboration_count": 11
+    },
+    {
+      "person1_id": "nm0001678",
+      "person1_name": "Roy Rogers",
+      "person2_id": "nm1022326",
+      "person2_name": "Trigger",
+      "collaboration_count": 11
+    },
+    {
+      "person1_id": "nm0000810",
+      "person1_name": "Gene Autry",
+      "person2_id": "nm0122470",
+      "person2_name": "Smiley Burnette",
+      "collaboration_count": 9
+    },
+    {
+      "person1_id": "nm0007941",
+      "person1_name": "Bud Abbott",
+      "person2_id": "nm0182579",
+      "person2_name": "Lou Costello",
+      "collaboration_count": 8
+    },
+    {
+      "person1_id": "nm0001316",
+      "person1_name": "Oliver Hardy",
+      "person2_id": "nm0104585",
+      "person2_name": "Chet Brandenburg",
+      "collaboration_count": 7
+    },
+    {
+      "person1_id": "nm0002935",
+      "person1_name": "Moe Howard",
+      "person2_id": "nm0004310",
+      "person2_name": "Larry Fine",
+      "collaboration_count": 7
+    },
+    {
+      "person1_id": "nm0101955",
+      "person1_name": "William Boyd",
+      "person2_id": "nm0167395",
+      "person2_name": "Andy Clyde",
+      "collaboration_count": 7
+    },
+    {
+      "person1_id": "nm0104585",
+      "person1_name": "Chet Brandenburg",
+      "person2_id": "nm0491048",
+      "person2_name": "Stan Laurel",
+      "collaboration_count": 7
+    },
+    {
+      "person1_id": "nm0728811",
+      "person1_name": "Tex Ritter",
+      "person2_id": "nm1260566",
+      "person2_name": "White Flash",
+      "collaboration_count": 7
+    },
+    {
+      "person1_id": "nm0001678",
+      "person1_name": "Roy Rogers",
+      "person2_id": "nm0262661",
+      "person2_name": "Dale Evans",
+      "collaboration_count": 6
+    },
+    {
+      "person1_id": "nm0181003",
+      "person1_name": "Ray Corrigan",
+      "person2_id": "nm0855579",
+      "person2_name": "Max Terhune",
+      "collaboration_count": 6
+    },
+    {
+      "person1_id": "nm0262661",
+      "person1_name": "Dale Evans",
+      "person2_id": "nm1022326",
+      "person2_name": "Trigger",
+      "collaboration_count": 6
+    },
+    {
+      "person1_id": "nm0454559",
+      "person1_name": "Charles King",
+      "person2_id": "nm0728811",
+      "person2_name": "Tex Ritter",
+      "collaboration_count": 6
+    },
+    {
+      "person1_id": "nm0689444",
+      "person1_name": "'Snub' Pollard",
+      "person2_id": "nm0728811",
+      "person2_name": "Tex Ritter",
+      "collaboration_count": 6
+    },
+    {
+      "person1_id": "nm0000078",
+      "person1_name": "John Wayne",
+      "person2_id": "nm0000955",
+      "person2_name": "Ward Bond",
+      "collaboration_count": 5
+    },
+    {
+      "person1_id": "nm0000078",
+      "person1_name": "John Wayne",
+      "person2_id": "nm0280707",
+      "person2_name": "Paul Fix",
+      "collaboration_count": 5
+    },
+    {
+      "person1_id": "nm0000122",
+      "person1_name": "Charles Chaplin",
+      "person2_id": "nm0074788",
+      "person2_name": "Henry Bergman",
+      "collaboration_count": 5
+    },
+    {
+      "person1_id": "nm0000568",
+      "person1_name": "Frank Oz",
+      "person2_id": "nm0625456",
+      "person2_name": "Jerry Nelson",
+      "collaboration_count": 5
+    },
+    {
+      "person1_id": "nm0001196",
+      "person1_name": "Douglas Fairbanks",
+      "person2_id": "nm0828314",
+      "person2_name": "Charles Stevens",
+      "collaboration_count": 5
+    }
+  ]
+}

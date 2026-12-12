@@ -5,7 +5,7 @@
 | `config.py` | 读取 `.env` 与环境变量，统一解析路径 |
 | `verify_package.py` | 校验交付包大小、SHA-256、quick_check 与行数 |
 | `make_sample.py` | 生成抽样库与抽样实体清单 |
-| `generate_golden.py` | 在抽样库上执行参考 SQL，生成 B01–B05 的 golden |
+| `generate_golden.py` | 在抽样库上执行参考 SQL，生成 B01–B14、S01–S03 的 golden |
 | `validate_counts.py` | 对照 manifest 校验各库装载行数 |
 | `package_submission.py` | 生成提交包 |
 
@@ -33,17 +33,23 @@ python scripts/generate_golden.py --db data/sample.sqlite
 
 ## 行数校验
 
-各库装载完成后输出 `warehouse/<store>/quality/counts.json`：
+各库装载完成后输出 `warehouse/<store>/quality/counts.json`，模板见
+`warehouse/<store>/quality/counts.example.json`：
 
 ```json
 {
-  "product": 253059,
-  "review": 1916021,
-  "entity": 109402
+  "engine": "relational",
+  "dataset_version": "20261202",
+  "tables": {
+    "product": 253059,
+    "review": 1916021,
+    "entity": 109402
+  }
 }
 ```
 
-也可以直接使用 `quality_report.json` 的 `tables` 结构（读取每张表的 `rows`）。
+也可以直接使用 `quality_report.json` 的 `tables` 结构（读取每张表的 `rows`），模板见
+`warehouse/<store>/quality/quality_report.example.json`。字段与检查项见 `docs/05_数据治理.md`。
 然后运行：
 
 ```bash

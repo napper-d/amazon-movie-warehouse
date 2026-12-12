@@ -1,0 +1,183 @@
+{
+  "query_id": "S02",
+  "dataset_version": "20261202-sample",
+  "source_dataset_version": "20261202",
+  "dataset_scope": "sample",
+  "source_db": "data/sample.sqlite",
+  "params": {
+    "genre_id": "G_DRAMA",
+    "top_n": 20,
+    "strict": true
+  },
+  "columns": [
+    "person1_id",
+    "person1_name",
+    "person2_id",
+    "person2_name",
+    "entity_count",
+    "review_count"
+  ],
+  "row_count": 20,
+  "rows": [
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm0000309",
+      "person2_name": "David Bowie",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm0000323",
+      "person2_name": "Michael Caine",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm0005305",
+      "person2_name": "Piper Perabo",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm0204425",
+      "person2_name": "Daniel Davis",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm0356017",
+      "person2_name": "Rebecca Hall",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm0413168",
+      "person2_name": "Hugh Jackman",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm0424060",
+      "person2_name": "Scarlett Johansson",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm0785227",
+      "person2_name": "Andy Serkis",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000288",
+      "person1_name": "Christian Bale",
+      "person2_id": "nm2195817",
+      "person2_name": "Samantha Mahurin",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000309",
+      "person1_name": "David Bowie",
+      "person2_id": "nm0000323",
+      "person2_name": "Michael Caine",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000309",
+      "person1_name": "David Bowie",
+      "person2_id": "nm0005305",
+      "person2_name": "Piper Perabo",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000309",
+      "person1_name": "David Bowie",
+      "person2_id": "nm0204425",
+      "person2_name": "Daniel Davis",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000309",
+      "person1_name": "David Bowie",
+      "person2_id": "nm0356017",
+      "person2_name": "Rebecca Hall",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000309",
+      "person1_name": "David Bowie",
+      "person2_id": "nm0413168",
+      "person2_name": "Hugh Jackman",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000309",
+      "person1_name": "David Bowie",
+      "person2_id": "nm0424060",
+      "person2_name": "Scarlett Johansson",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000309",
+      "person1_name": "David Bowie",
+      "person2_id": "nm0785227",
+      "person2_name": "Andy Serkis",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000309",
+      "person1_name": "David Bowie",
+      "person2_id": "nm2195817",
+      "person2_name": "Samantha Mahurin",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000323",
+      "person1_name": "Michael Caine",
+      "person2_id": "nm0005305",
+      "person2_name": "Piper Perabo",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000323",
+      "person1_name": "Michael Caine",
+      "person2_id": "nm0204425",
+      "person2_name": "Daniel Davis",
+      "entity_count": 1,
+      "review_count": 497
+    },
+    {
+      "person1_id": "nm0000323",
+      "person1_name": "Michael Caine",
+      "person2_id": "nm0356017",
+      "person2_name": "Rebecca Hall",
+      "entity_count": 1,
+      "review_count": 497
+    }
+  ]
+}

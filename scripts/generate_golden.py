@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """在抽样库上执行参考 SQL，生成 golden 标准结果。
 
-默认生成 B01-B05：
+默认生成全部已实现的查询（B01-B14、S01-S03）：
     python scripts/generate_golden.py
-    python scripts/generate_golden.py --queries B01 B02 B03 B04 B05
+    python scripts/generate_golden.py --queries B01 B06 B07
     python scripts/generate_golden.py --db data/sample.sqlite
 
-B03 会同时生成默认 month 版本与 quarter 版本。
+B03 会同时生成默认 month 版本与 quarter 版本；
+B14 会同时生成默认关键词版本与 golden_series 变体（多实体排序）。
 
 抽样库路径从 SAMPLE_DB 读取，默认 data/sample.sqlite。
 配置方式见仓库根目录 README 的“配置”一节。
@@ -29,7 +30,25 @@ from scripts.config import get_path  # noqa: E402
 
 DEFAULT_DB = REPO_ROOT / "data" / "sample.sqlite"
 DEFAULT_CATALOG = REPO_ROOT / "bench" / "catalog" / "queries.yaml"
-DEFAULT_QUERIES = ["B01", "B02", "B03", "B04", "B05"]
+DEFAULT_QUERIES = [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "S01",
+    "S02",
+    "S03",
+]
 
 
 def source_dataset_version() -> str:
@@ -148,6 +167,10 @@ def main() -> int:
                 quarter = dict(defaults)
                 quarter["granularity"] = "quarter"
                 variants.append((entry["golden_quarter"], quarter))
+            if query_id == "B14" and entry.get("golden_series"):
+                series = dict(defaults)
+                series["keyword"] = entry.get("golden_series_keyword", defaults["keyword"])
+                variants.append((entry["golden_series"], series))
 
             for golden_path, params in variants:
                 columns, rows = run_query(connection, sql, params)

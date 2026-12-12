@@ -1,6 +1,6 @@
 # 查询目录（机器可读）。参数、输出列与口径见 docs/02_查询目录.md。
 # tier: core=三库必做；coverage=stores 列出的库必做；showcase=图库展示。
-# 当前 B01–B05 已补全参数、输出与 golden；B06–B14、S01–S03 待补。
+# B01–B14、S01–S03 已补全参数、输出与 golden。
 
 - id: B01
   category: time
@@ -73,82 +73,162 @@
   title: 导演作品数
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    person_id: {type: string, default: null}
+    person_name: {type: string, default: "Alfred Hitchcock"}
+    strict: {type: bool, default: true}
+  output: [person_id, name, directed_count]
+  order: [directed_count desc, person_id asc]
   reference: reference/B06.sql
   golden: golden/B06.json
+  notes: "role='director'，count distinct entity_id；person_id 与 person_name 二选一，person_name 先精确匹配 person.name，无精确匹配才用 name_key；strict=true 只取 sources IN ('imdb','imdb,page')；同名多人返回多行。"
 - id: B07
   category: actor
-  title: 演员作品数
+  title: 演员参演/主演作品数
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    person_id: {type: string, default: null}
+    person_name: {type: string, default: "Charles King"}
+    strict: {type: bool, default: true}
+  output: [person_id, name, acted_count, lead_count]
+  order: [acted_count desc, person_id asc]
   reference: reference/B07.sql
   golden: golden/B07.json
+  notes: "role='actor'；acted_count 为全部演员边去重实体数；lead_count 只计 ordering 为纯数字且 CAST(ordering AS INTEGER)<=5 的实体，空值、空串、非数字、页面边不计；strict 口径同 B06；默认人名在抽样库中有两位同名演员，用于验证多行约定。"
 - id: B08
   category: genre
   title: 类型电影数
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    genre_id: {type: string, default: null}
+    strict: {type: bool, default: true}
+  output: [genre_id, name_zh, entity_count]
+  order: [entity_count desc, genre_id asc]
   reference: reference/B08.sql
   golden: golden/B08.json
+  notes: "entity_genre 按 entity 去重计数；strict=true 只用 entity_genre.source='imdb'；genre_id 为空表示全部类型。"
 - id: B09
   category: relation
   title: 演员—演员合作 TopN
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    min_collaborations: {type: int, default: 2}
+    top_n: {type: int, default: 20}
+    genre_id: {type: string, default: null}
+    strict: {type: bool, default: true}
+  output: [person1_id, person1_name, person2_id, person2_name, collaboration_count]
+  order: [collaboration_count desc, person1_id asc, person2_id asc]
   reference: reference/B09.sql
   golden: golden/B09.json
+  notes: "同一实体下两位 role='actor' 构成一对，按实体去重；配对固定 person1_id<person2_id，排除自配对；strict=true 时演员边与类型过滤都只取 IMDb 支撑；核心集里最重的一条，先保证正确。"
 - id: B10
   category: relation
   title: 导演—演员合作 TopN
   tier: coverage
   stores: [graph]
+  params:
+    min_collaborations: {type: int, default: 2}
+    top_n: {type: int, default: 20}
+    strict: {type: bool, default: true}
+  output: [director_id, director_name, actor_id, actor_name, collaboration_count]
+  order: [collaboration_count desc, director_id asc, actor_id asc]
   reference: reference/B10.sql
   golden: golden/B10.json
+  notes: "同一实体下一位 director 与一位 actor 构成一对，按实体去重；排除同一人既导又演的自配对；strict=true 时两侧人物边都只取 IMDb 支撑。"
 - id: B11
   category: rating
   title: 高分电影 TopN
   tier: core
   stores: [relational, distributed, graph]
+  params:
+    min_reviews: {type: int, default: 5}
+    min_rating: {type: float, default: 4.0}
+    top_n: {type: int, default: 20}
+  output: [entity_id, display_title, year, review_count, avg_rating]
+  order: [avg_rating desc, review_count desc, entity_id asc]
   reference: reference/B11.sql
   golden: golden/B11.json
+  notes: "评论经 entity_product 汇总到实体；avg_rating 为 AVG(rating) 忽略空值、保留 3 位小数；同时过滤 min_reviews 与 min_rating；按均分、评论数降序，同分按 entity_id 升序。"
 - id: B12
   category: combo
   title: 类型 + 年代统计
   tier: coverage
   stores: [relational]
+  params:
+    genre_id: {type: string, default: "G_DRAMA"}
+    year_from: {type: int, default: 1900}
+    year_to: {type: int, default: 2030}
+  output: [year, entity_count, review_count, avg_rating]
+  order: [year]
   reference: reference/B12.sql
   golden: golden/B12.json
+  notes: "类型只用 entity_genre.source='imdb'；review_count 与 avg_rating 来自这些实体的全部商品评论，左连接，无评论记 0 / null。"
 - id: B13
   category: lineage
   title: 非电影数据量
   tier: coverage
   stores: [relational]
+  output: [v8_class, product_count, share]
+  order: [product_count desc, v8_class asc]
   reference: reference/B13.sql
   golden: golden/B13.json
+  notes: "对 product 全表按 v8_class 分组，不按 movie 过滤；share 为该类商品数占全部商品的比例，保留 4 位小数。抽样库对每个非 movie 类只抽 100 条，share 只用于校验查询逻辑，不代表全量分布。"
 - id: B14
   category: lineage
   title: 哈利波特系列溯源
   tier: coverage
   stores: [relational]
+  params:
+    keyword: {type: string, default: "Harry Potter"}
+  output: [entity_count, product_count, review_count, first_entity_id, first_title, first_year, first_version_count, first_product_count, first_review_count]
+  order: []
   reference: reference/B14.sql
   golden: golden/B14.json
+  golden_series: golden/B14.series.json
+  golden_series_keyword: "Rocky"
+  notes: "标题按大小写不敏感的子串匹配；汇总整个匹配集合；第一部取年份最早，年份为空排最后，年份相同按标题、entity_id；抽样库中 Harry Potter 只有 1 个实体，另用 Rocky 变体（3 个实体）覆盖多实体排序。注意短关键词可能命中更长单词，样例关键词选整词。"
 - id: S01
   category: showcase
   title: 实体全景
   tier: showcase
   stores: [graph]
+  params:
+    entity_id: {type: string, default: "EB000L212HC"}
+    tconst: {type: string, default: null}
+  output: [entity_id, display_title, year, runtime_minutes, imdb_title_type, genres, directors, cast, review_count, avg_rating]
+  order: []
   reference: reference/S01.sql
   golden: golden/S01.json
+  notes: "entity_id 或 tconst 二选一；genres 只用 imdb 来源、按 genre_id 升序；directors/cast 用全部人物边，cast 按 ordering 数字升序、空值排后、再按 person_id；三个数组输出紧凑 JSON 字符串。"
 - id: S02
   category: showcase
   title: 类型内演员组合
   tier: showcase
   stores: [graph]
+  params:
+    genre_id: {type: string, default: "G_DRAMA"}
+    top_n: {type: int, default: 20}
+    strict: {type: bool, default: true}
+  output: [person1_id, person1_name, person2_id, person2_name, entity_count, review_count]
+  order: [review_count desc, entity_count desc, person1_id asc, person2_id asc]
   reference: reference/S02.sql
   golden: golden/S02.json
+  notes: "先取该类型（imdb 来源）的实体；同一实体内两位 role='actor' 构成一对，person1_id<person2_id；entity_count 为共同出演实体数，review_count 为这些实体全部评论之和；strict=true 时人物边只取 IMDb 支撑。"
 - id: S03
   category: showcase
   title: 正面评价占比
   tier: showcase
   stores: [graph]
+  params:
+    genre_id: {type: string, default: null}
+    year_from: {type: int, default: 1900}
+    year_to: {type: int, default: 2030}
+    top_n: {type: int, default: 20}
+  output: [entity_id, display_title, review_count, positive_count, positive_ratio]
+  order: [positive_ratio desc, review_count desc, entity_id asc]
   reference: reference/S03.sql
   golden: golden/S03.json
+  notes: "正面评价用 rating>=4 作为代理指标；至少 5 条评论；positive_ratio = positive_count / review_count，保留 4 位小数；年份为空的实体不参与。"

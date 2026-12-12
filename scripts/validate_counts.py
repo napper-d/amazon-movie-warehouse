@@ -148,6 +148,12 @@ def main() -> int:
         counts_path = args.counts or (
             DEFAULT_WAREHOUSE / args.engine / "quality" / "counts.json"
         )
+        if counts_path.exists() and "example" in counts_path.name:
+            print(
+                f"警告：{counts_path.name} 是模板文件，不是本库的运行结果；"
+                "请让装载脚本生成 counts.json 后再提交。",
+                file=sys.stderr,
+            )
         if not counts_path.exists():
             print(
                 f"行数文件不存在：{counts_path}\n"
