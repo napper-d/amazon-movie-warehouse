@@ -1,6 +1,6 @@
 WITH matched AS (
     SELECT entity_id, display_title, year, size
-    FROM relational_sample.dim_entity
+    FROM {entity}
     WHERE strpos(
         lower(display_title COLLATE "C"),
         lower(%(keyword)s::text COLLATE "C")
@@ -15,8 +15,8 @@ work_counts AS (
         COUNT(DISTINCT ep.asin) AS product_count,
         COUNT(r.review_id) AS review_count
     FROM matched AS m
-    LEFT JOIN relational_sample.bridge_entity_product AS ep ON ep.entity_id = m.entity_id
-    LEFT JOIN relational_sample.fact_review AS r ON r.asin = ep.asin
+    LEFT JOIN {entity_product} AS ep ON ep.entity_id = m.entity_id
+    LEFT JOIN {review} AS r ON r.asin = ep.asin
     GROUP BY m.entity_id, m.display_title, m.year, m.size
 ),
 totals AS (

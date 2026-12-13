@@ -1,6 +1,6 @@
 WITH classification_counts AS (
     SELECT v8_class, COUNT(*) AS product_count
-    FROM relational_sample.dim_product
+    FROM {product}
     GROUP BY v8_class
 )
 SELECT

@@ -150,6 +150,15 @@ function App() {
 
   const fastest = useMemo(() => fastestOf(result.engines), [result.engines])
 
+  // 所有引擎都没返回数据时，把失败原因展示出来，避免只显示“没有结果”。
+  const failureHint = useMemo(() => {
+    if (result.rows.length > 0) return undefined
+    const reasons = ENGINES.map((engine) => result.engines[engine.key])
+      .filter((run) => run?.status === 'error' && run.reason)
+      .map((run) => run?.reason as string)
+    return reasons.length > 0 ? reasons.join('；') : undefined
+  }, [result.engines, result.rows.length])
+
   const connectedCount = useMemo(() => {
     if (!health) return 0
     return Object.values(health.engines).filter(
@@ -391,6 +400,7 @@ function App() {
               rows={result.rows}
               engineLabel={activeEngineMeta.label}
               running={running}
+              hint={failureHint}
             />
           </div>
 

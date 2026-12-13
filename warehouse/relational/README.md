@@ -29,6 +29,8 @@ $env:RELATIONAL_SCHEMA = "public"
 - `--allow-sample`：按抽样库实际行数验收，结果写入 `quality/counts.sample.json`，
   不会覆盖全量 `quality/counts.json`；
 - 适配器加 `--scope full` 读取契约表名；`RELATIONAL_SCHEMA=public` 时即 public。
+- `full` 范围除 8 条核心集外，也已支持 B12、B13、B14（同一套 SQL 按 schema 渲染，
+  抽样范围仍指向 `relational_sample` 的 `dim_*` / `bridge_*` / `fact_*` 表）。
 
 完整端点、启停和复现命令见 `docs/10_本地运行环境.md`。
 

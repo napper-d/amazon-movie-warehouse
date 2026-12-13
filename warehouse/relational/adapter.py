@@ -67,13 +67,11 @@ class Adapter(BaseAdapter):
             canonical: sql.Identifier(schema, sample if scope == "sample" else canonical)
             for canonical, sample in SAMPLE_TABLES.items()
         }
-        query_ids = CORE_QUERIES + SAMPLE_QUERIES if scope == "sample" else CORE_QUERIES
+        query_ids = CORE_QUERIES + SAMPLE_QUERIES
         self.queries = {}
         for query_id in query_ids:
             statement = (RELATIONAL_DIR / "queries" / f"{query_id}.sql").read_text(encoding="utf-8")
-            self.queries[query_id] = (
-                sql.SQL(statement).format(**tables) if query_id in CORE_QUERIES else statement
-            )
+            self.queries[query_id] = sql.SQL(statement).format(**tables)
         self.summary_queries = {}
         self.b09_materialized = {}
         self.connection = None

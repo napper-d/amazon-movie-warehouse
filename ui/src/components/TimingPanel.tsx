@@ -84,6 +84,9 @@ export function TimingPanel({
               <span className="engine-meta">
                 {engine.short} · {timing !== null ? `${rowCount} 行` : '无数据'}
               </span>
+              {timing === null && run?.reason ? (
+                <span className="engine-note">{run.reason}</span>
+              ) : null}
             </button>
           )
         })}

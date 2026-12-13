@@ -753,6 +753,17 @@
   font-size: 10.5px;
 }
 
+.engine-note {
+  margin-top: 4px;
+  color: #b45309;
+  font-size: 10.5px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .bar-chart {
   display: flex;
   flex-direction: column;
@@ -857,6 +868,16 @@
   background: #f8fafc;
   border: 1px dashed #dbe2ee;
   border-radius: 12px;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.empty-hint {
+  margin-top: 8px !important;
+  color: #b45309;
+  font-size: 11.5px;
 }
 
 /* ---------- SQL ---------- */

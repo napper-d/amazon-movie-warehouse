@@ -372,10 +372,10 @@ ORDER BY e.year;`,
     ],
     sql: `SELECT v8_class,
        COUNT(*) AS product_count,
-       ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS share
+       ROUND(COUNT(*) * 1.0 / SUM(COUNT(*)) OVER (), 4) AS share
 FROM product
 GROUP BY v8_class
-ORDER BY product_count DESC;`,
+ORDER BY product_count DESC, v8_class;`,
     profile: 'scan',
   },
   {
@@ -398,23 +398,30 @@ ORDER BY product_count DESC;`,
       { key: 'first_review_count', label: '评论数', align: 'right', format: 'integer' },
     ],
     sql: `WITH matched AS (
-  SELECT * FROM entity
+  SELECT entity_id, display_title, year, size FROM entity
   WHERE display_title ILIKE '%' || :keyword || '%'
+), totals AS (
+  SELECT COUNT(*) AS entity_count,
+         (SELECT COUNT(*) FROM entity_product
+          WHERE entity_id IN (SELECT entity_id FROM matched)) AS product_count,
+         (SELECT COUNT(*) FROM entity_product ep
+          JOIN review r ON r.asin = ep.asin
+          WHERE ep.entity_id IN (SELECT entity_id FROM matched)) AS review_count
+  FROM matched
 ), first AS (
   SELECT * FROM matched
-  ORDER BY year NULLS LAST, display_title
+  ORDER BY year NULLS LAST, display_title, entity_id
   LIMIT 1
 )
-SELECT (SELECT COUNT(*) FROM matched) AS entity_count,
-       (SELECT COUNT(*) FROM entity_product
-        WHERE entity_id IN (SELECT entity_id FROM matched)) AS product_count,
-       (SELECT COUNT(*) FROM review
-        WHERE asin IN (SELECT asin FROM entity_product
-                       WHERE entity_id IN (SELECT entity_id FROM matched))) AS review_count,
-       (SELECT entity_id FROM first) AS first_entity_id,
-       (SELECT display_title FROM first) AS first_title,
-       (SELECT year FROM first) AS first_year,
-       (SELECT size FROM first) AS first_version_count;`,
+SELECT t.entity_count, t.product_count, t.review_count,
+       f.entity_id AS first_entity_id, f.display_title AS first_title,
+       f.year AS first_year, f.size AS first_version_count,
+       (SELECT COUNT(*) FROM entity_product ep
+        WHERE ep.entity_id = f.entity_id) AS first_product_count,
+       (SELECT COUNT(*) FROM entity_product ep
+        JOIN review r ON r.asin = ep.asin
+        WHERE ep.entity_id = f.entity_id) AS first_review_count
+FROM totals t LEFT JOIN first f ON TRUE;`,
     profile: 'point',
   },
   {
