@@ -1096,6 +1096,10 @@
   color: #94a3b8;
 }
 
+.timing-panel-running .engine-card {
+  opacity: 0.55;
+}
+
 .error-banner {
   padding: 12px 16px;
   font-size: 13px;

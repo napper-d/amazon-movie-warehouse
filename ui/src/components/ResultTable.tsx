@@ -4,6 +4,7 @@ interface ResultTableProps {
   columns: Column[]
   rows: Row[]
   engineLabel: string
+  running: boolean
 }
 
 function formatCell(value: CellValue, column: Column): string {
@@ -15,20 +16,24 @@ function formatCell(value: CellValue, column: Column): string {
   return String(value)
 }
 
-export function ResultTable({ columns, rows, engineLabel }: ResultTableProps) {
+export function ResultTable({ columns, rows, engineLabel, running }: ResultTableProps) {
   return (
     <section className="panel results-panel">
       <div className="panel-head">
         <div>
           <h2 className="panel-title">查询结果</h2>
           <p className="panel-sub">
-            当前展示：{engineLabel} · {rows.length} 行
+            {running
+              ? '正在执行当前查询…'
+              : `当前展示：${engineLabel} · ${rows.length} 行`}
           </p>
         </div>
-        <span className="result-badge">实时结果</span>
+        <span className="result-badge">{running ? '查询中' : '实时结果'}</span>
       </div>
 
-      {rows.length === 0 ? (
+      {running ? (
+        <div className="empty">正在查询，等待各引擎返回…</div>
+      ) : rows.length === 0 ? (
         <div className="empty">没有结果</div>
       ) : (
         <div className="table-wrap">

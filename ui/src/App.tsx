@@ -166,6 +166,13 @@ function App() {
     requestRef.current = seq
     setRunning(true)
     setError(null)
+    // 新查询开始后先清空旧结果，避免把上一次查询的耗时/行数误当成当前查询。
+    setResult({
+      rows: [],
+      timings: EMPTY_TIMINGS,
+      ranAt: null,
+      engines: {},
+    })
     try {
       const response = await fetch('/api/run', {
         method: 'POST',
@@ -324,9 +331,13 @@ function App() {
                   <i className="meta-dot" />
                   {health ? `${connectedCount}/3 引擎已连接` : '桥接服务未启动'}
                 </span>
-                <span>结果 {result.rows.length} 行</span>
+                <span>{running ? '查询中…' : `结果 ${result.rows.length} 行`}</span>
                 <span>
-                  {result.ranAt ? `运行于 ${result.ranAt}` : '尚未运行'}
+                  {running
+                    ? '等待各引擎返回'
+                    : result.ranAt
+                      ? `运行于 ${result.ranAt}`
+                      : '尚未运行'}
                 </span>
               </div>
             </div>
@@ -372,12 +383,14 @@ function App() {
               engines={result.engines}
               active={activeEngine}
               rowCount={result.rows.length}
+              running={running}
               onSelect={setActiveEngine}
             />
             <ResultTable
               columns={query.columns}
               rows={result.rows}
               engineLabel={activeEngineMeta.label}
+              running={running}
             />
           </div>
 

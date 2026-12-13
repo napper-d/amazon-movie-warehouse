@@ -12,6 +12,7 @@ interface TimingPanelProps {
   engines: Partial<Record<Engine, EngineRun>>
   active: Engine
   rowCount: number
+  running: boolean
   onSelect: (engine: Engine) => void
 }
 
@@ -27,6 +28,7 @@ export function TimingPanel({
   engines,
   active,
   rowCount,
+  running,
   onSelect,
 }: TimingPanelProps) {
   const values = ENGINES.map((engine) => timings[engine.key]).filter(
@@ -36,14 +38,16 @@ export function TimingPanel({
   const okCount = values.length
 
   return (
-    <section className="panel timing-panel">
+    <section className={`panel timing-panel ${running ? 'timing-panel-running' : ''}`}>
       <div className="panel-head">
         <div>
           <h2 className="panel-title">三库耗时</h2>
-          <p className="panel-sub">单位毫秒 · 交互单次运行 · 实时数据</p>
+          <p className="panel-sub">
+            {running ? '当前查询执行中，结果返回后更新' : '单位毫秒 · 交互单次运行 · 实时数据'}
+          </p>
         </div>
         <span className="result-badge">
-          {okCount > 0 ? `${okCount} 个引擎返回` : '暂无结果'}
+          {running ? '运行中…' : okCount > 0 ? `${okCount} 个引擎返回` : '暂无结果'}
         </span>
       </div>
 

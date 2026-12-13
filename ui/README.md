@@ -52,7 +52,7 @@ npm run lint
 分布式适配器跑在容器里时，示例（容器需常驻，见 `docs/10_本地运行环境.md`）：
 
 ```bash
-DISTRIBUTED_ADAPTER_CMD=docker exec -i -w /repo movie-spark-adapter python3 warehouse/distributed/adapter.py --serve
+DISTRIBUTED_ADAPTER_CMD=docker exec -i -w /repo movie-spark-local python3 warehouse/distributed/adapter.py --serve
 ```
 
 三个引擎互不依赖，桥接会并行执行；界面等待时间取决于最慢的引擎。
@@ -63,6 +63,7 @@ DISTRIBUTED_ADAPTER_CMD=docker exec -i -w /repo movie-spark-adapter python3 ware
 - 查询头部：当前查询、类别、最快引擎与结果行数
 - 参数区：数字、文本、下拉、开关四类控件，默认值取自 `bench/catalog/queries.yaml`
 - 三库耗时：三张卡片与条形图；未连接的引擎显示状态而不是假耗时
+- 每次切换查询或点击运行，会先清空上一次的耗时与行数，避免把旧结果误当成当前查询
 - 结果表：按查询定义渲染列、数字格式与空值
 - 查询定义：展示参考 SQL / Cypher，支持展开与复制
 - 最近运行：当前会话的真实运行记录，可点击查询 ID 跳转
