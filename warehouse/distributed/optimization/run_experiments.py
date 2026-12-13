@@ -33,6 +33,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from warehouse.distributed import hadoop_env  # noqa: E402
+from warehouse.distributed.optimization.plan_sanitize import sanitize_text  # noqa: E402
 
 OPT_DIR = REPO_ROOT / "warehouse" / "distributed" / "optimization"
 DEFAULT_OUT = OPT_DIR / "experiment_report.json"
@@ -85,9 +86,22 @@ def plan_markers(plan: str) -> list[str]:
     return markers
 
 
+def sanitize_plan(plan: str) -> str:
+    """把执行计划里的本机绝对路径替换成占位符。
+
+    Spark 的 FileScan 节点会打印物理文件路径，直接写入报告会把
+    开发者的本机目录结构带进仓库。脱敏规则见 plan_sanitize 模块。
+    """
+    return sanitize_text(
+        plan,
+        data_root=hadoop_env.warehouse_dir(),
+        repo_root=REPO_ROOT,
+    )
+
+
 def plan_excerpt(plan: str, lines: int = 18) -> list[str]:
-    """取执行计划前若干行，用于报告附录。"""
-    return [line.rstrip() for line in plan.splitlines()[:lines]]
+    """取执行计划前若干行，用于报告附录（已脱敏）。"""
+    return [sanitize_plan(line).rstrip() for line in plan.splitlines()[:lines]]
 
 
 # ---------------------------------------------------------------------
