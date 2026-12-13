@@ -271,11 +271,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--query", required=True, help="查询 ID，例如 B01")
     parser.add_argument("--engine", default="sqlite-reference")
     parser.add_argument("--adapter", type=Path, default=DEFAULT_ADAPTER)
-    parser.add_argument(
+    source_option = parser.add_mutually_exclusive_group()
+    source_option.add_argument(
         "--db",
         type=Path,
         default=None,
         help="传给适配器的 SQLite 路径；默认读取 SAMPLE_DB",
+    )
+    source_option.add_argument(
+        "--source-db",
+        type=Path,
+        help="仅记录数据来源 SQLite 路径，供 PostgreSQL 等独立引擎使用",
     )
     parser.add_argument(
         "--adapter-arg",
@@ -317,7 +323,7 @@ def run(args: argparse.Namespace) -> int:
     if not columns:
         raise RunnerError(f"{args.query} 缺少 output 列定义")
 
-    db_path = (args.db or get_path("SAMPLE_DB", DEFAULT_DB)).resolve()
+    db_path = (args.db or args.source_db or get_path("SAMPLE_DB", DEFAULT_DB)).resolve()
     if not db_path.exists():
         raise RunnerError(f"数据库不存在：{db_path}")
 
