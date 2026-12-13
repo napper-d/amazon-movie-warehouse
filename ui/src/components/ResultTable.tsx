@@ -25,7 +25,7 @@ export function ResultTable({ columns, rows, engineLabel }: ResultTableProps) {
             当前展示：{engineLabel} · {rows.length} 行
           </p>
         </div>
-        <span className="result-badge">演示数据</span>
+        <span className="result-badge">实时结果</span>
       </div>
 
       {rows.length === 0 ? (

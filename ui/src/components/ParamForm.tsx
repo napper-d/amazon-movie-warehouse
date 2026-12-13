@@ -15,7 +15,7 @@ export function ParamForm({ query, values, running, onChange, onRun, onReset }: 
       <div className="panel-head">
         <div>
           <h2 className="panel-title">查询参数</h2>
-          <p className="panel-sub">调整参数后运行；结果与耗时均为演示数据。</p>
+          <p className="panel-sub">调整参数后运行；结果与耗时由本机引擎实时返回。</p>
         </div>
         <div className="form-actions">
           <button type="button" className="btn btn-ghost" onClick={onReset} disabled={running}>

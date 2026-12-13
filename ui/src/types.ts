@@ -29,15 +29,13 @@ export interface QueryDef {
   description: string
   params: QueryParam[]
   columns: Column[]
-  rows: Row[]
   sql: string
-  baseMs: number
   profile: QueryProfile
 }
 
 export type ParamValues = Record<string, string | number | boolean>
 
-export type TimingMap = Record<Engine, number>
+export type TimingMap = Record<Engine, number | null>
 
 export interface EngineMeta {
   key: Engine

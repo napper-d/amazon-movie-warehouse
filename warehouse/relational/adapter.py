@@ -34,6 +34,7 @@ from scripts.config import load_dotenv  # noqa: E402
 
 CORE_QUERIES = ("B01", "B02", "B05", "B06", "B07", "B08", "B09", "B11")
 SAMPLE_QUERIES = ("B12", "B13", "B14")
+DEFAULT_SCHEMA = "relational_full"
 SAMPLE_TABLES = {
     "entity": "dim_entity",
     "product": "dim_product",
@@ -55,7 +56,13 @@ class Adapter(BaseAdapter):
         self.scope = scope
         self.base_tables = base_tables
         self.entries = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
-        schema = f"relational_{scope}"
+        # 全量数据默认落在 relational_full；接 DataTrust 时可指向 public。
+        self.schema = (
+            os.environ.get("RELATIONAL_SCHEMA") or DEFAULT_SCHEMA
+            if scope == "full"
+            else f"relational_{scope}"
+        )
+        schema = self.schema
         tables = {
             canonical: sql.Identifier(schema, sample if scope == "sample" else canonical)
             for canonical, sample in SAMPLE_TABLES.items()
@@ -81,17 +88,20 @@ class Adapter(BaseAdapter):
             cursor.execute("SHOW server_version")
             self.engine_version = f"PostgreSQL {cursor.fetchone()['server_version']}"
             if self.scope == "full" and not self.base_tables:
-                cursor.execute("""
+                cursor.execute(
+                    """
                     SELECT
-                        to_regclass('relational_full.movie_review_year') IS NOT NULL AS annual_reviews_ready,
-                        to_regclass('relational_full.entity_review_score') IS NOT NULL AS entity_scores_ready,
-                        to_regclass('relational_full.genre_entity_count') IS NOT NULL AS genre_counts_ready,
+                        to_regclass(%(schema)s || '.movie_review_year') IS NOT NULL AS annual_reviews_ready,
+                        to_regclass(%(schema)s || '.entity_review_score') IS NOT NULL AS entity_scores_ready,
+                        to_regclass(%(schema)s || '.genre_entity_count') IS NOT NULL AS genre_counts_ready,
                         EXISTS (
                             SELECT 1 FROM pg_matviews
-                            WHERE schemaname = 'relational_full' AND matviewname = 'mv_person_pair'
+                            WHERE schemaname = %(schema)s AND matviewname = 'mv_person_pair'
                               AND ispopulated
                         ) AS person_pairs_ready
-                """)
+                    """,
+                    {"schema": self.schema},
+                )
                 derived = cursor.fetchone()
                 for query_id, ready in (
                     ("B02", derived["annual_reviews_ready"]),
@@ -100,17 +110,29 @@ class Adapter(BaseAdapter):
                     ("B11", derived["entity_scores_ready"]),
                 ):
                     if ready:
-                        self.summary_queries[query_id] = (
-                            RELATIONAL_DIR / "queries" / f"{query_id}_summary.sql"
-                        ).read_text(encoding="utf-8")
+                        self.summary_queries[query_id] = self.render_schema(
+                            (
+                                RELATIONAL_DIR / "queries" / f"{query_id}_summary.sql"
+                            ).read_text(encoding="utf-8")
+                        )
                 if derived["person_pairs_ready"]:
                     template = sql.SQL(
-                        (RELATIONAL_DIR / "queries/B09_materialized.sql").read_text(encoding="utf-8")
+                        self.render_schema(
+                            (RELATIONAL_DIR / "queries/B09_materialized.sql").read_text(
+                                encoding="utf-8"
+                            )
+                        )
                     )
                     self.b09_materialized = {
                         True: template.format(count_column=sql.Identifier("imdb_collaboration_count")),
                         False: template.format(count_column=sql.Identifier("collaboration_count")),
                     }
+
+    def render_schema(self, text: str) -> str:
+        """把查询文件里的默认 schema 前缀换成实际 schema。"""
+        if self.schema == DEFAULT_SCHEMA:
+            return text
+        return text.replace(DEFAULT_SCHEMA, self.schema)
 
     def query_statement(self, query_id: str, params: dict) -> str | sql.Composable:
         """根据已解析的参数选择实际执行的 SQL。"""

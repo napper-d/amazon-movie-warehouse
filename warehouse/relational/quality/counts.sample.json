@@ -1,0 +1,18 @@
+{
+  "engine": "relational",
+  "dataset_version": "sample",
+  "schema": "public",
+  "loaded_at": "2026-12-13T19:09:47+08:00",
+  "tables": {
+    "genre_dim": 27,
+    "product": 10228,
+    "entity": 5000,
+    "person": 34817,
+    "review": 63740,
+    "entity_product": 9628,
+    "product_genre": 25612,
+    "entity_genre": 13825,
+    "person_alias": 36809,
+    "entity_person": 53970
+  }
+}

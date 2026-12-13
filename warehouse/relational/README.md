@@ -13,6 +13,25 @@
 | `quality/` | `quality_report.json` 与检查说明 |
 | `adapter.py` | 适配器入口 |
 
+## DataTrust 对齐环境（当前默认）
+
+本机已验证 DataTrust 的 PostgreSQL：`127.0.0.1:5432` / `movie_dw` / `public`，表名与
+`packs/movie-dw/rules.yaml` 一致。抽样数据装载：
+
+```powershell
+$env:RELATIONAL_DSN = "host=127.0.0.1 port=5432 dbname=movie_dw user=datatrust password=datatrust"
+$env:RELATIONAL_SCHEMA = "public"
+.\.venv\Scripts\python.exe warehouse/relational/load/full_tables.py --db data/sample.sqlite --allow-sample --derived
+```
+
+- `--schema` / `RELATIONAL_SCHEMA`：把 DDL 里的 `relational_full` 渲染成目标 schema；
+- `--derived`：创建/刷新物化视图与派生汇总表；
+- `--allow-sample`：按抽样库实际行数验收，结果写入 `quality/counts.sample.json`，
+  不会覆盖全量 `quality/counts.json`；
+- 适配器加 `--scope full` 读取契约表名；`RELATIONAL_SCHEMA=public` 时即 public。
+
+完整端点、启停和复现命令见 `docs/10_本地运行环境.md`。
+
 ## B01 抽样闭环
 
 以下命令在仓库根目录的 PowerShell 中运行。B01 使用 PostgreSQL 里的作品维表，SQLite 抽样库提供装载数据。
@@ -25,10 +44,12 @@
 
 ```powershell
 $r2Password = [guid]::NewGuid().ToString('N')
-docker run --name amazon-movies-r2-b01 -e POSTGRES_USER=r2 -e "POSTGRES_PASSWORD=$r2Password" -e POSTGRES_DB=movie_sample -p 127.0.0.1:55432:5432 -d postgres:16
-$env:RELATIONAL_DSN = "host=127.0.0.1 port=55432 dbname=movie_sample user=r2 password=$r2Password"
+docker run --name amazon-movies-r2-b01 -e POSTGRES_USER=r2 -e "POSTGRES_PASSWORD=$r2Password" -e POSTGRES_DB=movie_sample -p 127.0.0.1:15432:5432 -d postgres:16
+$env:RELATIONAL_DSN = "host=127.0.0.1 port=15432 dbname=movie_sample user=r2 password=$r2Password"
 docker exec amazon-movies-r2-b01 pg_isready -h 127.0.0.1 -U r2 -d movie_sample
 ```
+
+> 端口按本机可用端口调整；部分 Docker Desktop 配置下 `55432` 不可达，本项目实测使用 `15432`。
 
 看到 `accepting connections` 后继续。如果容器已经启动，保留原来的数据库用户和密码。
 

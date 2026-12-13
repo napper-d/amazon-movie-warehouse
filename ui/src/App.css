@@ -191,6 +191,11 @@
   box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.12);
 }
 
+.foot-dot-off {
+  background: #f87171;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.12);
+}
+
 /* ---------- Main / topbar ---------- */
 
 .main {
@@ -1068,4 +1073,39 @@
   .btn-primary {
     flex: 1;
   }
+}
+
+.status-offline {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.status-offline i {
+  background: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+}
+
+.engine-card-muted {
+  opacity: 0.72;
+}
+
+.engine-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.error-banner {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border-left: 3px solid #ef4444;
+}
+
+.empty-cell {
+  padding: 18px;
+  color: #94a3b8;
+  text-align: center;
 }
