@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电影关系查询 · Neo4j</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#102e38;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{width:min(1160px,94%);margin:36px auto 64px}h1{font-size:32px;margin:0 0 24px}small{color:#137665;letter-spacing:2px;font-weight:bold}
+form{display:flex;flex-wrap:wrap;align-items:end;gap:16px;padding:20px;background:#fff;border-top:3px solid #137665}
+select,input,button{display:block;height:41px;border:1px solid #b9cbc7;border-radius:4px;font:inherit;padding:0 10px;color:inherit;background:white}input{width:145px}button{background:#126659;color:white;border:none;cursor:pointer;padding:0 22px}button:disabled{opacity:.6}#info{margin:22px 0;font-variant-numeric:tabular-nums}
+#bars{background:#fff;padding:16px;display:grid;gap:9px}#bars:empty{display:none}.row{display:grid;grid-template-columns:38% 1fr 80px;gap:15px;align-items:center}.row i{height:15px;background:#148472}.row b{text-align:right}section{overflow:auto;max-height:560px;margin-top:24px}
+table{width:100%;border-collapse:collapse;background:#fff;font-variant-numeric:tabular-nums}td,th{padding:11px 14px;text-align:left;border-bottom:1px solid #e0e8e5;min-width:100px;max-width:430px;overflow-wrap:anywhere}th{background:#173c46;color:white;position:sticky;top:0}tbody tr:hover{background:#e1f1ea}
+@media(max-width:650px){.row{font-size:12px;grid-template-columns:50% 1fr 52px;gap:6px}form{padding:12px}}
+</style>
+<main><small>R4　/　NEO4J</small><h1>电影与演职人员关系查询</h1>
+<form><label>查询<select id="query"></select></label><button>运行查询</button></form>
+<p id="info" aria-live="polite"></p><div id="bars"></div><section><table></table></section></main>
+<script type="module">
+const el = tag => document.createElement(tag), get = s => document.querySelector(s)
+const form=get('form'), select=get('#query'), button=get('button'), info=get('#info')
+const names={strict:'仅 IMDb 支持',genre_id:'类型 ID',person_id:'人物 ID',person_name:'姓名',entity_id:'作品 ID',tconst:'IMDb 编号',year_from:'起始年',year_to:'截止年',min_collaborations:'最少合作次数',top_n:'前 N 名',limit:'返回条数',keyword:'关键词',min_reviews:'最少评论数',min_rating:'最低评分'}
+const catalog=await (await fetch('/catalog')).json()
+for(const [q,[title]] of Object.entries(catalog)) select.add(new Option(q+'　'+title,q))
+function fields(){
+  form.querySelectorAll('.param').forEach(n=>n.remove())
+  for(const [k,v] of Object.entries(catalog[select.value][1])){
+    const label=el('label'), input=el(typeof v==='boolean'?'select':'input')
+    label.className='param';label.textContent=names[k]||k
+    if(typeof v==='boolean'){input.add(new Option('是','true'));input.add(new Option('否','false'))}
+    input.name=k;input.value=v??'';input.placeholder=k==='tconst'?'输入后优先使用':'可留空';label.append(input);form.insertBefore(label,button)
+  }
+}
+function render(rows,q){
+  const table=get('table'),bars=get('#bars');table.replaceChildren();bars.replaceChildren()
+  if(!rows.length)return
+  const cols=Object.keys(rows[0]), head=table.createTHead().insertRow(), body=table.createTBody()
+  for(const k of cols){const th=el('th');th.textContent=k;head.append(th)}
+  for(const r of rows){const tr=body.insertRow();for(const k of cols)tr.insertCell().textContent=r[k]??'—'}
+  const metric={B09:'collaboration_count',B10:'collaboration_count',G03:'review_count',S02:'review_count',B08:'entity_count'}[q]
+  if(!metric)return
+  const max=Math.max(1,...rows.map(r=>r[metric]))
+  bars.textContent=({B09:'演员合作作品数',B10:'导演与演员合作作品数',G03:'三人共同出演作品的评论总数',S02:'二人共同出演作品的评论总数',B08:'各类型作品数'})[q]+'（前 '+Math.min(8,rows.length)+' 组）'
+  for(const r of rows.slice(0,8)){
+    const row=el('div'), bar=el('i'), val=el('b');row.className='row'
+    row.textContent=r.name_zh??[r.person1_name??r.director_name,r.person2_name??r.actor_name,r.person3_name].filter(Boolean).join(' / ')
+    bar.style.width=(r[metric]*100/max)+'%';val.textContent=r[metric].toLocaleString()
+    row.append(bar,val);bars.append(row)
+  }
+}
+select.onchange=()=>{fields();render([]);info.textContent='选择参数后运行查询'}
+form.onsubmit=async e=>{
+  e.preventDefault();const q=select.value,params={}
+  for(const [k,v] of new FormData(form))params[k]=v===''?null:v
+  if(params.tconst?.trim())params.entity_id=null
+  select.disabled=button.disabled=true;info.textContent='正在查询 Neo4j…';render([])
+  try{
+    const res=await fetch('/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query_id:q,params})})
+    const data=await res.json();if(!data.ok)throw Error(data.error)
+    render(data.rows,q);info.textContent=q+'　返回 '+data.row_count+' 行　 引擎耗时 '+data.engine_ms+' ms（本次实时查询）'
+  }catch(err){info.textContent='查询失败　'+err.message}finally{select.disabled=button.disabled=false}
+}
+select.value='B10';fields();form.requestSubmit()
+</script></html>

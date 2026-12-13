@@ -1,0 +1,169 @@
+[
+  {
+    "query": "S01",
+    "params": {},
+    "entity_id": "EB000L212HC",
+    "rows": 1,
+    "review_count": 497,
+    "avg_rating": 4.141,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "tconst": "tt9425846"
+    },
+    "entity_id": "E0570088933",
+    "rows": 1,
+    "review_count": 3,
+    "avg_rating": 5.0,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": null,
+      "tconst": "tt9425846"
+    },
+    "entity_id": "E0570088933",
+    "rows": 1,
+    "review_count": 3,
+    "avg_rating": 5.0,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": "EB000L212HC",
+      "tconst": "tt9425846"
+    },
+    "entity_id": "E0570088933",
+    "rows": 1,
+    "review_count": 3,
+    "avg_rating": 5.0,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": "E0001489305",
+      "tconst": "tt9425846"
+    },
+    "entity_id": "E0570088933",
+    "rows": 1,
+    "review_count": 3,
+    "avg_rating": 5.0,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": "E0001489305"
+    },
+    "entity_id": "E0001489305",
+    "rows": 1,
+    "review_count": 0,
+    "avg_rating": null,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "tconst": "tt6182916"
+    },
+    "entity_id": "E0001489305",
+    "rows": 1,
+    "review_count": 0,
+    "avg_rating": null,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": null,
+      "tconst": "tt6182916"
+    },
+    "entity_id": "E0001489305",
+    "rows": 1,
+    "review_count": 0,
+    "avg_rating": null,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": "E_NOT_FOUND"
+    },
+    "entity_id": null,
+    "rows": 0,
+    "review_count": null,
+    "avg_rating": null,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "tconst": "tt_NOT_FOUND"
+    },
+    "entity_id": null,
+    "rows": 0,
+    "review_count": null,
+    "avg_rating": null,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": null,
+      "tconst": null
+    },
+    "entity_id": null,
+    "rows": 0,
+    "review_count": null,
+    "avg_rating": null,
+    "ordered": true
+  },
+  {
+    "query": "S01",
+    "params": {
+      "entity_id": "E0570088933",
+      "tconst": "  "
+    },
+    "entity_id": "E0570088933",
+    "rows": 1,
+    "review_count": 3,
+    "avg_rating": 5.0,
+    "ordered": true
+  },
+  {
+    "query": "G03",
+    "params": {},
+    "rows": 20,
+    "ordered": true,
+    "graph_hash": "abc0105949898d30297f045db37a67f332a490abab9e1521ca8f6966069ff8fa",
+    "sql_hash": "abc0105949898d30297f045db37a67f332a490abab9e1521ca8f6966069ff8fa"
+  },
+  {
+    "query": "G03",
+    "params": {
+      "genre_id": "G_ACTION_ADVENTURE",
+      "strict": false,
+      "top_n": 7
+    },
+    "rows": 7,
+    "ordered": true,
+    "graph_hash": "eb895f8bd2d339630db28c563080b4edb87026f5c7a91a3eb73ff272050cdc08",
+    "sql_hash": "eb895f8bd2d339630db28c563080b4edb87026f5c7a91a3eb73ff272050cdc08"
+  },
+  {
+    "query": "G03",
+    "params": {
+      "genre_id": "G_UNKNOWN",
+      "top_n": 1
+    },
+    "rows": 0,
+    "ordered": true,
+    "graph_hash": "8b7c4b7ec95d7e1e7879ef4bc212fe83ba535a66f05413b0ca34cfb6d837d0be",
+    "sql_hash": "8b7c4b7ec95d7e1e7879ef4bc212fe83ba535a66f05413b0ca34cfb6d837d0be"
+  }
+]
