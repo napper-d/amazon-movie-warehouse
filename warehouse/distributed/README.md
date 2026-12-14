@@ -13,7 +13,7 @@
 | `load/init_tables.py` | 建库建表 + 分区注册 + 统计信息（H3） |
 | `load/hadoop-bin/` | Windows 原生库：`hadoop.dll` + `winutils.exe` 桩 |
 | `load/HADOOP_WINDOWS.md` | Windows 环境搭建与踩坑记录 |
-| `queries/B01–B05.sql` | Spark SQL（核心集 + 分布式特色集） |
+| `queries/B01–B09、B11.sql` | Spark SQL（核心集 + 分布式特色集，含 B03/B04） |
 | `optimization/` | 分区裁剪、分桶、广播、CBO、文件合并的前后对比（H5） |
 | `quality/` | `counts.json`、`quality_report.json`（H6） |
 | `adapter.py` | 适配器入口（JSON Lines 协议） |
@@ -171,8 +171,20 @@ python bench/runner.py --query B01 --engine distributed `
 - [x] H1 Hive 模型设计（DDL、分区、分桶）
 - [x] H2 数据导出（SQLite → Parquet）
 - [x] H3 装载（外部表、分区注册、统计信息）
-- [x] H4 查询实现（B01–B05 全部 golden match）
-- [ ] H5 优化对比（分区裁剪、分桶、广播、CBO、文件合并）
-- [x] H6 质量报告（`quality/counts.json`；`quality_report.json` 待补）
-- [ ] H7 文档（存储设计章节、报告章节、PPT 页）
+- [x] H4 查询实现（B01–B09、B11 全部 golden match；含 B03/B04 月度/季度）
+- [x] H5 优化对比（`optimization/experiment_report.json`：分区裁剪、广播、分桶、CBO、文件合并，全量实测）
+- [x] H6 质量报告（`quality/counts.json`、`quality/quality_report.json`；2026-12-14 全量复跑 31 项通过、0 失败、6 项 informational）
+- [x] H7 文档（`docs/04_存储设计/分布式.md`；报告第 4 章、PPT 分布式页待组员交稿）
 - [x] H8 环境支持（部署说明、导出脚本、Windows 踩坑记录）
+
+### 6.1 与 DataTrust 对齐
+
+本机改由常驻容器 `movie-spark-local` 提供适配器，数据放在 Docker 卷 `spark_warehouse`，不再使用 Windows 绑定挂载：
+
+```bash
+docker exec -i -w /repo movie-spark-local python3 warehouse/distributed/adapter.py --serve
+```
+
+端点、库名、表名与重装步骤见 `docs/10_本地运行环境.md`。2026-12-14 本机三库都已切到全量
+`20261202`：Spark 侧 10 张表 3,856,944 行，8 条核心查询与另外两库逐行一致，单次请求耗时见
+`docs/10` §5.1。全量 runner 的 CSV/JSON 仍按仓库规则不入库。
