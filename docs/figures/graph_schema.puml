@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam dpi 180
+skinparam shadowing false
+skinparam nodesep 55
+skinparam ranksep 70
+left to right direction
+
+title 图数据库模式
+
+rectangle "Reviewer\n评论者" as reviewer
+rectangle "Product\n商品" as product
+rectangle "Entity\n作品" as entity
+rectangle "Genre\n类型" as genre
+rectangle "Person\n人物" as person
+rectangle "Alias\n别名" as alias
+
+reviewer --> product : REVIEWED
+product --> entity : BELONGS_TO
+product --> genre : PRODUCT_GENRE
+entity --> genre : HAS_GENRE
+person --> entity : ACTED_IN\nDIRECTED
+person --> alias : HAS_ALIAS
+
+note right of product
+  Product 保留全部 v8_class；
+  电影分析用 v8_class = 'movie' 过滤。
+end note
+
+note bottom of person
+  Person 节点之间还有两类预计算边：
+  CO_ACTED_WITH、WORKED_WITH；
+  只保存共同作品数 total ≥ 2 的组合。
+end note
+
+note bottom of entity
+  ACTED_IN / DIRECTED 带 sources、
+  ordering 等属性，区分严格与覆盖口径。
+end note
+
+@enduml

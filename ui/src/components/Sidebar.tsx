@@ -5,9 +5,17 @@ interface SidebarProps {
   queries: QueryDef[]
   selectedId: string
   onSelect: (id: string) => void
+  online: boolean
+  datasetVersion?: string
 }
 
-export function Sidebar({ queries, selectedId, onSelect }: SidebarProps) {
+export function Sidebar({
+  queries,
+  selectedId,
+  onSelect,
+  online,
+  datasetVersion,
+}: SidebarProps) {
   const [keyword, setKeyword] = useState('')
 
   const groups = useMemo(() => {
@@ -71,10 +79,12 @@ export function Sidebar({ queries, selectedId, onSelect }: SidebarProps) {
 
       <div className="sidebar-foot">
         <div className="foot-row">
-          <span className="foot-dot" />
-          数据版本 v20261202
+          <span className={`foot-dot ${online ? '' : 'foot-dot-off'}`} />
+          数据版本 v{datasetVersion ?? '未连接'}
         </div>
-        <div className="foot-row muted">演示数据 · 未连接后端</div>
+        <div className="foot-row muted">
+          {online ? '实时桥接 · 本机引擎' : '桥接服务未启动'}
+        </div>
       </div>
     </aside>
   )

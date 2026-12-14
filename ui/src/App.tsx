@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import { ParamForm } from './components/ParamForm'
 import { ResultTable } from './components/ResultTable'
 import { Sidebar } from './components/Sidebar'
 import { TimingPanel } from './components/TimingPanel'
 import { QUERIES } from './data/queries'
+import { seriesDetail } from './data/series'
 import type {
   Engine,
   ParamValues,
@@ -21,10 +22,22 @@ const PROFILE_LABEL: Record<QueryProfile, string> = {
   point: '点查',
 }
 
+interface EngineRun {
+  status: 'ok' | 'error' | 'unsupported' | 'not_connected'
+  rows?: Row[]
+  row_count?: number
+  engine_ms?: number
+  engine_version?: string
+  reason?: string
+}
+
+type RunResults = Partial<Record<Engine, EngineRun>>
+
 interface QueryResult {
   rows: Row[]
   timings: TimingMap
   ranAt: string | null
+  engines: RunResults
 }
 
 interface HistoryEntry {
@@ -37,35 +50,57 @@ interface HistoryEntry {
   at: string
 }
 
-const SEED_HISTORY: HistoryEntry[] = [
-  {
-    key: 'seed-1',
-    queryId: 'B09',
-    title: '演员—演员合作 TopN',
-    engine: 'graph',
-    ms: 712,
-    rows: 10,
-    at: '14:32:08',
-  },
-  {
-    key: 'seed-2',
-    queryId: 'B11',
-    title: '高分电影 TopN',
-    engine: 'relational',
-    ms: 486,
-    rows: 10,
-    at: '14:28:41',
-  },
-  {
-    key: 'seed-3',
-    queryId: 'S02',
-    title: '类型内演员组合',
-    engine: 'graph',
-    ms: 338,
-    rows: 10,
-    at: '14:21:17',
-  },
-]
+interface CachedRun {
+  result: QueryResult
+  params: ParamValues
+  engine: Engine
+}
+
+interface HealthEngine {
+  status: string
+  detail: string
+}
+
+interface Health {
+  dataset_version: string
+  engines: Partial<Record<Engine, HealthEngine>>
+}
+
+const EMPTY_TIMINGS: TimingMap = {
+  relational: null,
+  distributed: null,
+  graph: null,
+}
+
+const RUNS = 5
+
+function median(values: number[]): number | null {
+  if (values.length === 0) return null
+  const sorted = [...values].sort((a, b) => a - b)
+  const middle = Math.floor(sorted.length / 2)
+  return sorted.length % 2 === 1
+    ? sorted[middle]
+    : (sorted[middle - 1] + sorted[middle]) / 2
+}
+
+function medianTimings(samples: Record<Engine, number[]>): TimingMap {
+  const timings: TimingMap = { ...EMPTY_TIMINGS }
+  for (const engine of ENGINES) {
+    const value = median(samples[engine.key])
+    timings[engine.key] = value === null ? null : Math.round(value)
+  }
+  return timings
+}
+
+function fastestFromTimings(timings: TimingMap): { engine: Engine; ms: number } | null {
+  let best: { engine: Engine; ms: number } | null = null
+  for (const engine of ENGINES) {
+    const ms = timings[engine.key]
+    if (ms === null) continue
+    if (best === null || ms < best.ms) best = { engine: engine.key, ms }
+  }
+  return best
+}
 
 function defaultParams(query: QueryDef): ParamValues {
   return Object.fromEntries(
@@ -73,109 +108,30 @@ function defaultParams(query: QueryDef): ParamValues {
   )
 }
 
-function asNumber(value: string | number | boolean | undefined): number {
-  if (typeof value === 'number') return value
-  if (typeof value === 'string' && value.trim() !== '') return Number(value)
-  return Number.NaN
-}
-
-function buildRows(query: QueryDef, values: ParamValues): Row[] {
-  let rows = query.rows
-
-  if (query.id === 'B03') {
-    const year = asNumber(values.year) || 2024
-    if (values.granularity === 'quarter') {
-      const quarters = [0, 1, 2, 3].map((index) =>
-        query.rows
-          .slice(index * 3, index * 3 + 3)
-          .reduce((sum, row) => sum + Number(row.review_count ?? 0), 0),
-      )
-      return quarters.map((count, index) => ({
-        period: `${year}-Q${index + 1}`,
-        review_count: count,
-      }))
+/** 空的下拉框按契约传 null，空数字直接省略，交给后端用默认值。 */
+function normalizeParams(query: QueryDef, values: ParamValues): Record<string, unknown> {
+  const payload: Record<string, unknown> = {}
+  for (const param of query.params) {
+    const value = values[param.key]
+    if (value === '' || value === undefined) {
+      if (param.type === 'select') payload[param.key] = null
+      continue
     }
-    return query.rows.map((row) => ({
-      ...row,
-      period: `${year}-${String(row.period).slice(5)}`,
-    }))
+    payload[param.key] = value
   }
-
-  if (query.id === 'B01' || query.id === 'B02' || query.id === 'B12') {
-    const from = asNumber(values.year_from)
-    const to = asNumber(values.year_to)
-    rows = rows.filter((row) => {
-      const year = Number(row.year)
-      return (
-        (!Number.isFinite(from) || year >= from) &&
-        (!Number.isFinite(to) || year <= to)
-      )
-    })
-  }
-
-  if (query.id === 'B05') {
-    rows = rows.slice(0, Math.max(1, asNumber(values.limit) || 10))
-  }
-
-  if (query.id === 'B08' && values.genre_id) {
-    rows = rows.filter((row) => row.genre_id === values.genre_id)
-  }
-
-  if (query.id === 'B09' || query.id === 'B10') {
-    const min = asNumber(values.min_collaborations)
-    const top = asNumber(values.top_n)
-    rows = rows.filter(
-      (row) =>
-        !Number.isFinite(min) || Number(row.collaboration_count) >= min,
-    )
-    if (Number.isFinite(top)) rows = rows.slice(0, Math.max(1, top))
-  }
-
-  if (query.id === 'B11') {
-    const minReviews = asNumber(values.min_reviews)
-    const minRating = asNumber(values.min_rating)
-    const top = asNumber(values.top_n)
-    rows = rows.filter(
-      (row) =>
-        (!Number.isFinite(minReviews) ||
-          Number(row.review_count) >= minReviews) &&
-        (!Number.isFinite(minRating) || Number(row.avg_rating) >= minRating),
-    )
-    if (Number.isFinite(top)) rows = rows.slice(0, Math.max(1, top))
-  }
-
-  if (query.id === 'S02') {
-    const top = asNumber(values.top_n)
-    if (Number.isFinite(top)) rows = rows.slice(0, Math.max(1, top))
-  }
-
-  return rows
+  return payload
 }
 
-function createTimings(query: QueryDef, runIndex: number): TimingMap {
-  const profileFactor: Record<QueryProfile, Record<Engine, number>> = {
-    scan: { relational: 1, distributed: 0.82, graph: 1.55 },
-    relation: { relational: 1, distributed: 1.38, graph: 0.56 },
-    point: { relational: 1, distributed: 1.52, graph: 0.72 },
+function fastestOf(engines: RunResults): { engine: Engine; ms: number } | null {
+  let best: { engine: Engine; ms: number } | null = null
+  for (const engine of ENGINES) {
+    const run = engines[engine.key]
+    if (run?.status !== 'ok' || run.engine_ms === undefined) continue
+    if (best === null || run.engine_ms < best.ms) {
+      best = { engine: engine.key, ms: Math.round(run.engine_ms) }
+    }
   }
-
-  const timings = {} as TimingMap
-  ENGINES.forEach((engine, index) => {
-    const jitter = 0.96 + ((runIndex * 7 + index * 5) % 11) / 100
-    timings[engine.key] = Math.max(
-      8,
-      Math.round(query.baseMs * profileFactor[query.profile][engine.key] * jitter),
-    )
-  })
-  return timings
-}
-
-function makeResult(query: QueryDef): QueryResult {
-  return {
-    rows: buildRows(query, defaultParams(query)),
-    timings: createTimings(query, 0),
-    ranAt: null,
-  }
+  return best
 }
 
 function timeLabel(): string {
@@ -192,16 +148,26 @@ function App() {
   const [values, setValues] = useState<ParamValues>(() =>
     defaultParams(QUERIES[0]),
   )
-  const [result, setResult] = useState<QueryResult>(() => makeResult(QUERIES[0]))
+  const [result, setResult] = useState<QueryResult>({
+    rows: [],
+    timings: EMPTY_TIMINGS,
+    ranAt: null,
+    engines: {},
+  })
   const [activeEngine, setActiveEngine] = useState<Engine>('relational')
   const [running, setRunning] = useState(false)
-  const [history, setHistory] = useState<HistoryEntry[]>(SEED_HISTORY)
+  const [progress, setProgress] = useState<{ round: number; total: number } | null>(null)
+  const [history, setHistory] = useState<HistoryEntry[]>([])
   const [sqlOpen, setSqlOpen] = useState(true)
   const [copied, setCopied] = useState(false)
+  const [health, setHealth] = useState<Health | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
-  const timerRef = useRef<number | null>(null)
   const copyTimerRef = useRef<number | null>(null)
-  const runIndexRef = useRef(0)
+  const requestRef = useRef(0)
+  const bootstrappedRef = useRef(false)
+  // 每个查询只保留最近一次手动/首次运行的结果；切回时直接复用，不重新请求。
+  const cacheRef = useRef<Map<string, CachedRun>>(new Map())
 
   const query = useMemo(
     () => QUERIES.find((item) => item.id === selectedId) ?? QUERIES[0],
@@ -210,37 +176,187 @@ function App() {
 
   useEffect(() => {
     return () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
       if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
     }
   }, [])
 
-  const fastest = useMemo(
-    () =>
-      ENGINES.reduce(
-        (best, engine) =>
-          result.timings[engine.key] < result.timings[best.key] ? engine : best,
-        ENGINES[0],
-      ),
-    [result.timings],
-  )
+  const fastest = useMemo(() => fastestFromTimings(result.timings), [result.timings])
+
+  // 所有引擎都没返回数据时，把失败原因展示出来，避免只显示“没有结果”。
+  const failureHint = useMemo(() => {
+    if (result.rows.length > 0) return undefined
+    const reasons = ENGINES.map((engine) => result.engines[engine.key])
+      .filter((run) => run?.status === 'error' && run.reason)
+      .map((run) => run?.reason as string)
+    return reasons.length > 0 ? reasons.join('；') : undefined
+  }, [result.engines, result.rows.length])
+
+  const connectedCount = useMemo(() => {
+    if (!health) return 0
+    return Object.values(health.engines).filter(
+      (engine) => engine?.status === 'connected' || engine?.status === 'configured',
+    ).length
+  }, [health])
 
   const activeEngineMeta =
     ENGINES.find((engine) => engine.key === activeEngine) ?? ENGINES[0]
   const sqlLanguage = query.sql.trimStart().startsWith('MATCH') ? 'Cypher' : 'SQL'
 
-  function handleSelectQuery(id: string) {
-    const next = QUERIES.find((item) => item.id === id) ?? QUERIES[0]
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current)
-      timerRef.current = null
+  const runQuery = useCallback(async (target: QueryDef, rawValues: ParamValues) => {
+    const seq = requestRef.current + 1
+    requestRef.current = seq
+    setRunning(true)
+    setProgress({ round: 0, total: RUNS })
+    setError(null)
+    // 新查询开始后先清空旧结果，避免把上一次查询的耗时/行数误当成当前查询。
+    setResult({
+      rows: [],
+      timings: EMPTY_TIMINGS,
+      ranAt: null,
+      engines: {},
+    })
+
+    const samples: Record<Engine, number[]> = {
+      relational: [],
+      distributed: [],
+      graph: [],
     }
+    let lastEngines: RunResults = {}
+    let lastRows: Row[] = []
+    let displayEngine: Engine = 'relational'
+
+    try {
+      for (let round = 1; round <= RUNS; round += 1) {
+        const response = await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query_id: target.id,
+            params: normalizeParams(target, rawValues),
+          }),
+        })
+        const payload = await response.json()
+        if (seq !== requestRef.current) return
+        if (!response.ok || payload.ok === false) {
+          throw new Error(payload.error ?? `HTTP ${response.status}`)
+        }
+
+        const engines = payload.engines as RunResults
+        for (const engine of ENGINES) {
+          const run = engines[engine.key]
+          if (run?.status === 'ok' && typeof run.engine_ms === 'number') {
+            samples[engine.key].push(run.engine_ms)
+          }
+        }
+
+        if (round === 1) {
+          const fastestRun = fastestOf(engines)
+          displayEngine = engines.relational?.status === 'ok'
+            ? 'relational'
+            : fastestRun?.engine ?? 'relational'
+          setActiveEngine(displayEngine)
+        }
+
+        lastEngines = engines
+        lastRows = engines[displayEngine]?.rows ?? lastRows
+        setProgress({ round, total: RUNS })
+        // 每跑完一轮就刷新页面上的中位数，最终结果在循环结束后写入缓存。
+        setResult({
+          rows: lastRows,
+          timings: medianTimings(samples),
+          ranAt: timeLabel(),
+          engines,
+        })
+      }
+
+      const finalResult: QueryResult = {
+        rows: lastRows,
+        timings: medianTimings(samples),
+        ranAt: timeLabel(),
+        engines: lastEngines,
+      }
+      setResult(finalResult)
+      cacheRef.current.set(target.id, {
+        result: finalResult,
+        params: { ...rawValues },
+        engine: displayEngine,
+      })
+
+      const fastestRun = fastestFromTimings(finalResult.timings)
+      if (fastestRun) {
+        setHistory((previous) =>
+          [
+            {
+              key: `run-${Date.now()}`,
+              queryId: target.id,
+              title: target.title,
+              engine: fastestRun.engine,
+              ms: fastestRun.ms,
+              rows: lastRows.length,
+              at: timeLabel(),
+            },
+            ...previous,
+          ].slice(0, 6),
+        )
+      }
+    } catch (exc) {
+      if (seq !== requestRef.current) return
+      setError(exc instanceof Error ? exc.message : String(exc))
+      setResult({
+        rows: [],
+        timings: EMPTY_TIMINGS,
+        ranAt: null,
+        engines: {},
+      })
+    } finally {
+      if (seq === requestRef.current) {
+        setRunning(false)
+        setProgress(null)
+      }
+    }
+  }, [])
+
+  const refreshHealth = useCallback(async () => {
+    try {
+      const response = await fetch('/api/health')
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      setHealth((await response.json()) as Health)
+    } catch {
+      setHealth(null)
+    }
+  }, [])
+
+  useEffect(() => {
+    // StrictMode 下 effect 会执行两次；只让首次挂载真正发起请求。
+    if (bootstrappedRef.current) return
+    bootstrappedRef.current = true
+    void refreshHealth()
+    void runQuery(QUERIES[0], defaultParams(QUERIES[0]))
+  }, [refreshHealth, runQuery])
+
+  function handleSelectQuery(id: string) {
+    if (id === selectedId) return
+    const next = QUERIES.find((item) => item.id === id) ?? QUERIES[0]
     setSelectedId(next.id)
-    setValues(defaultParams(next))
-    setResult(makeResult(next))
-    setRunning(false)
-    setActiveEngine('relational')
     setCopied(false)
+    setError(null)
+
+    const cached = cacheRef.current.get(next.id)
+    if (cached) {
+      // 已经运行过：恢复当时的参数和结果，只有手动“运行查询”才会更新。
+      // 同时让仍在途的请求失效，避免它稍后覆盖缓存结果。
+      requestRef.current += 1
+      setRunning(false)
+      setValues(cached.params)
+      setResult(cached.result)
+      setActiveEngine(cached.engine)
+      return
+    }
+
+    const defaults = defaultParams(next)
+    setValues(defaults)
+    setActiveEngine('relational')
+    void runQuery(next, defaults)
   }
 
   function handleParamChange(key: string, value: string | number | boolean) {
@@ -253,38 +369,7 @@ function App() {
 
   function handleRun() {
     if (running) return
-    setRunning(true)
-    const runIndex = runIndexRef.current + 1
-    runIndexRef.current = runIndex
-    const snapshot = { query, values: { ...values } }
-
-    timerRef.current = window.setTimeout(() => {
-      const rows = buildRows(snapshot.query, snapshot.values)
-      const timings = createTimings(snapshot.query, runIndex)
-      const fastestEngine = ENGINES.reduce(
-        (best, engine) =>
-          timings[engine.key] < timings[best.key] ? engine : best,
-        ENGINES[0],
-      )
-      setResult({ rows, timings, ranAt: timeLabel() })
-      setActiveEngine('relational')
-      setRunning(false)
-      setHistory((previous) =>
-        [
-          {
-            key: `run-${Date.now()}`,
-            queryId: snapshot.query.id,
-            title: snapshot.query.title,
-            engine: fastestEngine.key,
-            ms: timings[fastestEngine.key],
-            rows: rows.length,
-            at: timeLabel(),
-          },
-          ...previous,
-        ].slice(0, 6),
-      )
-      timerRef.current = null
-    }, 620)
+    void runQuery(query, values)
   }
 
   async function handleCopy() {
@@ -306,6 +391,8 @@ function App() {
         queries={QUERIES}
         selectedId={selectedId}
         onSelect={handleSelectQuery}
+        online={health !== null}
+        datasetVersion={health?.dataset_version}
       />
 
       <main className="main">
@@ -316,11 +403,13 @@ function App() {
             <strong>{query.category}</strong>
           </div>
           <div className="topbar-actions">
-            <span className="status-pill">
+            <span className={`status-pill ${health ? '' : 'status-offline'}`}>
               <i />
-              演示模式
+              {health ? '实时数据' : '后端未连接'}
             </span>
-            <span className="dataset-pill">dataset v20261202</span>
+            <span className="dataset-pill">
+              dataset {health?.dataset_version ?? '未连接'}
+            </span>
           </div>
         </header>
 
@@ -342,11 +431,19 @@ function App() {
               <div className="hero-meta">
                 <span>
                   <i className="meta-dot" />
-                  三库适配器就绪
+                  {health ? `${connectedCount}/3 引擎已连接` : '桥接服务未启动'}
                 </span>
-                <span>结果 {result.rows.length} 行</span>
                 <span>
-                  {result.ranAt ? `运行于 ${result.ranAt}` : '示例结果 · 可点击运行'}
+                  {running
+                    ? `查询中… ${progress?.round ?? 0}/${progress?.total ?? RUNS}`
+                    : `结果 ${result.rows.length} 行`}
+                </span>
+                <span>
+                  {running
+                    ? `连续 ${RUNS} 次取中位数，已完成 ${progress?.round ?? 0} 次`
+                    : result.ranAt
+                      ? `运行于 ${result.ranAt}`
+                      : '尚未运行'}
                 </span>
               </div>
             </div>
@@ -359,7 +456,9 @@ function App() {
               <div className="hero-stat">
                 <span>最快引擎</span>
                 <strong>
-                  {fastest.label} · {result.timings[fastest.key]} ms
+                  {fastest
+                    ? `${ENGINES.find((item) => item.key === fastest.engine)?.label} · ${fastest.ms} ms`
+                    : '—'}
                 </strong>
               </div>
               <div className="hero-stat">
@@ -369,26 +468,41 @@ function App() {
             </div>
           </section>
 
+          {error ? (
+            <div className="panel error-banner">
+              <strong>查询失败：</strong> {error}
+            </div>
+          ) : null}
+
           <ParamForm
             query={query}
             values={values}
             running={running}
+            progress={progress}
             onChange={handleParamChange}
             onRun={handleRun}
             onReset={handleReset}
           />
 
-          <div className="workspace-grid">
+          <div className="workspace-stack">
             <TimingPanel
               timings={result.timings}
+              engines={result.engines}
               active={activeEngine}
               rowCount={result.rows.length}
+              running={running}
+              progress={progress}
               onSelect={setActiveEngine}
             />
             <ResultTable
+              key={query.id}
               columns={query.columns}
               rows={result.rows}
               engineLabel={activeEngineMeta.label}
+              running={running && result.rows.length === 0}
+              hint={failureHint}
+              detail={query.id === 'B14' ? seriesDetail : undefined}
+              detailLabel="商品版本"
             />
           </div>
 
@@ -397,7 +511,7 @@ function App() {
               <div>
                 <h2 className="panel-title">查询定义</h2>
                 <p className="panel-sub">
-                  参考实现 · {sqlLanguage} · 仅作展示，不连接后端
+                  参考实现 · {sqlLanguage} · 实际执行由各引擎适配器完成
                 </p>
               </div>
               <div className="form-actions">
@@ -428,7 +542,7 @@ function App() {
             <div className="panel-head">
               <div>
                 <h2 className="panel-title">最近运行</h2>
-                <p className="panel-sub">当前会话 · 演示记录</p>
+                <p className="panel-sub">当前会话 · 实时记录</p>
               </div>
               <span className="history-count">{history.length} 条</span>
             </div>
@@ -446,39 +560,47 @@ function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {history.map((entry) => {
-                    const engine =
-                      ENGINES.find((item) => item.key === entry.engine) ??
-                      ENGINES[0]
-                    return (
-                      <tr key={entry.key}>
-                        <td className="history-time">{entry.at}</td>
-                        <td>
-                          <button
-                            type="button"
-                            className="link-button"
-                            onClick={() => handleSelectQuery(entry.queryId)}
-                          >
-                            {entry.queryId}
-                          </button>
-                        </td>
-                        <td>{entry.title}</td>
-                        <td>
-                          <span className="history-engine">
-                            <i
-                              className="history-dot"
-                              style={{ background: engine.color }}
-                            />
-                            {engine.label}
-                          </span>
-                        </td>
-                        <td className="num">{entry.ms} ms</td>
-                        <td className="num">
-                          {entry.rows.toLocaleString('zh-CN')}
-                        </td>
-                      </tr>
-                    )
-                  })}
+                  {history.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="empty-cell">
+                        还没有运行记录
+                      </td>
+                    </tr>
+                  ) : (
+                    history.map((entry) => {
+                      const engine =
+                        ENGINES.find((item) => item.key === entry.engine) ??
+                        ENGINES[0]
+                      return (
+                        <tr key={entry.key}>
+                          <td className="history-time">{entry.at}</td>
+                          <td>
+                            <button
+                              type="button"
+                              className="link-button"
+                              onClick={() => handleSelectQuery(entry.queryId)}
+                            >
+                              {entry.queryId}
+                            </button>
+                          </td>
+                          <td>{entry.title}</td>
+                          <td>
+                            <span className="history-engine">
+                              <i
+                                className="history-dot"
+                                style={{ background: engine.color }}
+                              />
+                              {engine.label}
+                            </span>
+                          </td>
+                          <td className="num">{entry.ms} ms</td>
+                          <td className="num">
+                            {entry.rows.toLocaleString('zh-CN')}
+                          </td>
+                        </tr>
+                      )
+                    })
+                  )}
                 </tbody>
               </table>
             </div>

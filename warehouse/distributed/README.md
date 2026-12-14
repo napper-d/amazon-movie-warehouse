@@ -232,11 +232,23 @@ python bench/runner.py --query B01 --engine distributed `
 - [x] H1 Hive 模型设计（10 表 DDL、分区、字段映射，已核对真实 schema）
 - [x] H2 数据导出（SQLite → Parquet，全量 10 表 1284 MB）
 - [x] H3 装载（外部表、分区注册、统计信息，行数与 manifest 一致）
-- [x] H4 查询实现（核心集 8 条 + 特色集 B03/B04，全部 golden match）
+- [x] H4 查询实现（B01–B09、B11 全部 golden match：核心集 8 条 + 特色集 B03/B04）
 - [x] H5 优化对比（五组实验，分区裁剪 −84.2%、文件合并 −56.0%）
-- [x] H6 质量报告（`quality_report.json`，31 项检查全部通过）
+- [x] H6 质量报告（`quality_report.json`，31 项检查全部通过，另有 6 项 informational）
 - [x] H7 文档（`docs/04_存储设计/分布式.md` 已补全实测结果）
 - [x] H8 环境支持（部署说明、导出脚本、Windows 踩坑记录）
+
+### 6.1 与 DataTrust 对齐
+
+本机改由常驻容器 `movie-spark-local` 提供适配器，数据放在 Docker 卷 `spark_warehouse`，不再使用 Windows 绑定挂载：
+
+```bash
+docker exec -i -w /repo movie-spark-local python3 warehouse/distributed/adapter.py --serve
+```
+
+端点、库名、表名与重装步骤见 `docs/10_本地运行环境.md`。2026-12-14 本机三库都已切到全量
+`20261202`：Spark 侧 10 张表 3,856,944 行，8 条核心查询与另外两库逐行一致，单次请求耗时见
+`docs/10` §5.1。全量 runner 的 CSV/JSON 仍按仓库规则不入库。
 
 ## 7. 与文档约定的差异
 

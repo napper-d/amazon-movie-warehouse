@@ -183,13 +183,13 @@
   stores: [relational]
   params:
     keyword: {type: string, default: "Harry Potter"}
-  output: [entity_count, product_count, review_count, first_entity_id, first_title, first_year, first_version_count, first_product_count, first_review_count]
+  output: [entity_id, display_title, year, product_count, review_count, products]
   order: []
   reference: reference/B14.sql
   golden: golden/B14.json
   golden_series: golden/B14.series.json
   golden_series_keyword: "Rocky"
-  notes: "标题按大小写不敏感的子串匹配；汇总整个匹配集合；第一部取年份最早，年份为空排最后，年份相同按标题、entity_id；抽样库中 Harry Potter 只有 1 个实体，另用 Rocky 变体（3 个实体）覆盖多实体排序。注意短关键词可能命中更长单词，样例关键词选整词。"
+  notes: "标题按大小写不敏感的子串匹配；一行一个命中实体，商品版本聚合为 JSON 对象（键为 asin，含 product_title、v8_class、media_format、review_count），供界面展开核对；排序：年份（空排最后）、标题、entity_id。抽样库中 Harry Potter 只有 1 个实体，另用 Rocky 变体（3 个实体）覆盖多实体排序。注意短关键词可能命中更长单词，样例关键词选整词。"
 - id: S01
   category: showcase
   title: 实体全景

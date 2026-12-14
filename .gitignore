@@ -20,6 +20,7 @@ warehouse/distributed/load/hadoop-bin/bin/*.dll
 warehouse/distributed/load/hadoop-bin/bin/*.exe
 # 本地临时目录
 _wheel_tmp/
+final_notes/
 spark-warehouse/
 derby.log
 metastore_db/

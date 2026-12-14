@@ -1,0 +1,111 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam dpi 180
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+
+title 关系型星型模型与桥表
+
+entity "product\n商品维表" as product {
+  * asin
+  --
+  title
+  v8_class
+  media_format
+}
+
+entity "review\n评论事实表" as review {
+  * review_id
+  --
+  asin
+  reviewer_id
+  rating
+  review_date
+  helpful_yes
+  helpful_total
+}
+
+entity "entity\n作品维表" as entity {
+  * entity_id
+  --
+  display_title
+  year
+  size
+  representative_asin
+}
+
+entity "person\n人物维表" as person {
+  * person_id
+  --
+  name
+  name_key
+  name_form
+}
+
+entity "genre_dim\n类型维表" as genre {
+  * genre_id
+  --
+  code
+  name_zh
+  name_en
+}
+
+entity "entity_product\n作品—商品桥表" as ep {
+  * asin
+  --
+  entity_id
+}
+
+entity "product_genre\n商品—类型桥表" as pg {
+  * asin
+  * genre_id
+  * source
+}
+
+entity "entity_genre\n作品—类型桥表" as eg {
+  * entity_id
+  * genre_id
+  * source
+}
+
+entity "entity_person\n作品—人物桥表" as eperson {
+  * entity_id
+  * person_id
+  * role
+  --
+  sources
+  ordering
+}
+
+entity "person_alias\n人物别名表" as alias {
+  * person_id
+  * raw_name
+  --
+  name_key
+  source
+}
+
+product ||--o{ review
+product ||--o| ep
+entity ||--o{ ep
+product ||--o{ pg
+genre ||--o{ pg
+entity ||--o{ eg
+genre ||--o{ eg
+entity ||--o{ eperson
+person ||--o{ eperson
+person ||--o{ alias
+
+note bottom of review
+  电影评论通过 product.v8_class = 'movie' 过滤；
+  一条 review 只归属一个商品。
+end note
+
+note bottom of ep
+  商品是主键，一个商品至多归属一个作品；
+  entity.size 与去重 asin 数恒等。
+end note
+
+@enduml

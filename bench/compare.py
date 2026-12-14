@@ -11,10 +11,36 @@ from pathlib import Path
 from typing import Any
 
 
+def _canonical_json_text(value: str) -> str | None:
+    """把 JSON 文本列规范成同一种写法，便于跨引擎比较。
+
+    PostgreSQL 的 jsonb 文本输出带空格且键按长度排序，SQLite 的
+    json_group_object/json_object 不带空格且保留插入顺序；解析后重新序列化，
+    两边就能逐值相等。
+    """
+    text = value.strip()
+    if len(text) < 2 or text[0] not in "[{" or text[-1] not in "]}":
+        return None
+    try:
+        parsed = json.loads(text)
+    except (json.JSONDecodeError, ValueError):
+        return None
+    if not isinstance(parsed, (list, dict)):
+        return None
+    return json.dumps(
+        parsed,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+
 def normalize_value(value: Any) -> Any:
-    """统一空值、浮点精度与特殊数值，便于哈希和比较。"""
-    if value is None or isinstance(value, (str, int, bool)):
+    """统一空值、浮点精度、JSON 文本与特殊数值，便于哈希和比较。"""
+    if value is None or isinstance(value, (int, bool)):
         return value
+    if isinstance(value, str):
+        return _canonical_json_text(value) or value
     if isinstance(value, float):
         if math.isnan(value):
             return "NaN"

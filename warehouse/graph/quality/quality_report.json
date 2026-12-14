@@ -1,7 +1,7 @@
 {
   "engine": "graph",
   "dataset_version": "20261202",
-  "loaded_at": "2026-12-07T05:50:52.567Z",
+  "loaded_at": "2026-12-10T05:52:58.017Z",
   "dataset_scope": "full",
   "tables": {
     "product": {
@@ -277,7 +277,7 @@
       "failed_rows": 0
     }
   ],
-  "checked_at": "2026-12-09T00:09:57.357787+08:00",
+  "checked_at": "2026-12-14T15:17:46.527731+08:00",
   "nodes": {
     "Entity": 109402,
     "Alias": 231643,

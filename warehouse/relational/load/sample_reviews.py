@@ -19,7 +19,7 @@ from scripts.config import get_path, load_dotenv  # noqa: E402
 from warehouse.relational.load.sample_tables import load_sample_tables  # noqa: E402
 
 TABLES = (
-    ("product", "dim_product", ("asin", "v8_class")),
+    ("product", "dim_product", ("asin", "v8_class", "title", "media_format")),
     ("review", "fact_review", ("review_id", "asin", "review_date", "rating")),
 )
 
