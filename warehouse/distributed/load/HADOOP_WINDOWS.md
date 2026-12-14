@@ -33,17 +33,21 @@ https://github.com/cdarlint/winutils/raw/master/hadoop-3.3.1/bin/hadoop.dll
 
 ### winutils.exe
 
-本目录的 `winutils_stub.cs` 是一个最小实现：所有子命令都返回 0。
+`hadoop-bin/winutils_stub.cs` 是一个最小实现：所有子命令都返回 0。
 Spark 只检查它的退出码，不做真正的权限操作，因此桩足够用。
 
-编译（需要 .NET Framework 自带的 csc）：
+编译（需要 .NET Framework 自带的 csc；路径 `C:\Windows\Microsoft.NET\Framework64\...`
+是 Windows 系统标准位置，所有机器一致）：
 
 ```powershell
 & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" `
   /nologo /target:exe `
   /out:"warehouse/distributed/load/hadoop-bin/bin/winutils.exe" `
-  "warehouse/distributed/load/winutils_stub.cs"
+  "warehouse/distributed/load/hadoop-bin/winutils_stub.cs"
 ```
+
+编译产物 `hadoop-bin/bin/winutils.exe` 已被 `.gitignore` 排除（二进制不入库），
+新环境需要按上面命令重新编译一次。
 
 ## 使用
 

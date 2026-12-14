@@ -40,13 +40,13 @@
           "                  :- *(2) Project [asin#4, rating#7]",
           "                  :  +- *(2) Filter (isnotnull(review_date#8) AND isnotnull(asin#4))",
           "                  :     +- *(2) ColumnarToRow",
-          "                  :        +- FileScan parquet spark_catalog.movie_dw.review[asin#4,rating#7,review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8), isnotnull(asin#4)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date), IsNotNull(asin)], ReadSchema: struct<asin:string,rating:double,review_date:date>",
+          "                  :        +- FileScan parquet spark_catalog.movie_dw.review[asin#4,rating#7,review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8), isnotnull(asin#4)], Format: Parquet, Location: CatalogFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(review_date), IsNotNull(asin)], ReadSchema: struct<asin:string,rating:double,review_date:date>",
           "                  +- BroadcastQueryStage 0",
           "                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=209]",
           "                        +- *(1) Project [asin#16]",
           "                           +- *(1) Filter isnotnull(asin#16)",
           "                              +- *(1) ColumnarToRow",
-          "                                 +- FileScan parquet spark_catalog.movie_dw.product[asin#16,v8_class#29] Batched: true, DataFilters: [isnotnull(asin#16)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [isnotnull(v8_class#29), (v8_class#29 = movie)], PushedFilters: [IsNotNull(asin)], ReadSchema: struct<asin:string>"
+          "                                 +- FileScan parquet spark_catalog.movie_dw.product[asin#16,v8_class#29] Batched: true, DataFilters: [isnotnull(asin#16)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [isnotnull(v8_class#29), (v8_class#29 = movie)], PushedFilters: [IsNotNull(asin)], ReadSchema: struct<asin:string>"
         ]
       },
       "optimized": {
@@ -82,13 +82,13 @@
           "                  :- *(2) Project [asin#4, rating#7]",
           "                  :  +- *(2) Filter (isnotnull(review_date#8) AND isnotnull(asin#4))",
           "                  :     +- *(2) ColumnarToRow",
-          "                  :        +- FileScan parquet spark_catalog.movie_dw.review[asin#4,rating#7,review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8), isnotnull(asin#4)], Format: Parquet, Location: InMemoryFileIndex(12 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_..., PartitionFilters: [isnotnull(review_year#14), (review_year#14 = 2010)], PushedFilters: [IsNotNull(review_date), IsNotNull(asin)], ReadSchema: struct<asin:string,rating:double,review_date:date>",
+          "                  :        +- FileScan parquet spark_catalog.movie_dw.review[asin#4,rating#7,review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8), isnotnull(asin#4)], Format: Parquet, Location: InMemoryFileIndex(12 paths)[<DATA_PATH>, PartitionFilters: [isnotnull(review_year#14), (review_year#14 = 2010)], PushedFilters: [IsNotNull(review_date), IsNotNull(asin)], ReadSchema: struct<asin:string,rating:double,review_date:date>",
           "                  +- BroadcastQueryStage 0",
           "                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=1073]",
           "                        +- *(1) Project [asin#16]",
           "                           +- *(1) Filter isnotnull(asin#16)",
           "                              +- *(1) ColumnarToRow",
-          "                                 +- FileScan parquet spark_catalog.movie_dw.product[asin#16,v8_class#29] Batched: true, DataFilters: [isnotnull(asin#16)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [isnotnull(v8_class#29), (v8_class#29 = movie)], PushedFilters: [IsNotNull(asin)], ReadSchema: struct<asin:string>"
+          "                                 +- FileScan parquet spark_catalog.movie_dw.product[asin#16,v8_class#29] Batched: true, DataFilters: [isnotnull(asin#16)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [isnotnull(v8_class#29), (v8_class#29 = movie)], PushedFilters: [IsNotNull(asin)], ReadSchema: struct<asin:string>"
         ]
       },
       "extra": {
@@ -233,11 +233,11 @@
           "                  :  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5568]",
           "                  :     +- *(1) Filter isnotnull(person_id#555)",
           "                  :        +- *(1) ColumnarToRow",
-          "                  :           +- FileScan parquet spark_catalog.movie_dw.person[person_id#555] Batched: true, DataFilters: [isnotnull(person_id#555)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [], PushedFilters: [IsNotNull(person_id)], ReadSchema: struct<person_id:string>",
+          "                  :           +- FileScan parquet spark_catalog.movie_dw.person[person_id#555] Batched: true, DataFilters: [isnotnull(person_id#555)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(person_id)], ReadSchema: struct<person_id:string>",
           "                  +- *(2) Project [person_id#561]",
           "                     +- *(2) Filter ((isnotnull(name_form#565) AND (name_form#565 = surname_only)) AND isnotnull(person_id#561))",
           "                        +- *(2) ColumnarToRow",
-          "                           +- FileScan parquet spark_catalog.movie_dw.person_alias[person_id#561,name_form#565] Batched: true, DataFilters: [isnotnull(name_form#565), (name_form#565 = surname_only), isnotnull(person_id#561)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [], PushedFilters: [IsNotNull(name_form), EqualTo(name_form,surname_only), IsNotNull(person_id)], ReadSchema: struct<person_id:string,name_form:string>",
+          "                           +- FileScan parquet spark_catalog.movie_dw.person_alias[person_id#561,name_form#565] Batched: true, DataFilters: [isnotnull(name_form#565), (name_form#565 = surname_only), isnotnull(person_id#561)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(name_form), EqualTo(name_form,surname_only), IsNotNull(person_id)], ReadSchema: struct<person_id:string,name_form:string>",
           "+- == Initial Plan =="
         ]
       },
@@ -275,11 +275,11 @@
           "                  :  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6466]",
           "                  :     +- *(1) Filter isnotnull(person_id#598)",
           "                  :        +- *(1) ColumnarToRow",
-          "                  :           +- FileScan parquet spark_catalog.movie_dw.person_bucketed[person_id#598] Batched: true, Bucketed: true, DataFilters: [isnotnull(person_id#598)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/buckete..., PartitionFilters: [], PushedFilters: [IsNotNull(person_id)], ReadSchema: struct<person_id:string>, SelectedBucketsCount: 16 out of 16",
+          "                  :           +- FileScan parquet spark_catalog.movie_dw.person_bucketed[person_id#598] Batched: true, Bucketed: true, DataFilters: [isnotnull(person_id#598)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(person_id)], ReadSchema: struct<person_id:string>, SelectedBucketsCount: 16 out of 16",
           "                  +- *(2) Project [person_id#604]",
           "                     +- *(2) Filter ((isnotnull(name_form#608) AND (name_form#608 = surname_only)) AND isnotnull(person_id#604))",
           "                        +- *(2) ColumnarToRow",
-          "                           +- FileScan parquet spark_catalog.movie_dw.person_alias_bucketed[person_id#604,name_form#608] Batched: true, Bucketed: true, DataFilters: [isnotnull(name_form#608), (name_form#608 = surname_only), isnotnull(person_id#604)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/buckete..., PartitionFilters: [], PushedFilters: [IsNotNull(name_form), EqualTo(name_form,surname_only), IsNotNull(person_id)], ReadSchema: struct<person_id:string,name_form:string>, SelectedBucketsCount: 16 out of 16",
+          "                           +- FileScan parquet spark_catalog.movie_dw.person_alias_bucketed[person_id#604,name_form#608] Batched: true, Bucketed: true, DataFilters: [isnotnull(name_form#608), (name_form#608 = surname_only), isnotnull(person_id#604)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(name_form), EqualTo(name_form,surname_only), IsNotNull(person_id)], ReadSchema: struct<person_id:string,name_form:string>, SelectedBucketsCount: 16 out of 16",
           "+- == Initial Plan =="
         ]
       },
@@ -329,7 +329,7 @@
           "         :              +- *(5) BroadcastHashJoin [entity_id#646], [entity_id#661], LeftOuter, BuildRight, false",
           "         :                 :- *(5) Filter (isnotnull(display_title#652) AND (instr(lower(display_title#652), harry) > 0))",
           "         :                 :  +- *(5) ColumnarToRow",
-          "         :                 :     +- FileScan parquet spark_catalog.movie_dw.entity[entity_id#646,size#648L,display_title#652,year#653L] Batched: true, DataFilters: [isnotnull(display_title#652), (instr(lower(display_title#652), harry) > 0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [], PushedFilters: [IsNotNull(display_title)], ReadSchema: struct<entity_id:string,size:bigint,display_title:string,year:bigint>",
+          "         :                 :     +- FileScan parquet spark_catalog.movie_dw.entity[entity_id#646,size#648L,display_title#652,year#653L] Batched: true, DataFilters: [isnotnull(display_title#652), (instr(lower(display_title#652), harry) > 0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(display_title)], ReadSchema: struct<entity_id:string,size:bigint,display_title:string,year:bigint>",
           "         :                 +- BroadcastQueryStage 3",
           "         :                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=7931]",
           "         :                       +- *(4) HashAggregate(keys=[entity_id#661], functions=[count(1)], output=[entity_id#661, product_count#680L])",
@@ -372,7 +372,7 @@
           "         :              +- *(5) BroadcastHashJoin [entity_id#646], [entity_id#661], LeftOuter, BuildRight, false",
           "         :                 :- *(5) Filter (isnotnull(display_title#652) AND (instr(lower(display_title#652), harry) > 0))",
           "         :                 :  +- *(5) ColumnarToRow",
-          "         :                 :     +- FileScan parquet spark_catalog.movie_dw.entity[entity_id#646,size#648L,display_title#652,year#653L] Batched: true, DataFilters: [isnotnull(display_title#652), (instr(lower(display_title#652), harry) > 0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_d..., PartitionFilters: [], PushedFilters: [IsNotNull(display_title)], ReadSchema: struct<entity_id:string,size:bigint,display_title:string,year:bigint>",
+          "         :                 :     +- FileScan parquet spark_catalog.movie_dw.entity[entity_id#646,size#648L,display_title#652,year#653L] Batched: true, DataFilters: [isnotnull(display_title#652), (instr(lower(display_title#652), harry) > 0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(display_title)], ReadSchema: struct<entity_id:string,size:bigint,display_title:string,year:bigint>",
           "         :                 +- BroadcastQueryStage 3",
           "         :                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=10853]",
           "         :                       +- *(4) HashAggregate(keys=[entity_id#661], functions=[count(1)], output=[entity_id#661, product_count#800L])",
@@ -418,14 +418,14 @@
           "               +- *(1) Project [year(review_date#8) AS _groupingexpression#917]",
           "                  +- *(1) Filter isnotnull(review_date#8)",
           "                     +- *(1) ColumnarToRow",
-          "                        +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>",
+          "                        +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>",
           "+- == Initial Plan ==",
           "   HashAggregate(keys=[_groupingexpression#917], functions=[count(1)], output=[y#912, n#913L])",
           "   +- Exchange hashpartitioning(_groupingexpression#917, 200), ENSURE_REQUIREMENTS, [plan_id=13054]",
           "      +- HashAggregate(keys=[_groupingexpression#917], functions=[partial_count(1)], output=[_groupingexpression#917, count#919L])",
           "         +- Project [year(review_date#8) AS _groupingexpression#917]",
           "            +- Filter isnotnull(review_date#8)",
-          "               +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>"
+          "               +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>"
         ]
       },
       "optimized": {
@@ -459,14 +459,14 @@
           "               +- *(1) Project [year(review_date#8) AS _groupingexpression#965]",
           "                  +- *(1) Filter isnotnull(review_date#8)",
           "                     +- *(1) ColumnarToRow",
-          "                        +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>",
+          "                        +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>",
           "+- == Initial Plan ==",
           "   HashAggregate(keys=[_groupingexpression#965], functions=[count(1)], output=[y#960, n#961L])",
           "   +- Exchange hashpartitioning(_groupingexpression#965, 200), ENSURE_REQUIREMENTS, [plan_id=13396]",
           "      +- HashAggregate(keys=[_groupingexpression#965], functions=[partial_count(1)], output=[_groupingexpression#965, count#967L])",
           "         +- Project [year(review_date#8) AS _groupingexpression#965]",
           "            +- Filter isnotnull(review_date#8)",
-          "               +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/warehouse/distributed/data/movie_dw..., PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>"
+          "               +- FileScan parquet spark_catalog.movie_dw.review[review_date#8,review_year#14,review_month#15] Batched: true, DataFilters: [isnotnull(review_date#8)], Format: Parquet, Location: CatalogFileIndex(1 paths)[<DATA_PATH>, PartitionFilters: [], PushedFilters: [IsNotNull(review_date)], ReadSchema: struct<review_date:date>"
         ]
       },
       "extra": {
