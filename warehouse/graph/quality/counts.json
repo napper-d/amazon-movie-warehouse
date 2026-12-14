@@ -1,7 +1,7 @@
 {
   "engine": "graph",
   "dataset_version": "20261202",
-  "loaded_at": "2026-12-07T05:50:52.567Z",
+  "loaded_at": "2026-12-10T05:52:58.017Z",
   "tables": {
     "product": 253059,
     "review": 1916021,
