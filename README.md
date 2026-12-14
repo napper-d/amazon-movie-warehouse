@@ -12,9 +12,9 @@
 | `warehouse/distributed/` | 分布式数仓 | R3 |
 | `warehouse/graph/` | 图数仓 | R4 |
 | `bench/` | 查询目录、参考实现、适配器基类、runner、结果 | R1 |
-| `ui/` | React + TypeScript 查询页 Demo（纯前端） | R1 |
+| `ui/` | React + TypeScript 查询工作台（实时桥接三库） | R1 |
 | `governance/` | 质量规则、血缘、问题台账 | R1 汇总 |
-| `scripts/` | 抽样、校验、打包 | R1 |
+| `scripts/` | 抽样、校验 | R1 |
 
 ## 配置
 
@@ -74,13 +74,19 @@ python bench/runner.py \
   --golden bench/catalog/golden/B01.json
 ```
 
-5. 启动前端查询页 Demo：
+5. 启动查询工作台。桥接服务和前端各开一个终端：
 
 ```bash
+# 仓库根目录：只监听 127.0.0.1:8787
+python ui/server.py
+
+# 另一个终端：http://localhost:5173
 cd ui
 npm install
 npm run dev
 ```
+
+桥接的连接参数见 `.env.example`；三库的启停、重装和 DataTrust 端点见 `docs/10_本地运行环境.md`。
 
 抽样库 `data/sample.sqlite` 与实体清单不提交；golden 与参考 SQL 提交；`bench/results/` 当前默认忽略，最终全量结果是否入库再决定。
 
@@ -103,3 +109,4 @@ npm run dev
 - `docs/07_任务与协作.md`
 - `docs/08_组员启动与前置工作.md`
 - `docs/09_阶段目标与提交节奏.md`
+- `docs/10_本地运行环境.md`

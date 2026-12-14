@@ -5,6 +5,7 @@ import { ResultTable } from './components/ResultTable'
 import { Sidebar } from './components/Sidebar'
 import { TimingPanel } from './components/TimingPanel'
 import { QUERIES } from './data/queries'
+import { seriesDetail } from './data/series'
 import type {
   Engine,
   ParamValues,
@@ -49,6 +50,12 @@ interface HistoryEntry {
   at: string
 }
 
+interface CachedRun {
+  result: QueryResult
+  params: ParamValues
+  engine: Engine
+}
+
 interface HealthEngine {
   status: string
   detail: string
@@ -63,6 +70,36 @@ const EMPTY_TIMINGS: TimingMap = {
   relational: null,
   distributed: null,
   graph: null,
+}
+
+const RUNS = 5
+
+function median(values: number[]): number | null {
+  if (values.length === 0) return null
+  const sorted = [...values].sort((a, b) => a - b)
+  const middle = Math.floor(sorted.length / 2)
+  return sorted.length % 2 === 1
+    ? sorted[middle]
+    : (sorted[middle - 1] + sorted[middle]) / 2
+}
+
+function medianTimings(samples: Record<Engine, number[]>): TimingMap {
+  const timings: TimingMap = { ...EMPTY_TIMINGS }
+  for (const engine of ENGINES) {
+    const value = median(samples[engine.key])
+    timings[engine.key] = value === null ? null : Math.round(value)
+  }
+  return timings
+}
+
+function fastestFromTimings(timings: TimingMap): { engine: Engine; ms: number } | null {
+  let best: { engine: Engine; ms: number } | null = null
+  for (const engine of ENGINES) {
+    const ms = timings[engine.key]
+    if (ms === null) continue
+    if (best === null || ms < best.ms) best = { engine: engine.key, ms }
+  }
+  return best
 }
 
 function defaultParams(query: QueryDef): ParamValues {
@@ -83,15 +120,6 @@ function normalizeParams(query: QueryDef, values: ParamValues): Record<string, u
     payload[param.key] = value
   }
   return payload
-}
-
-function timingsFrom(engines: RunResults): TimingMap {
-  const timings: TimingMap = { ...EMPTY_TIMINGS }
-  for (const engine of ENGINES) {
-    const run = engines[engine.key]
-    timings[engine.key] = run?.status === 'ok' ? Math.round(run.engine_ms ?? 0) : null
-  }
-  return timings
 }
 
 function fastestOf(engines: RunResults): { engine: Engine; ms: number } | null {
@@ -128,6 +156,7 @@ function App() {
   })
   const [activeEngine, setActiveEngine] = useState<Engine>('relational')
   const [running, setRunning] = useState(false)
+  const [progress, setProgress] = useState<{ round: number; total: number } | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [sqlOpen, setSqlOpen] = useState(true)
   const [copied, setCopied] = useState(false)
@@ -136,6 +165,9 @@ function App() {
 
   const copyTimerRef = useRef<number | null>(null)
   const requestRef = useRef(0)
+  const bootstrappedRef = useRef(false)
+  // 每个查询只保留最近一次手动/首次运行的结果；切回时直接复用，不重新请求。
+  const cacheRef = useRef<Map<string, CachedRun>>(new Map())
 
   const query = useMemo(
     () => QUERIES.find((item) => item.id === selectedId) ?? QUERIES[0],
@@ -148,7 +180,7 @@ function App() {
     }
   }, [])
 
-  const fastest = useMemo(() => fastestOf(result.engines), [result.engines])
+  const fastest = useMemo(() => fastestFromTimings(result.timings), [result.timings])
 
   // 所有引擎都没返回数据时，把失败原因展示出来，避免只显示“没有结果”。
   const failureHint = useMemo(() => {
@@ -174,6 +206,7 @@ function App() {
     const seq = requestRef.current + 1
     requestRef.current = seq
     setRunning(true)
+    setProgress({ round: 0, total: RUNS })
     setError(null)
     // 新查询开始后先清空旧结果，避免把上一次查询的耗时/行数误当成当前查询。
     setResult({
@@ -182,36 +215,74 @@ function App() {
       ranAt: null,
       engines: {},
     })
+
+    const samples: Record<Engine, number[]> = {
+      relational: [],
+      distributed: [],
+      graph: [],
+    }
+    let lastEngines: RunResults = {}
+    let lastRows: Row[] = []
+    let displayEngine: Engine = 'relational'
+
     try {
-      const response = await fetch('/api/run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          query_id: target.id,
-          params: normalizeParams(target, rawValues),
-        }),
-      })
-      const payload = await response.json()
-      if (seq !== requestRef.current) return
-      if (!response.ok || payload.ok === false) {
-        throw new Error(payload.error ?? `HTTP ${response.status}`)
+      for (let round = 1; round <= RUNS; round += 1) {
+        const response = await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query_id: target.id,
+            params: normalizeParams(target, rawValues),
+          }),
+        })
+        const payload = await response.json()
+        if (seq !== requestRef.current) return
+        if (!response.ok || payload.ok === false) {
+          throw new Error(payload.error ?? `HTTP ${response.status}`)
+        }
+
+        const engines = payload.engines as RunResults
+        for (const engine of ENGINES) {
+          const run = engines[engine.key]
+          if (run?.status === 'ok' && typeof run.engine_ms === 'number') {
+            samples[engine.key].push(run.engine_ms)
+          }
+        }
+
+        if (round === 1) {
+          const fastestRun = fastestOf(engines)
+          displayEngine = engines.relational?.status === 'ok'
+            ? 'relational'
+            : fastestRun?.engine ?? 'relational'
+          setActiveEngine(displayEngine)
+        }
+
+        lastEngines = engines
+        lastRows = engines[displayEngine]?.rows ?? lastRows
+        setProgress({ round, total: RUNS })
+        // 每跑完一轮就刷新页面上的中位数，最终结果在循环结束后写入缓存。
+        setResult({
+          rows: lastRows,
+          timings: medianTimings(samples),
+          ranAt: timeLabel(),
+          engines,
+        })
       }
 
-      const engines = payload.engines as RunResults
-      const fastestRun = fastestOf(engines)
-      const displayEngine: Engine = engines.relational?.status === 'ok'
-        ? 'relational'
-        : fastestRun?.engine ?? 'relational'
-      const rows = engines[displayEngine]?.rows ?? []
-
-      setResult({
-        rows,
-        timings: timingsFrom(engines),
+      const finalResult: QueryResult = {
+        rows: lastRows,
+        timings: medianTimings(samples),
         ranAt: timeLabel(),
-        engines,
+        engines: lastEngines,
+      }
+      setResult(finalResult)
+      cacheRef.current.set(target.id, {
+        result: finalResult,
+        params: { ...rawValues },
+        engine: displayEngine,
       })
-      setActiveEngine(displayEngine)
 
+      const fastestRun = fastestFromTimings(finalResult.timings)
       if (fastestRun) {
         setHistory((previous) =>
           [
@@ -221,7 +292,7 @@ function App() {
               title: target.title,
               engine: fastestRun.engine,
               ms: fastestRun.ms,
-              rows: rows.length,
+              rows: lastRows.length,
               at: timeLabel(),
             },
             ...previous,
@@ -238,7 +309,10 @@ function App() {
         engines: {},
       })
     } finally {
-      if (seq === requestRef.current) setRunning(false)
+      if (seq === requestRef.current) {
+        setRunning(false)
+        setProgress(null)
+      }
     }
   }, [])
 
@@ -253,17 +327,36 @@ function App() {
   }, [])
 
   useEffect(() => {
+    // StrictMode 下 effect 会执行两次；只让首次挂载真正发起请求。
+    if (bootstrappedRef.current) return
+    bootstrappedRef.current = true
     void refreshHealth()
     void runQuery(QUERIES[0], defaultParams(QUERIES[0]))
   }, [refreshHealth, runQuery])
 
   function handleSelectQuery(id: string) {
+    if (id === selectedId) return
     const next = QUERIES.find((item) => item.id === id) ?? QUERIES[0]
     setSelectedId(next.id)
-    setValues(defaultParams(next))
-    setActiveEngine('relational')
     setCopied(false)
-    void runQuery(next, defaultParams(next))
+    setError(null)
+
+    const cached = cacheRef.current.get(next.id)
+    if (cached) {
+      // 已经运行过：恢复当时的参数和结果，只有手动“运行查询”才会更新。
+      // 同时让仍在途的请求失效，避免它稍后覆盖缓存结果。
+      requestRef.current += 1
+      setRunning(false)
+      setValues(cached.params)
+      setResult(cached.result)
+      setActiveEngine(cached.engine)
+      return
+    }
+
+    const defaults = defaultParams(next)
+    setValues(defaults)
+    setActiveEngine('relational')
+    void runQuery(next, defaults)
   }
 
   function handleParamChange(key: string, value: string | number | boolean) {
@@ -340,10 +433,14 @@ function App() {
                   <i className="meta-dot" />
                   {health ? `${connectedCount}/3 引擎已连接` : '桥接服务未启动'}
                 </span>
-                <span>{running ? '查询中…' : `结果 ${result.rows.length} 行`}</span>
                 <span>
                   {running
-                    ? '等待各引擎返回'
+                    ? `查询中… ${progress?.round ?? 0}/${progress?.total ?? RUNS}`
+                    : `结果 ${result.rows.length} 行`}
+                </span>
+                <span>
+                  {running
+                    ? `连续 ${RUNS} 次取中位数，已完成 ${progress?.round ?? 0} 次`
                     : result.ranAt
                       ? `运行于 ${result.ranAt}`
                       : '尚未运行'}
@@ -381,26 +478,31 @@ function App() {
             query={query}
             values={values}
             running={running}
+            progress={progress}
             onChange={handleParamChange}
             onRun={handleRun}
             onReset={handleReset}
           />
 
-          <div className="workspace-grid">
+          <div className="workspace-stack">
             <TimingPanel
               timings={result.timings}
               engines={result.engines}
               active={activeEngine}
               rowCount={result.rows.length}
               running={running}
+              progress={progress}
               onSelect={setActiveEngine}
             />
             <ResultTable
+              key={query.id}
               columns={query.columns}
               rows={result.rows}
               engineLabel={activeEngineMeta.label}
-              running={running}
+              running={running && result.rows.length === 0}
               hint={failureHint}
+              detail={query.id === 'B14' ? seriesDetail : undefined}
+              detailLabel="商品版本"
             />
           </div>
 

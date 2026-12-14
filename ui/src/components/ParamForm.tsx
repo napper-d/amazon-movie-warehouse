@@ -4,12 +4,21 @@ interface ParamFormProps {
   query: QueryDef
   values: ParamValues
   running: boolean
+  progress?: { round: number; total: number } | null
   onChange: (key: string, value: string | number | boolean) => void
   onRun: () => void
   onReset: () => void
 }
 
-export function ParamForm({ query, values, running, onChange, onRun, onReset }: ParamFormProps) {
+export function ParamForm({
+  query,
+  values,
+  running,
+  progress,
+  onChange,
+  onRun,
+  onReset,
+}: ParamFormProps) {
   return (
     <section className="panel params-panel">
       <div className="panel-head">
@@ -25,7 +34,7 @@ export function ParamForm({ query, values, running, onChange, onRun, onReset }: 
             {running ? (
               <>
                 <span className="spinner" />
-                运行中…
+                运行中 {progress ? `${progress.round}/${progress.total}` : ''}…
               </>
             ) : (
               '运行查询'
