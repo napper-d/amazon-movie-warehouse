@@ -1,46 +1,47 @@
 WITH matched AS (
-    SELECT entity_id, display_title, year, size
+    SELECT entity_id, display_title, year
     FROM {entity}
     WHERE strpos(
         lower(display_title COLLATE "C"),
         lower(%(keyword)s::text COLLATE "C")
     ) > 0
 ),
-work_counts AS (
+product_rows AS (
     SELECT
-        m.entity_id,
-        m.display_title,
-        m.year,
-        m.size,
-        COUNT(DISTINCT ep.asin) AS product_count,
+        ep.entity_id,
+        p.asin,
+        p.title AS product_title,
+        p.v8_class,
+        p.media_format,
         COUNT(r.review_id) AS review_count
-    FROM matched AS m
-    LEFT JOIN {entity_product} AS ep ON ep.entity_id = m.entity_id
-    LEFT JOIN {review} AS r ON r.asin = ep.asin
-    GROUP BY m.entity_id, m.display_title, m.year, m.size
-),
-totals AS (
-    SELECT
-        COUNT(*) AS entity_count,
-        COALESCE(SUM(product_count), 0)::bigint AS product_count,
-        COALESCE(SUM(review_count), 0)::bigint AS review_count
-    FROM work_counts
-),
-first_work AS (
-    SELECT *
-    FROM work_counts
-    ORDER BY year NULLS LAST, display_title COLLATE "C", entity_id COLLATE "C"
-    LIMIT 1
+    FROM {entity_product} AS ep
+    JOIN {product} AS p ON p.asin = ep.asin
+    LEFT JOIN {review} AS r ON r.asin = p.asin
+    WHERE ep.entity_id IN (SELECT entity_id FROM matched)
+    GROUP BY ep.entity_id, p.asin, p.title, p.v8_class, p.media_format
 )
 SELECT
-    t.entity_count,
-    t.product_count,
-    t.review_count,
-    f.entity_id AS first_entity_id,
-    f.display_title AS first_title,
-    f.year AS first_year,
-    f.size AS first_version_count,
-    COALESCE(f.product_count, 0) AS first_product_count,
-    COALESCE(f.review_count, 0) AS first_review_count
-FROM totals AS t
-LEFT JOIN first_work AS f ON TRUE;
+    m.entity_id,
+    m.display_title,
+    m.year,
+    COUNT(pr.asin) AS product_count,
+    COALESCE(SUM(pr.review_count), 0)::bigint AS review_count,
+    COALESCE(
+        jsonb_object_agg(
+            pr.asin,
+            jsonb_build_object(
+                'product_title', pr.product_title,
+                'v8_class', pr.v8_class,
+                'media_format', pr.media_format,
+                'review_count', pr.review_count
+            )
+        ) FILTER (WHERE pr.asin IS NOT NULL),
+        jsonb_build_object()
+    )::text AS products
+FROM matched AS m
+LEFT JOIN product_rows AS pr ON pr.entity_id = m.entity_id
+GROUP BY m.entity_id, m.display_title, m.year
+ORDER BY
+    m.year NULLS LAST,
+    m.display_title COLLATE "C",
+    m.entity_id COLLATE "C";

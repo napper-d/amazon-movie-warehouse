@@ -116,6 +116,10 @@ B01 使用查询目录中的默认年份范围 1900 至 2030，并按年份统�
 .\.venv\Scripts\python.exe warehouse/relational/load/sample_reviews.py
 ```
 
+`dim_product` 现在包含 `title` 与 `media_format`（B14 展开商品版本需要）。如果本机是旧版抽样库，先执行
+`DROP TABLE relational_sample.fact_review, relational_sample.dim_product;` 再运行上面的装载命令；
+DDL 使用 `CREATE TABLE IF NOT EXISTS`，不会给已有表补列。
+
 查询通过商品分类筛选电影，按评论日期取年。评论量按行计数，均分忽略空评分并保留三位小数。
 
 ```powershell
@@ -210,13 +214,13 @@ B01 使用查询目录中的默认年份范围 1900 至 2030，并按年份统�
 
 ## B14 哈利波特系列溯源
 
-复用 B05、B11 的抽样作品、作品—商品桥表和评论事实表。默认按影片标题中含 `Harry Potter` 的作品统计三项总量，并返回排序第一的匹配作品明细。
+复用 B05、B11 的抽样作品、作品—商品桥表和评论事实表。默认按影片标题中含 `Harry Potter` 的作品逐行输出，每个实体一行，`products` 聚合该实体的全部商品版本。
 
 ```powershell
 .\.venv\Scripts\python.exe bench/runner.py --query B14 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B14.json
 ```
 
-默认抽样结果有 1 个匹配作品、9 个商品、0 条评论。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B14`。
+默认抽样结果 1 行：1 个匹配作品、9 个商品版本、0 条评论。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B14`。
 
 ## 阶段 4 PostgreSQL 全量基准
 

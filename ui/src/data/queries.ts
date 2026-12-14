@@ -136,18 +136,17 @@ ORDER BY 1;`,
     id: 'B05',
     category: '片名',
     title: '片名检索与版本数',
-    description: '按关键词检索作品，返回版本数、商品数与评论量。',
+    description: '按关键词检索作品，返回版本数与评论量。',
     params: [
       { key: 'keyword', label: '关键词', type: 'text', defaultValue: 'Harry' },
       { key: 'limit', label: '返回条数', type: 'number', defaultValue: 20 },
     ],
     columns: [
-      { key: 'entity_id', label: '实体 ID' },
-      { key: 'display_title', label: '片名' },
-      { key: 'year', label: '年份', align: 'right', format: 'year' },
-      { key: 'version_count', label: '版本数', align: 'right', format: 'integer' },
-      { key: 'product_count', label: '商品数', align: 'right', format: 'integer' },
-      { key: 'review_count', label: '评论数', align: 'right', format: 'integer' },
+      { key: 'entity_id', label: '实体 ID', width: 112 },
+      { key: 'display_title', label: '片名', clip: true, lines: 2 },
+      { key: 'year', label: '年份', align: 'right', format: 'year', width: 52 },
+      { key: 'version_count', label: '版本数', align: 'right', format: 'integer', width: 56 },
+      { key: 'review_count', label: '评论数', align: 'right', format: 'integer', width: 56 },
     ],
     sql: `SELECT e.entity_id, e.display_title, e.year, e.size AS version_count,
        COUNT(DISTINCT ep.asin) AS product_count,
@@ -382,47 +381,46 @@ ORDER BY product_count DESC, v8_class;`,
     id: 'B14',
     category: '溯源',
     title: '哈利波特系列溯源',
-    description: '从关键词回到系列整体规模与第一部明细，回答“这个数字怎么来的”。',
+    description: '从关键词回到命中实体与商品版本，回答“这个数字怎么来的”。',
     params: [
       { key: 'keyword', label: '关键词', type: 'text', defaultValue: 'Harry Potter'  },
     ],
     columns: [
-      { key: 'entity_count', label: '实体数', align: 'right', format: 'integer' },
-      { key: 'product_count', label: '商品数', align: 'right', format: 'integer' },
-      { key: 'review_count', label: '评论数', align: 'right', format: 'integer' },
-      { key: 'first_entity_id', label: '第一部 ID' },
-      { key: 'first_title', label: '第一部片名' },
-      { key: 'first_year', label: '首映年', align: 'right', format: 'year' },
-      { key: 'first_version_count', label: '版本数', align: 'right', format: 'integer' },
-      { key: 'first_product_count', label: '商品数', align: 'right', format: 'integer' },
-      { key: 'first_review_count', label: '评论数', align: 'right', format: 'integer' },
+      { key: 'entity_id', label: '实体 ID', width: 112 },
+      { key: 'display_title', label: '片名', clip: true, lines: 2 },
+      { key: 'year', label: '年份', align: 'right', format: 'year', width: 52 },
+      { key: 'product_count', label: '版本数', align: 'right', format: 'integer', width: 52 },
+      { key: 'review_count', label: '评论数', align: 'right', format: 'integer', width: 56 },
     ],
     sql: `WITH matched AS (
-  SELECT entity_id, display_title, year, size FROM entity
+  SELECT entity_id, display_title, year FROM entity
   WHERE display_title ILIKE '%' || :keyword || '%'
-), totals AS (
-  SELECT COUNT(*) AS entity_count,
-         (SELECT COUNT(*) FROM entity_product
-          WHERE entity_id IN (SELECT entity_id FROM matched)) AS product_count,
-         (SELECT COUNT(*) FROM entity_product ep
-          JOIN review r ON r.asin = ep.asin
-          WHERE ep.entity_id IN (SELECT entity_id FROM matched)) AS review_count
-  FROM matched
-), first AS (
-  SELECT * FROM matched
-  ORDER BY year NULLS LAST, display_title, entity_id
-  LIMIT 1
+), product_rows AS (
+  SELECT ep.entity_id, p.asin, p.title AS product_title, p.v8_class,
+         p.media_format, COUNT(r.review_id) AS review_count
+  FROM entity_product ep
+  JOIN product p ON p.asin = ep.asin
+  LEFT JOIN review r ON r.asin = p.asin
+  WHERE ep.entity_id IN (SELECT entity_id FROM matched)
+  GROUP BY ep.entity_id, p.asin, p.title, p.v8_class, p.media_format
 )
-SELECT t.entity_count, t.product_count, t.review_count,
-       f.entity_id AS first_entity_id, f.display_title AS first_title,
-       f.year AS first_year, f.size AS first_version_count,
-       (SELECT COUNT(*) FROM entity_product ep
-        WHERE ep.entity_id = f.entity_id) AS first_product_count,
-       (SELECT COUNT(*) FROM entity_product ep
-        JOIN review r ON r.asin = ep.asin
-        WHERE ep.entity_id = f.entity_id) AS first_review_count
-FROM totals t LEFT JOIN first f ON TRUE;`,
-    profile: 'point',
+SELECT m.entity_id, m.display_title, m.year,
+       COUNT(pr.asin) AS product_count,
+       COALESCE(SUM(pr.review_count), 0) AS review_count,
+       COALESCE(jsonb_object_agg(
+         pr.asin,
+         jsonb_build_object(
+           'product_title', pr.product_title,
+           'v8_class', pr.v8_class,
+           'media_format', pr.media_format,
+           'review_count', pr.review_count
+         )
+       ) FILTER (WHERE pr.asin IS NOT NULL), jsonb_build_object())::text AS products
+FROM matched m
+LEFT JOIN product_rows pr ON pr.entity_id = m.entity_id
+GROUP BY m.entity_id, m.display_title, m.year
+ORDER BY m.year NULLS LAST, m.display_title, m.entity_id;`,
+    profile: 'relation',
   },
   {
     id: 'S01',
