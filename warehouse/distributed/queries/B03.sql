@@ -3,6 +3,7 @@
 --       无评论期间补 0。
 -- 分布式要点：
 --   review 的 review_year/review_month 分区让 {year} 查询只扫该年的分区；
+--   过滤条件直接比较分区列 review_year，不能用 YEAR(review_date)（无法下推）；
 --   先用整数月份序列生成完整期间再 LEFT JOIN，保证补 0 行不依赖数据。
 --
 -- 占位符约定：{name} 不带引号，由 adapter 的 _sql_literal 按参数类型注入
@@ -46,7 +47,7 @@ counts AS (
     ON p.asin = r.asin
   WHERE p.v8_class = 'movie'
     AND r.review_date IS NOT NULL
-    AND YEAR(r.review_date) = {year}
+    AND r.review_year = {year}
   GROUP BY 1
 )
 SELECT
