@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transformation>
+  <info>
+    <name>t_review_batch_plan</name>
+    <description>Bounded review cleaning, three exact duplicate rules, native PDI gate, transactional recovery</description>
+    <trans_type>Normal</trans_type>
+    <size_rowset>100</size_rowset>
+    <parameters>
+      <parameter>
+        <name>WORK_DIR</name>
+        <default_value>D:/your-path/hw1/task3_data_integration/output/review_clean_full</default_value>
+        <description>Dedicated enrichment checkpoint/output directory</description>
+      </parameter>
+      <parameter>
+        <name>MODE</name>
+        <default_value>full</default_value>
+        <description>pilot: fixed 1000; full: committed stage3 exports</description>
+      </parameter>
+      <parameter>
+        <name>PYTHON_EXE</name>
+        <default_value>D:/your-path/hw1/task2_page_collection/scrapy/.venv/Scripts/python.exe</default_value>
+        <description>Existing project Python</description>
+      </parameter>
+      <parameter>
+        <name>TASK_ROOT</name>
+        <default_value>D:/your-path/hw1/task3_data_integration</default_value>
+        <description>Project task root</description>
+      </parameter>
+      <parameter>
+        <name>MAX_BATCHES</name>
+        <default_value>0</default_value>
+        <description>0 for all pending; positive limit per invocation</description>
+      </parameter>
+      <parameter>
+        <name>INPUT_LIMIT</name>
+        <default_value>0</default_value>
+        <description>Must be 0; do not truncate the frozen enrichment run</description>
+      </parameter>
+      <parameter>
+        <name>SOURCE_WORK</name>
+        <default_value>D:/your-path/hw1/task3_data_integration/output/entity_merge_full</default_value>
+        <description>Existing stage3 extraction work directory</description>
+      </parameter>
+      <parameter>
+        <name>PHASE</name>
+        <default_value>clean</default_value>
+        <description>input, movie, person; run sequentially through the launcher</description>
+      </parameter>
+    </parameters>
+  </info>
+  <order>
+    <hop>
+      <from>Read pending batch numbers</from>
+      <to>Copy batch numbers to result</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Read pending batch numbers</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>150</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <filename>${WORK_DIR}/batch_plan.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>65536</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <fields>
+      <field>
+        <name>batch_no</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Copy batch numbers to result</name>
+    <type>RowsToResult</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>430</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+</transformation>

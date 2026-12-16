@@ -1,0 +1,224 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>task3_single_batch_v6</name>
+  <description>Exactly one atomic 100-product batch; no loop or lock ownership</description>
+  <parameters>
+    <parameter>
+      <name>WORK_DIR</name>
+      <default_value>D:/your-path/hw1/task3_data_integration/output/spoon_fixture_v6</default_value>
+      <description>Dedicated immutable-manifest and output directory</description>
+    </parameter>
+    <parameter>
+      <name>MODE</name>
+      <default_value>fixture</default_value>
+      <description>fixture: synthetic local data; postgres: real crawl input -&gt; new stage3 schema</description>
+    </parameter>
+    <parameter>
+      <name>PYTHON_EXE</name>
+      <default_value>D:/your-path/hw1/task2_page_collection/scrapy/.venv/Scripts/python.exe</default_value>
+      <description>Existing project Python</description>
+    </parameter>
+    <parameter>
+      <name>TASK_ROOT</name>
+      <default_value>D:/your-path/hw1/task3_data_integration</default_value>
+      <description>task3_data_integration absolute path</description>
+    </parameter>
+    <parameter>
+      <name>WORKERS</name>
+      <default_value>8</default_value>
+      <description>Parallel HTML readers within one 100-product batch</description>
+    </parameter>
+    <parameter>
+      <name>MAX_BATCHES</name>
+      <default_value>1</default_value>
+      <description>1 for debugging; 0 for all remaining batches</description>
+    </parameter>
+    <parameter>
+      <name>INPUT_LIMIT</name>
+      <default_value>100</default_value>
+      <description>New postgres manifest only: first N products in order, 0 = all</description>
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>START</name>
+      <type>SPECIAL</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>80</xloc>
+      <yloc>160</yloc>
+      <start>Y</start>
+      <dummy>N</dummy>
+      <repeat>N</repeat>
+    </entry>
+    <entry>
+      <name>Extract current batch</name>
+      <type>SHELL</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>500</xloc>
+      <yloc>160</yloc>
+      <filename>${TASK_ROOT}/tools/run-helper.cmd</filename>
+      <work_directory>${TASK_ROOT}</work_directory>
+      <arg_from_previous>N</arg_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <set_logfile>N</set_logfile>
+      <insertScript>N</insertScript>
+      <argument0>${PYTHON_EXE}</argument0>
+      <argument1>${TASK_ROOT}/tools/staging.py</argument1>
+      <argument2>prepare</argument2>
+      <argument3>--work</argument3>
+      <argument4>${WORK_DIR}</argument4>
+      <argument5>--mode</argument5>
+      <argument6>${MODE}</argument6>
+      <argument7>--workers</argument7>
+      <argument8>${WORKERS}</argument8>
+      <argument9>--max-batches</argument9>
+      <argument10>${MAX_BATCHES}</argument10>
+      <argument11>--input-limit</argument11>
+      <argument12>${INPUT_LIMIT}</argument12>
+    </entry>
+    <entry>
+      <name>PDI normalize and classify</name>
+      <type>TRANS</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>760</xloc>
+      <yloc>160</yloc>
+      <specification_method>filename</specification_method>
+      <filename>${TASK_ROOT}/etl/t3_stage_pages.ktr</filename>
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>Y</clear_rows>
+      <clear_files>Y</clear_files>
+      <set_logfile>N</set_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <cluster>N</cluster>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </entry>
+    <entry>
+      <name>Commit batch and checkpoint</name>
+      <type>SHELL</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1040</xloc>
+      <yloc>160</yloc>
+      <filename>${TASK_ROOT}/tools/run-helper.cmd</filename>
+      <work_directory>${TASK_ROOT}</work_directory>
+      <arg_from_previous>N</arg_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <set_logfile>N</set_logfile>
+      <insertScript>N</insertScript>
+      <argument0>${PYTHON_EXE}</argument0>
+      <argument1>${TASK_ROOT}/tools/staging.py</argument1>
+      <argument2>commit</argument2>
+      <argument3>--work</argument3>
+      <argument4>${WORK_DIR}</argument4>
+      <argument5>--mode</argument5>
+      <argument6>${MODE}</argument6>
+      <argument7>--workers</argument7>
+      <argument8>${WORKERS}</argument8>
+      <argument9>--max-batches</argument9>
+      <argument10>${MAX_BATCHES}</argument10>
+      <argument11>--input-limit</argument11>
+      <argument12>${INPUT_LIMIT}</argument12>
+    </entry>
+    <entry>
+      <name>SUCCESS</name>
+      <type>SUCCESS</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1040</xloc>
+      <yloc>430</yloc>
+    </entry>
+    <entry>
+      <name>FAILED - inspect execution log</name>
+      <type>ABORT</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>800</xloc>
+      <yloc>580</yloc>
+      <message>Task3 staging failed; committed batches retained. Fix the error and rerun the job.</message>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>START</from>
+      <to>Extract current batch</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Extract current batch</from>
+      <to>PDI normalize and classify</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>PDI normalize and classify</from>
+      <to>Commit batch and checkpoint</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Commit batch and checkpoint</from>
+      <to>SUCCESS</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Extract current batch</from>
+      <to>FAILED - inspect execution log</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>PDI normalize and classify</from>
+      <to>FAILED - inspect execution log</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Commit batch and checkpoint</from>
+      <to>FAILED - inspect execution log</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+</job>

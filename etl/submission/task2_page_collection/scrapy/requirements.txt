@@ -1,0 +1,5 @@
+scrapy>=2.11,<3
+psycopg[binary,pool]>=3.2
+PyYAML>=6.0
+warcio>=1.7
+selenium==4.51.0

@@ -1,0 +1,13 @@
+data/
+test-data/
+__pycache__/
+*.pyc
+input/asins.txt
+input/asins-smoke.txt
+input/selection.json
+validation.local.json
+reviews/db-validation/
+reviews/server-status/
+dispatches/
+downloads/
+.local/

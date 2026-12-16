@@ -1,0 +1,28 @@
+genre_id,code,name_en,name_zh,parent_id,definition,scope_note,status
+G_ACTION_ADVENTURE,ACTION_ADVENTURE,Action & Adventure,动作冒险,,以打斗、追逐、爆炸、探险、寻宝等推动剧情,Action 与 Adventure 合并为单一类目,active
+G_ADULT,ADULT,Adult,成人,,面向成人的情色或露骨内容,,active
+G_ANIMATION,ANIMATION,Animation,动画,,以动画技术制作，不限于儿童题材,Anime 并入此类,active
+G_BIOGRAPHY,BIOGRAPHY,Biography,传记,,以真实人物生平为主线,,active
+G_COMEDY,COMEDY,Comedy,喜剧,,以幽默、笑料为主要目的,,active
+G_CRIME,CRIME,Crime,犯罪,,以犯罪、侦查、司法过程为核心,,active
+G_DOCUMENTARY,DOCUMENTARY,Documentary,纪录片,,以真实事件、人物或自然为记录对象,,active
+G_DRAMA,DRAMA,Drama,剧情,,以人物关系和情感冲突为主,,active
+G_FAMILY,FAMILY,Family,家庭,,适合家庭观看，强调亲子或家庭主题,,active
+G_FANTASY,FANTASY,Fantasy,奇幻,,含魔法、神话、架空世界设定,,active
+G_FILM_NOIR,FILM_NOIR,Film-Noir,黑色电影,,阴暗、道德模糊的黑色电影风格,,active
+G_GAME_SHOW,GAME_SHOW,Game-Show,游戏节目,,参赛者参与竞赛游戏,电视形态，电影仓库不产生事实行,inactive
+G_HISTORY,HISTORY,History,历史,,以历史事件或时代为背景,,active
+G_HORROR,HORROR,Horror,恐怖,,以惊吓、恐惧为主要效果,,active
+G_MUSIC,MUSIC,Music,音乐,,以音乐表演、音乐人为核心,,active
+G_MUSICAL,MUSICAL,Musical,歌舞,,以歌唱和舞蹈推动叙事,,active
+G_MYSTERY,MYSTERY,Mystery,悬疑,,以谜团、解谜为核心,,active
+G_NEWS,NEWS,News,新闻,,新闻纪实,电视形态，电影仓库不产生事实行,inactive
+G_REALITY_TV,REALITY_TV,Reality-TV,真人秀,,真实人物参与的纪实娱乐,电视形态，电影仓库不产生事实行,inactive
+G_ROMANCE,ROMANCE,Romance,爱情,,以恋爱关系为核心,,active
+G_SCI_FI,SCI_FI,Sci-Fi,科幻,,以科学假设、未来科技、外星等为设定,,active
+G_SHORT,SHORT,Short,短片,,片长较短的影片,,active
+G_SPORT,SPORT,Sport,体育,,以体育竞技、运动员为核心,,active
+G_TALK_SHOW,TALK_SHOW,Talk-Show,脱口秀,,访谈或谈话节目,电视形态，电影仓库不产生事实行,inactive
+G_THRILLER,THRILLER,Thriller,惊悚,,以紧张、危机、悬念制造刺激,,active
+G_WAR,WAR,War,战争,,以战争、军事行动为核心,,active
+G_WESTERN,WESTERN,Western,西部,,以美国西部拓荒时代为背景,,active

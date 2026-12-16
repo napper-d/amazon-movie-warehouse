@@ -1,0 +1,18 @@
+{
+  "node_id": "local01",
+  "assignment_id": "docker400",
+  "base_url": "https://www.amazon.com",
+  "input": "/input/asins.txt",
+  "data": "/data",
+  "package_size": 200,
+  "max_products": 400,
+  "chrome_binary": "/usr/bin/chromium",
+  "chromedriver": "/usr/bin/chromedriver",
+  "download_timeout": 45,
+  "min_free_gb": 2,
+  "images": true,
+  "amazoncaptcha": true,
+  "amazoncaptcha_max_operations": 50,
+  "continue_once": true,
+  "allow_no_sandbox": true
+}

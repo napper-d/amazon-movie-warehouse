@@ -1,0 +1,18 @@
+{
+  "workers": 2,
+  "limit": 8,
+  "chunk_size": 100,
+  "global_interval": 1.0,
+  "worker_interval": 0.0,
+  "budget": 1200,
+  "headless": false,
+  "images": true,
+  "download_timeout": 45,
+  "retry_delay": 30,
+  "transient_retries": 1,
+  "defer_unrecognized": true,
+  "deferred_limit": 5,
+  "profiles_dir": "output/parallel_profiles",
+  "observation_seconds": 0,
+  "manual_wait_seconds": 300
+}

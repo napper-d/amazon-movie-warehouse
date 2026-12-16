@@ -1,0 +1,26 @@
+name: filecollector
+services:
+  collector:
+    image: hw1-filecollector:local
+    build:
+      context: .
+    platform: linux/amd64
+    init: true
+    restart: "no"
+    shm_size: 1gb
+    mem_limit: 4g
+    cpus: 2
+    stop_grace_period: 120s
+    working_dir: /app
+    environment:
+      TZ: Asia/Shanghai
+      FILECOLLECTOR_TEST_ROOT: /data/test-data
+    volumes:
+      - ./input:/input:ro
+      - ./config:/app/config:ro
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

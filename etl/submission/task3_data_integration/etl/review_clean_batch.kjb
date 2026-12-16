@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>review_clean_batch</name>
+  <description>Bounded review cleaning, three exact duplicate rules, native PDI gate, transactional recovery</description>
+  <entries>
+    <entry>
+      <name>START</name>
+      <type>SPECIAL</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>80</xloc>
+      <yloc>160</yloc>
+      <start>Y</start>
+      <dummy>N</dummy>
+      <repeat>N</repeat>
+    </entry>
+    <entry>
+      <name>Prepare bounded review batch</name>
+      <type>SHELL</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>500</xloc>
+      <yloc>160</yloc>
+      <filename>${TASK_ROOT}/tools/run-review-helper.cmd</filename>
+      <work_directory>${TASK_ROOT}</work_directory>
+      <arg_from_previous>N</arg_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <set_logfile>N</set_logfile>
+      <insertScript>N</insertScript>
+      <argument0>${PYTHON_EXE}</argument0>
+      <argument1>${TASK_ROOT}/tools/review_clean_etl.py</argument1>
+      <argument2>compute</argument2>
+      <argument3>${WORK_DIR}</argument3>
+      <argument4>${MODE}</argument4>
+      <argument5>${MAX_BATCHES}</argument5>
+      <argument6>${INPUT_LIMIT}</argument6>
+      <argument7>${SOURCE_WORK}</argument7>
+      <argument8>${PHASE}</argument8>
+    </entry>
+    <entry>
+      <name>PDI batch quality gate</name>
+      <type>TRANS</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>760</xloc>
+      <yloc>160</yloc>
+      <specification_method>filename</specification_method>
+      <filename>${TASK_ROOT}/etl/t_review_batch_quality.ktr</filename>
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>Y</clear_rows>
+      <clear_files>Y</clear_files>
+      <set_logfile>N</set_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <cluster>N</cluster>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </entry>
+    <entry>
+      <name>Commit reviews and checkpoint</name>
+      <type>SHELL</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1040</xloc>
+      <yloc>160</yloc>
+      <filename>${TASK_ROOT}/tools/run-review-helper.cmd</filename>
+      <work_directory>${TASK_ROOT}</work_directory>
+      <arg_from_previous>N</arg_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <set_logfile>N</set_logfile>
+      <insertScript>N</insertScript>
+      <argument0>${PYTHON_EXE}</argument0>
+      <argument1>${TASK_ROOT}/tools/review_clean_etl.py</argument1>
+      <argument2>commit</argument2>
+      <argument3>${WORK_DIR}</argument3>
+      <argument4>${MODE}</argument4>
+      <argument5>${MAX_BATCHES}</argument5>
+      <argument6>${INPUT_LIMIT}</argument6>
+      <argument7>${SOURCE_WORK}</argument7>
+      <argument8>${PHASE}</argument8>
+    </entry>
+    <entry>
+      <name>SUCCESS</name>
+      <type>SUCCESS</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1040</xloc>
+      <yloc>430</yloc>
+    </entry>
+    <entry>
+      <name>FAILED - inspect execution log</name>
+      <type>ABORT</type>
+      <description />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>800</xloc>
+      <yloc>580</yloc>
+      <message>Enrichment batch failed; rerun parent job to recover from authoritative checkpoint.</message>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>START</from>
+      <to>Prepare bounded review batch</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Prepare bounded review batch</from>
+      <to>PDI batch quality gate</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>PDI batch quality gate</from>
+      <to>Commit reviews and checkpoint</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Commit reviews and checkpoint</from>
+      <to>SUCCESS</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Prepare bounded review batch</from>
+      <to>FAILED - inspect execution log</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>PDI batch quality gate</from>
+      <to>FAILED - inspect execution log</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Commit reviews and checkpoint</from>
+      <to>FAILED - inspect execution log</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+  <parameters>
+    <parameter>
+      <name>WORK_DIR</name>
+      <default_value>D:/your-path/hw1/task3_data_integration/output/review_clean_full</default_value>
+      <description>Dedicated enrichment checkpoint/output directory</description>
+    </parameter>
+    <parameter>
+      <name>MODE</name>
+      <default_value>full</default_value>
+      <description>pilot: fixed 1000; full: committed stage3 exports</description>
+    </parameter>
+    <parameter>
+      <name>PYTHON_EXE</name>
+      <default_value>D:/your-path/hw1/task2_page_collection/scrapy/.venv/Scripts/python.exe</default_value>
+      <description>Existing project Python</description>
+    </parameter>
+    <parameter>
+      <name>TASK_ROOT</name>
+      <default_value>D:/your-path/hw1/task3_data_integration</default_value>
+      <description>Project task root</description>
+    </parameter>
+    <parameter>
+      <name>MAX_BATCHES</name>
+      <default_value>0</default_value>
+      <description>0 for all pending; positive limit per invocation</description>
+    </parameter>
+    <parameter>
+      <name>INPUT_LIMIT</name>
+      <default_value>0</default_value>
+      <description>Must be 0; do not truncate the frozen enrichment run</description>
+    </parameter>
+    <parameter>
+      <name>SOURCE_WORK</name>
+      <default_value>D:/your-path/hw1/task3_data_integration/output/entity_merge_full</default_value>
+      <description>Existing stage3 extraction work directory</description>
+    </parameter>
+    <parameter>
+      <name>PHASE</name>
+      <default_value>clean</default_value>
+      <description>input, movie, person; run sequentially through the launcher</description>
+    </parameter>
+  </parameters>
+</job>

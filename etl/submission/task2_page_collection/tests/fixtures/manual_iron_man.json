@@ -1,0 +1,145 @@
+{
+  "fixture_version": "manual-iron-man-audit-v1",
+  "asin": "B00005JPS8",
+  "file": "snapshots/Amazon.com_ Iron Man (Ultimate 2 Disc Edition) _ Robert Downey Jr., Gwyneth Paltrow, Terrence Howard, Jeff Bridges, Leslie Bibb, Shaun Toub, Faran Tahir, Clark Gregg, Bill Smitrovich, Sayed Badreya, Pau.html",
+  "sha256": "f84c88ec89a191eb5b4c9c18852ddffd9641d9e3dc60e2b7ba382fef1a96d0bc",
+  "source_record": {
+    "source_record_id": "manual-html-sha256:f84c88ec89a191eb5b4c9c18852ddffd9641d9e3dc60e2b7ba382fef1a96d0bc",
+    "provider": "amazon.com",
+    "acquisition_method": "user_saved_browser_html",
+    "fetched_by": "local_snapshot",
+    "observed_canonical_url": "https://www.amazon.com/clp/B00005JPS8",
+    "requested_url": null,
+    "final_response_url": null,
+    "original_fetched_at": null,
+    "http_status": null,
+    "time_missing_reason": "Original capture time was not recorded; filesystem times and report extraction times are not capture times.",
+    "url_missing_reason": "No saved-from URL header or acquisition log was found; canonical is a document assertion, not an observed request URL.",
+    "hash_scope": "Exact bytes of the browser-saved local HTML, not the original HTTP response bytes.",
+    "registered_at": "2026-10-22",
+    "database_link_status": "not_imported_by_this_audit"
+  },
+  "dom_checks": [
+    {
+      "name": "main_title",
+      "xpath": "//span[@id='productTitle']",
+      "expected": "Iron Man (Ultimate 2 Disc Edition)"
+    },
+    {
+      "name": "canonical",
+      "xpath": "//link[@rel='canonical']/@href",
+      "expected": "https://www.amazon.com/clp/B00005JPS8"
+    },
+    {
+      "name": "main_asin_inputs",
+      "xpath": "//input[@id='ASIN' or @name='ASIN' or contains(@name,'[base][asin]')]/@value",
+      "expected": "B00005JPS8"
+    },
+    {
+      "name": "details_asin",
+      "xpath": "//div[@id='detailBullets_feature_div']//li[.//span[contains(@class,'a-text-bold')][contains(.,'ASIN')]]//span[@class='a-list-item']/span[2]",
+      "expected": "B00005JPS8"
+    },
+    {
+      "name": "product_release_date",
+      "xpath": "//div[@id='detailBullets_feature_div']//li[.//span[contains(@class,'a-text-bold')][contains(.,'Release date')]]//span[@class='a-list-item']/span[2]",
+      "expected": "September 30, 2008"
+    },
+    {
+      "name": "director",
+      "xpath": "//div[@id='detailBullets_feature_div']//li[.//span[contains(@class,'a-text-bold')][contains(.,'Director')]]//span[@class='a-list-item']/span[2]",
+      "expected": "Jon Favreau"
+    },
+    {
+      "name": "actors",
+      "xpath": "//div[@id='detailBullets_feature_div']//li[.//span[contains(@class,'a-text-bold')][contains(.,'Actors')]]//span[@class='a-list-item']/span[2]",
+      "expected": "Gwyneth Paltrow, Jeff Bridges, Leslie Bibb, Robert Downey Jr., Terrence Howard"
+    },
+    {
+      "name": "writers",
+      "xpath": "//div[@id='detailBullets_feature_div']//li[.//span[contains(@class,'a-text-bold')][contains(.,'Writers')]]//span[@class='a-list-item']/span[2]",
+      "expected": "Art Marcum, Don Heck, Hawk Ostby, Jack Kirby, Larry Lieber"
+    },
+    {
+      "name": "contributors_without_ui",
+      "xpath": "//tr[contains(@class,'po-contributor')]//span[@class='a-truncate-full']",
+      "expected": "Art Marcum, Bill Smitrovich, Clark Gregg, Don Heck, Faran Tahir, Gwyneth Paltrow, Hawk Ostby, Jack Kirby, Jeff Bridges, Jon Favreau, Larry Lieber, Leslie Bibb, Mark Fergus, Matt Holloway, Paul Bettany, Robert Downey Jr., Sayed Badreya, Shaun Toub, Terrence Howard"
+    }
+  ],
+  "existing_reports": [
+    {
+      "file": "output/demo/B00005JPS8_extract.json",
+      "sha256": "130fd4ec591e3cdebe8ad13cfad6324e173d810190b3e8e94728f7fe8b7104ee"
+    },
+    {
+      "file": "output/documentation_check/B00005JPS8_extract.json",
+      "sha256": "443641387ee7373fafbc311afffb87e963996b885a2539061d115e566ec55639"
+    }
+  ],
+  "reusable_normalized_values": {
+    "title": "Iron Man (Ultimate 2 Disc Edition)",
+    "asin": "B00005JPS8",
+    "release_date": "2008-09-30",
+    "directors": [
+      "Jon Favreau"
+    ],
+    "actors": [
+      "Gwyneth Paltrow",
+      "Jeff Bridges",
+      "Leslie Bibb",
+      "Robert Downey Jr.",
+      "Terrence Howard"
+    ],
+    "writers": [
+      "Art Marcum",
+      "Don Heck",
+      "Hawk Ostby",
+      "Jack Kirby",
+      "Larry Lieber"
+    ],
+    "genres": [
+      "Action & Adventure"
+    ],
+    "number_of_discs": "2",
+    "studio": "Paramount",
+    "run_time": "2 hours and 6 minutes"
+  },
+  "known_gaps": [
+    {
+      "field": "release_date",
+      "action": "Retain original Release date label as product_release_date with day precision; film theatrical release remains missing/unverified."
+    },
+    {
+      "field": "contributors",
+      "action": "Exclude the See more UI text. Contributor is an unspecified contributor role, not an actor/director/starring assertion."
+    },
+    {
+      "field": "actors",
+      "action": "Preserve Actors label and source order; do not infer starring or a complete cast."
+    },
+    {
+      "field": "writers",
+      "action": "Preserve Writers label as credited by this product page; do not infer screenplay versus comic creator roles."
+    },
+    {
+      "field": "original_title/starring/theatrical_release_date",
+      "action": "No explicit verified source value in the reviewed product details; record missing rather than infer."
+    },
+    {
+      "field": "parser_version",
+      "action": "Historical output has no parser_version; code hash fingerprints the inspected current script only, not proven historical execution code."
+    },
+    {
+      "field": "raw_value/field_location",
+      "action": "Historical reports clean raw values and use coarse detailBullets locators; retain reports but add exact nodes and versioned assertions in stage 2."
+    },
+    {
+      "field": "asin",
+      "action": "Historical demo used --asin. Identity is now independently checked against main ASIN inputs and detail ASIN."
+    },
+    {
+      "field": "edition/product_type_signal/confidence",
+      "action": "Parenthetical edition and category mapping are inference candidates; confidence numbers are not calibrated probabilities."
+    }
+  ]
+}

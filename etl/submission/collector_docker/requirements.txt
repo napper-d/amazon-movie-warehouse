@@ -1,0 +1,6 @@
+# Direct runtime dependencies, frozen from the working acquisition implementation.
+Scrapy==2.19.0
+selenium==4.51.0
+parsel==1.12.1
+protego==0.7.0
+amazoncaptcha==0.5.11

@@ -1,0 +1,23 @@
+{
+    "active_task":  "incremental_20261105",
+    "tasks":  [
+                  {
+                      "id":  "full",
+                      "name":  "Original full merge and final person rules",
+                      "mode":  "full",
+                      "person_work_dir":  "output/entity_merge_person_v2_full",
+                      "work_dir":  "output/entity_merge_full",
+                      "source_work":  "output/imdb_etl_full"
+                  },
+                  {
+                      "id":  "incremental_20261105",
+                      "name":  "Incremental merge: new page evidence (2026-11-05)",
+                      "mode":  "incremental",
+                      "work_dir":  "output/entity_merge_incremental_20261105",
+                      "source_work":  "output/imdb_etl_incremental_449_20261105",
+                      "baseline_database":  "output/entity_merge_full/integration.sqlite",
+                      "person_database":  "output/entity_merge_person_v2_full/integration.sqlite",
+                      "metadata_changes":  "../维护记录/20261105增量ETL评估/差异清单与影响统计_不提交.json"
+                  }
+              ]
+}

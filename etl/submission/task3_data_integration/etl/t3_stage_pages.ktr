@@ -1,0 +1,883 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transformation>
+  <info>
+    <name>t3_stage_pages</name>
+    <description>Ordered batch normalization and content screening</description>
+    <trans_type>Normal</trans_type>
+    <size_rowset>1000</size_rowset>
+    <parameters>
+      <parameter>
+        <name>WORK_DIR</name>
+        <default_value>D:/your-path/hw1/task3_data_integration/output/spoon_fixture_v6</default_value>
+        <description>Dedicated immutable-manifest and output directory</description>
+      </parameter>
+      <parameter>
+        <name>MODE</name>
+        <default_value>fixture</default_value>
+        <description>fixture: synthetic local data; postgres: real crawl input -&gt; new stage3 schema</description>
+      </parameter>
+      <parameter>
+        <name>PYTHON_EXE</name>
+        <default_value>D:/your-path/hw1/task2_page_collection/scrapy/.venv/Scripts/python.exe</default_value>
+        <description>Existing project Python</description>
+      </parameter>
+      <parameter>
+        <name>TASK_ROOT</name>
+        <default_value>D:/your-path/hw1/task3_data_integration</default_value>
+        <description>task3_data_integration absolute path</description>
+      </parameter>
+      <parameter>
+        <name>WORKERS</name>
+        <default_value>8</default_value>
+        <description>Parallel HTML readers within one 100-product batch</description>
+      </parameter>
+      <parameter>
+        <name>MAX_BATCHES</name>
+        <default_value>1</default_value>
+        <description>1 for debugging; 0 for all remaining batches</description>
+      </parameter>
+      <parameter>
+        <name>INPUT_LIMIT</name>
+        <default_value>100</default_value>
+        <description>New postgres manifest only: first N products in order, 0 = all</description>
+      </parameter>
+    </parameters>
+  </info>
+  <order>
+    <hop>
+      <from>Read current 100 rows</from>
+      <to>Normalize title</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Normalize title</from>
+      <to>Screen content and quality</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Screen content and quality</from>
+      <to>Write batch for atomic commit</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Read current 100 rows</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <filename>${WORK_DIR}/input.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>65536</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>Y</newline_possible>
+    <fields>
+      <field>
+        <name>seq</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>asin</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>evidence_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>capture_status</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>page_status</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>detail_block_state</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>raw_title</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>type_signal</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>category_path</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>directors_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>actors_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>genres_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>runtime_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>media_format_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>isbn_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>strong_content_count</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>product_metadata_count</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>description_excerpt</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>aplus_excerpt</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>payload_b64</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>input_error</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Normalize title</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>340</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Transform</jsScript_name>
+        <jsScript_script>// Native PDI transformation: preserve raw title, write a separate normalized value.
+var normalized_title = raw_title == null ? "" : String(raw_title).replace(/\s+/g," ").replace(/^\s+|\s+$/g,"");
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>normalized_title</name>
+        <rename>normalized_title</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Screen content and quality</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>590</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Transform</jsScript_name>
+        <jsScript_script>// stage3-v6. Limited evidence fixes; same conservative missing-data policy.
+function txt(v) { return v == null ? "" : String(v); }
+var title = txt(normalized_title).toLowerCase();
+var types = "|" + txt(type_signal).toLowerCase() + "|";
+var cat = txt(category_path).toLowerCase();
+var carrier = txt(media_format_raw).toLowerCase();
+var narrative = txt(description_excerpt).toLowerCase() + " " + txt(aplus_excerpt).toLowerCase();
+var actors = txt(actors_raw).toLowerCase();
+var video = /\b(vhs|dvd|blu-ray|bluray|prime video|digital video)\b/.test(carrier);
+var titleVideo = /\b(vhs|dvd|blu-ray|bluray)\b/.test(title);
+var printedOrAudio = /\b(paperback|hardcover|audio cd|audio cassette|vinyl|audiobook)\b/.test(carrier);
+var movieCategory = /movies &amp; tv/.test(cat);
+var riskCategory = /special interests|sports|exercise &amp; fitness/.test(cat);
+var hasPeople = txt(directors_raw) != "" || actors != "";
+var hasRuntime = /\d+\s*(min|hour|hr\b|h\b)/i.test(txt(runtime_raw));
+var strong = parseInt(txt(strong_content_count), 10) || 0;
+var metadata = parseInt(txt(product_metadata_count), 10) || 0;
+var content_class = "uncertain";
+var class_reason = "insufficient_content_evidence";
+var quality_state = "needs_review";
+var pdi_rule_version = "stage3-v6";
+
+// Episode/season evidence outranks a generic Set or a phrase in a plot synopsis.
+var series = /\|(tvseries|tvseason|tvepisode)\|/.test(types) ||
+  /\b(complete series|season\s+(\d+|one|two|three|four)|eps?\.?\s*\d+|epi\.?\s*\d+|episodes?\s*\d+)/.test(title) ||
+  /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth) season\b/.test(title) ||
+  /\b(television series|tv series|sitcom)\b/.test(narrative) ||
+  /\ban animated series\b/.test(narrative) ||
+  (/\b(two|three|four|five|six|\d+)[- ]part serial\b/.test(narrative) &amp;&amp; /\bseason\b/.test(narrative));
+// Collection may be a brand. Require actual multi-work packaging evidence.
+var years = title.match(/\b(?:19|20)\d{2}\b/g) || [];
+var collection = /\b(double feature|triple feature|[2-9][- ](?:movie|film)\s+(?:set|collection)|[2-9][- ]dvd collection)\b/.test(title) ||
+  (/\bbox set\b/.test(title) &amp;&amp; /\b(films|movies|features|volumes|discs)\b/.test(title + " " + narrative)) ||
+  (years.length &gt;= 2 &amp;&amp; /\//.test(title) &amp;&amp; /\bset\b/.test(title)) ||
+  (/\bcollection\b/.test(title) &amp;&amp; /\b(includes|contains|featuring)\s+\w*\s*(two|three|four|five|six|\d+)\s+(films|movies|features)/.test(narrative));
+var concert = video &amp;&amp; (/music videos &amp; concerts/.test(cat) ||
+  /\b(live in concert|concert film|live concert)\b/.test(title) ||
+  (/cds &amp; vinyl/.test(cat) &amp;&amp; /\blive\b/.test(title)) ||
+  (/music videos?\s*&amp;\s*concerts/.test(txt(genres_raw).toLowerCase()) &amp;&amp;
+   /\b(this concert film|concert dvd|live concert|live performance|concert footage)\b/.test(narrative)));
+
+// Positive instructional evidence, not a single generic 'learn how' in a plot.
+var clearInstructionTitle = /\b(workout|yoga|pilates|aerobics?|fitness|algebra|mathematics|curriculum|instructional|lessons?|video study|skills and drills)\b/.test(title);
+var specificFitness = /\b(pole dancing|softball|golf|guitar|piano|drum)\b/.test(title) &amp;&amp;
+  (/instructors?|coaches?/.test(actors + " " + narrative) || /\b(skills|drills|technique|instruction|lessons)\b/.test(title + " " + narrative));
+var educationalContext = /\b(learners|curriculum|textbook|instructors?|coaches?|instructional|skills|drills|techniques|practice|teaching|seminar|lessons)\b/g;
+var instructionalHits = (narrative.match(educationalContext) || []).length;
+var learnerPhrase = /\b(learners of (english|spanish)|learn (essential|basic|advanced)|learn (how to|to)\s+\w+)/.test(narrative);
+var instruction = video &amp;&amp; (clearInstructionTitle || specificFitness ||
+  (instructionalHits &gt;= 2 &amp;&amp; (riskCategory || learnerPhrase)) ||
+  (riskCategory &amp;&amp; learnerPhrase &amp;&amp; instructionalHits &gt;= 1));
+
+var carrierConflict = printedOrAudio &amp;&amp; (titleVideo || (movieCategory &amp;&amp; hasRuntime));
+var categoryConflict = video &amp;&amp; (/video games/.test(cat) ||
+  (/books/.test(cat) &amp;&amp; !instruction));
+var narrativeFilm = /\b(feature film|motion picture|starring|directed by|the story of|a story of|drama|comedy|documentary)\b/.test(narrative);
+var filmGenre = /\b(drama|comedy|thriller|horror|romance|western|science fiction|documentary|animation|mystery|action|adventure)\b/.test(txt(genres_raw).toLowerCase());
+
+if (txt(page_status) != "valid_product" || txt(input_error) != "") {
+  content_class = "not_applicable";
+  class_reason = "page:" + txt(page_status) + ":" + txt(input_error);
+  quality_state = txt(page_status);
+} else if (normalized_title == "") {
+  class_reason = "missing_title"; quality_state = "data_issue";
+} else if (/\|primetypeconflict\|/.test(types)) {
+  class_reason = "conflict:prime_title_type_vs_entity_type"; quality_state = "source_conflict";
+} else if (carrierConflict) {
+  class_reason = "conflict:carrier_vs_title_or_runtime"; quality_state = "source_conflict";
+} else if (series) {
+  content_class = "series"; class_reason = "explicit_episode_season_or_series_description";
+} else if (collection) {
+  content_class = "collection"; class_reason = "multiple_work_packaging_evidence";
+} else if (instruction) {
+  content_class = "non_movie";
+  class_reason = "instructional_or_fitness_content:" +
+    (clearInstructionTitle ? "explicit_title" : specificFitness ? "sport_or_fitness_with_instruction_context" : "corroborated_description");
+} else if (categoryConflict) {
+  class_reason = "conflict:video_carrier_vs_category"; quality_state = "source_conflict";
+} else if (printedOrAudio || /\|(book|videogame|softwareapplication)\|/.test(types) ||
+           (/books/.test(cat) &amp;&amp; txt(isbn_raw) != "" &amp;&amp; !video)) {
+  content_class = "non_movie"; class_reason = "consistent_non_film_carrier_or_book_type";
+} else if (concert) {
+  content_class = "concert_or_other"; class_reason = "music_video_category_or_explicit_performance_context";
+} else if (/\|(movie|primemovie)\|/.test(types) &amp;&amp; !/\|(tvseries|tvseason|tvepisode)\|/.test(types)) {
+  content_class = "movie"; class_reason = /\|primemovie\|/.test(types) ? "verified_prime_primary_movie_type" : "explicit_structured_movie_type";
+} else if (riskCategory) {
+  class_reason = "special_interest_content_needs_verification";
+} else if (movieCategory &amp;&amp; video &amp;&amp; strong &gt;= 2 &amp;&amp; hasPeople &amp;&amp; (hasRuntime || narrativeFilm || filmGenre)) {
+  content_class = "movie";
+  class_reason = "movie_candidate:two_independent_content_signals+people+runtime_or_narrative_or_genre";
+} else if (strong == 0 &amp;&amp; txt(detail_block_state) == "missing") {
+  class_reason = "deferred:detail_block_missing";
+} else if (strong == 0 &amp;&amp; metadata &gt; 0) {
+  class_reason = "deferred:product_metadata_only";
+} else if (strong == 0) {
+  class_reason = "deferred:content_fields_not_extracted";
+} else if (strong &lt; 2) {
+  class_reason = "single_content_signal_requires_corroboration";
+} else {
+  class_reason = "insufficient_independent_content_evidence";
+}
+if (content_class != "uncertain" &amp;&amp; content_class != "not_applicable") {
+  quality_state = content_class == "movie" ? "movie_candidate" : "source_classified";
+}
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>content_class</name>
+        <rename>content_class</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>class_reason</name>
+        <rename>class_reason</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>quality_state</name>
+        <rename>quality_state</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>pdi_rule_version</name>
+        <rename>pdi_rule_version</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Write batch for atomic commit</name>
+    <type>TextFileOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>860</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>DOS</format>
+    <compression>None</compression>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <create_parent_folder>Y</create_parent_folder>
+    <file>
+      <name>${WORK_DIR}/output</name>
+      <is_command>N</is_command>
+      <servlet_output>N</servlet_output>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extention>csv</extention>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>N</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+      <splitevery>0</splitevery>
+    </file>
+    <fields>
+      <field>
+        <name>seq</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>asin</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>evidence_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>capture_status</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>page_status</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>detail_block_state</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>raw_title</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>type_signal</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>category_path</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>directors_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>actors_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>genres_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>runtime_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>media_format_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>isbn_raw</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>strong_content_count</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>product_metadata_count</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>description_excerpt</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>aplus_excerpt</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>payload_b64</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>input_error</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>normalized_title</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>content_class</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>class_reason</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>quality_state</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>pdi_rule_version</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+    </fields>
+  </step>
+</transformation>

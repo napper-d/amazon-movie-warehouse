@@ -1,0 +1,313 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transformation>
+  <info>
+    <name>t_review_batch_quality</name>
+    <description>Bounded review cleaning, three exact duplicate rules, native PDI gate, transactional recovery</description>
+    <trans_type>Normal</trans_type>
+    <size_rowset>1000</size_rowset>
+    <parameters>
+      <parameter>
+        <name>WORK_DIR</name>
+        <default_value>D:/your-path/hw1/task3_data_integration/output/review_clean_full</default_value>
+        <description>Dedicated enrichment checkpoint/output directory</description>
+      </parameter>
+      <parameter>
+        <name>MODE</name>
+        <default_value>full</default_value>
+        <description>pilot: fixed 1000; full: committed stage3 exports</description>
+      </parameter>
+      <parameter>
+        <name>PYTHON_EXE</name>
+        <default_value>D:/your-path/hw1/task2_page_collection/scrapy/.venv/Scripts/python.exe</default_value>
+        <description>Existing project Python</description>
+      </parameter>
+      <parameter>
+        <name>TASK_ROOT</name>
+        <default_value>D:/your-path/hw1/task3_data_integration</default_value>
+        <description>Project task root</description>
+      </parameter>
+      <parameter>
+        <name>MAX_BATCHES</name>
+        <default_value>0</default_value>
+        <description>0 for all pending; positive limit per invocation</description>
+      </parameter>
+      <parameter>
+        <name>INPUT_LIMIT</name>
+        <default_value>0</default_value>
+        <description>Must be 0; do not truncate the frozen enrichment run</description>
+      </parameter>
+      <parameter>
+        <name>SOURCE_WORK</name>
+        <default_value>D:/your-path/hw1/task3_data_integration/output/entity_merge_full</default_value>
+        <description>Existing stage3 extraction work directory</description>
+      </parameter>
+      <parameter>
+        <name>PHASE</name>
+        <default_value>clean</default_value>
+        <description>input, movie, person; run sequentially through the launcher</description>
+      </parameter>
+    </parameters>
+  </info>
+  <step>
+    <name>Read review counts</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <filename>${WORK_DIR}/quality_input.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>65536</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <fields>
+      <field>
+        <name>input_rows</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>result_rows</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>candidate_rows</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>view_rows</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>assertions</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>batch_token</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Check batch conservation</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>380</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Transform</jsScript_name>
+        <jsScript_script>var n = Number(input_rows);
+if (!(n &gt; 0 &amp;&amp; n &lt;= 50000) || n != Number(result_rows) ||
+    Number(candidate_rows) != Number(view_rows) || Number(candidate_rows) &gt; n ||
+    !(Number(assertions) &gt;= 0 &amp;&amp; Number(assertions) &lt;= n) || !batch_token) {
+  throw new Error("Review batch count conservation failed");
+}
+var quality_ok = "Y";</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>quality_ok</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Write checked counts</name>
+    <type>TextFileOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>660</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>DOS</format>
+    <compression>None</compression>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <create_parent_folder>Y</create_parent_folder>
+    <file>
+      <name>${WORK_DIR}/quality_checked</name>
+      <is_command>N</is_command>
+      <servlet_output>N</servlet_output>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extention>csv</extention>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>N</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+      <splitevery>0</splitevery>
+    </file>
+    <fields>
+      <field>
+        <name>input_rows</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>result_rows</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>candidate_rows</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>view_rows</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>assertions</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>quality_ok</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>batch_token</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+    </fields>
+  </step>
+  <order>
+    <hop>
+      <from>Read review counts</from>
+      <to>Check batch conservation</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Check batch conservation</from>
+      <to>Write checked counts</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+</transformation>

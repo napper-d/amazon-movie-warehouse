@@ -1,0 +1,8 @@
+rapidfuzz==3.14.6
+nameparser==2.8.0
+guessit==4.4.0
+babelfish==0.6.1
+python-dateutil==3.0.0
+rebulk==6.0.1
+six==1.17.0
+tzdata==2026.6

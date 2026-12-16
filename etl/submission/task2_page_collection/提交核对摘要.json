@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-30",
+  "scope": "server_assigned_task2_records",
+  "allocated_records": 239059,
+  "tasks": [
+    {
+      "assignment": "server10000_20261026_a",
+      "allocated_records": 10000,
+      "import_report_state": "verified",
+      "plan_records": 10000,
+      "last_audited_records": 10000,
+      "history_audit_reused": 0,
+      "audit_valid": true,
+      "audit_time": "2026-10-27T11:48:06.842835+08:00",
+      "raw_cache_pruned": true
+    },
+    {
+      "assignment": "server10000_20261026_b",
+      "allocated_records": 10000,
+      "import_report_state": "committed",
+      "plan_records": 10000,
+      "last_audited_records": null,
+      "history_audit_reused": 0,
+      "audit_valid": null,
+      "audit_time": null,
+      "raw_cache_pruned": true
+    },
+    {
+      "assignment": "server1000_20261026",
+      "allocated_records": 1000,
+      "import_report_state": "verified",
+      "plan_records": 1000,
+      "last_audited_records": 1000,
+      "history_audit_reused": 0,
+      "audit_valid": true,
+      "audit_time": "2026-10-27T00:06:54.412552+08:00",
+      "raw_cache_pruned": true
+    },
+    {
+      "assignment": "server70000_20261027_a",
+      "allocated_records": 70000,
+      "import_report_state": "verified",
+      "plan_records": 70000,
+      "last_audited_records": 36805,
+      "history_audit_reused": 33195,
+      "audit_valid": true,
+      "audit_time": "2026-10-30T03:10:16.719440+08:00",
+      "raw_cache_pruned": true
+    },
+    {
+      "assignment": "server70000_20261027_b",
+      "allocated_records": 70000,
+      "import_report_state": "verified",
+      "plan_records": 70000,
+      "last_audited_records": 32919,
+      "history_audit_reused": 37081,
+      "audit_valid": true,
+      "audit_time": "2026-10-30T03:49:16.204047+08:00",
+      "raw_cache_pruned": true
+    },
+    {
+      "assignment": "server70000_20261027_c",
+      "allocated_records": 70000,
+      "import_report_state": "verified",
+      "plan_records": 70000,
+      "last_audited_records": 27694,
+      "history_audit_reused": 42306,
+      "audit_valid": true,
+      "audit_time": "2026-10-30T13:51:52.975645+08:00",
+      "raw_cache_pruned": true
+    },
+    {
+      "assignment": "server8059_20261029_c",
+      "allocated_records": 8059,
+      "import_report_state": "verified",
+      "plan_records": 8059,
+      "last_audited_records": 8059,
+      "history_audit_reused": 0,
+      "audit_valid": true,
+      "audit_time": "2026-10-30T15:50:15.626914+08:00",
+      "raw_cache_pruned": true
+    }
+  ],
+  "notes": [
+    "任务完成表示尝试结果已回收并入库，不等同于全部取得有效商品页。",
+    "旧 server10000_20261026_b 的历史报告停在 committed；清理时已只读核对完整入库台账、任务 imported 数量及归档样本，不将其描述为新做过完整后验审计。",
+    "本提交为源码；页面、数据库及私有配置另行保留，不随包复制。"
+  ]
+}
