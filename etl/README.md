@@ -13,7 +13,7 @@
 | `submission/task3_data_integration` | 页面字段解析、IMDb 补全、电影与人物合并、评论清洗、v8 分类/实体/关系库 |
 | `submission/collector_docker` | 服务器容器采集器：Dockerfile、compose、任务分配与结果拉取工具 |
 | `submission/MANIFEST.json` | 打包时 359 个文件的哈希清单 |
-| `项目报告.md` | 该阶段的项目报告，文首有 2026-12-16 的状态补记 |
+| `项目报告.md` | 该阶段的项目报告，已按 v8 交付口径（2026-12-02 数据包）更新全文 |
 
 ## 与最终交付的关系
 
