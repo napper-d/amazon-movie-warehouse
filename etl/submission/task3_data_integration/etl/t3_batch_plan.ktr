@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transformation>
+  <info>
+    <name>t3_batch_plan</name>
+    <description>Load only pending batch numbers into job results</description>
+    <trans_type>Normal</trans_type>
+    <size_rowset>100</size_rowset>
+    <parameters>
+      <parameter>
+        <name>WORK_DIR</name>
+        <default_value>D:/your-path/hw1/task3_data_integration/output/spoon_fixture_v6</default_value>
+        <description>Dedicated immutable-manifest and output directory</description>
+      </parameter>
+      <parameter>
+        <name>MODE</name>
+        <default_value>fixture</default_value>
+        <description>fixture: synthetic local data; postgres: real crawl input -&gt; new stage3 schema</description>
+      </parameter>
+      <parameter>
+        <name>PYTHON_EXE</name>
+        <default_value>D:/your-path/hw1/task2_page_collection/scrapy/.venv/Scripts/python.exe</default_value>
+        <description>Existing project Python</description>
+      </parameter>
+      <parameter>
+        <name>TASK_ROOT</name>
+        <default_value>D:/your-path/hw1/task3_data_integration</default_value>
+        <description>task3_data_integration absolute path</description>
+      </parameter>
+      <parameter>
+        <name>WORKERS</name>
+        <default_value>8</default_value>
+        <description>Parallel HTML readers within one 100-product batch</description>
+      </parameter>
+      <parameter>
+        <name>MAX_BATCHES</name>
+        <default_value>1</default_value>
+        <description>1 for debugging; 0 for all remaining batches</description>
+      </parameter>
+      <parameter>
+        <name>INPUT_LIMIT</name>
+        <default_value>100</default_value>
+        <description>New postgres manifest only: first N products in order, 0 = all</description>
+      </parameter>
+    </parameters>
+  </info>
+  <order>
+    <hop>
+      <from>Read pending batch numbers</from>
+      <to>Copy batch numbers to result</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Read pending batch numbers</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>150</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <filename>${WORK_DIR}/batch_plan.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>65536</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <fields>
+      <field>
+        <name>batch_no</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Copy batch numbers to result</name>
+    <type>RowsToResult</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>430</xloc>
+      <yloc>170</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+</transformation>

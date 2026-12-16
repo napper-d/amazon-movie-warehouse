@@ -1,0 +1,13 @@
+# 产品页面采集
+
+本阶段从评论中的不同ASIN建立产品采集队列，保存URL、请求与处理状态、获取时间、响应哈希和页面位置。服务器采集由collector_docker实现，本机通过按包校验和事务导入维护进度；Scrapy本机实现及数据库公共模块位于scrapy/amazon_pages。
+
+入口为启动入口/启动.cmd，可选择服务器状态、拉取结果、批量导入或Windows采集。环境变量按scrapy/.env.example填写，依赖见requirements文件；部署配置使用deploy下的example模板。
+
+sql按用途命名，先运行create_task2_tables，再执行必要的扩展及load_queue，task2_checks用于核对状态和证据。已有队列及数据不重复初始化。源码包不包含页面正文、数据库、账号、浏览器会话或服务器密钥，采集状态不能以HTTP200代替页面有效性判断。
+
+本机数据库和Windows任务管理配置位于deploy/windows，仍被windows_runtime.py调用。最终服务器Docker部署位于../collector_docker；旧Linux服务部署模板位于包外维护记录，不作为当前部署路线。
+
+采集成功按取得有效商品页判定。正常商品跳转或默认变体切换后，页面主ASIN与请求ASIN不同，仍记为success；redirect_info分别保留请求ASIN、页面ASIN、最终URL及其编号、canonical URL。该记录用于来源追溯，不自动将两个商品合并为同一实体。登录、验证、地区限制、错误页、页面不完整和缺少可信主商品结构的响应仍按对应状态处理。
+
+地区限制的处理状态与队列状态统一为`service_region_unavailable`，属于已确认终态，不参与默认重试。验证码、登录或访问拦截以`restricted_access`记录原因，进入现有`manual_review`队列。已有数据库在采集停止时以单一事务执行`sql/migrate_service_region_status.sql`；迁移会先确认原标签下的页面均为地区限制，仅更名当前队列及约束，保留历史尝试、证据、计数与时间。新库使用最新建表脚本。

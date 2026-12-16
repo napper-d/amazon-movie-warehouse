@@ -1,0 +1,30 @@
+{
+  "workers": 2,
+  "limit": 100,
+  "chunk_size": 100,
+  "global_interval": 10.0,
+  "worker_interval": 0.0,
+  "budget": 7200,
+  "headless": true,
+  "images": true,
+  "download_timeout": 45,
+  "retry_delay": 30,
+  "transient_retries": 1,
+  "long_running": true,
+  "long_running_policy": {
+    "consecutive_failures": 5,
+    "window": 20,
+    "minimum_samples": 10,
+    "network_failure_ratio": 0.5,
+    "review_minimum_samples": 20,
+    "review_ratio": 0.5,
+    "cooldown_seconds": [120, 300, 900]
+  },
+  "defer_unrecognized": true,
+  "defer_identity_mismatch": true,
+  "deferred_limit": 5,
+  "profiles_dir": "output/parallel_profiles",
+  "chrome_binary": "/usr/bin/google-chrome",
+  "chromedriver": "/usr/local/bin/chromedriver",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+}

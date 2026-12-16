@@ -1,0 +1,13 @@
+{
+  "postgres_bin": "D:/your-path/PostgreSQL_HW1/pgsql/bin",
+  "postgres_data": "D:/your-path/PostgreSQL_HW1/data",
+  "postgres_log": "D:/your-path/PostgreSQL_HW1/log",
+  "postgres_port": 5432,
+  "database_task": "HW1-Task2-PostgreSQL",
+  "collector_task": "HW1-Task2-Collector",
+  "capture_config": "scrapy/config/parallel.overnight.json",
+  "env_file": "scrapy/.env",
+  "database_wait_seconds": 90,
+  "database_restart_limit": 2,
+  "database_restart_delay": 30
+}

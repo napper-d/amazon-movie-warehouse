@@ -1,0 +1,17 @@
+{
+    "active_task":  "incremental_20261105",
+    "tasks":  [
+                  {
+                      "id":  "full",
+                      "name":  "Original full enrichment",
+                      "work_dir":  "output/imdb_etl_full",
+                      "source_work":  "output/full_v6"
+                  },
+                  {
+                      "id":  "incremental_20261105",
+                      "name":  "New product pages: 449 records (2026-11-05)",
+                      "work_dir":  "output/imdb_etl_incremental_449_20261105",
+                      "source_work":  "output/incremental_449_20261105"
+                  }
+              ]
+}

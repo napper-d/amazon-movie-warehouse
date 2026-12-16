@@ -1,0 +1,22 @@
+{
+  "source": "current working tree, task2_page_collection/scrapy/amazon_pages/amazon_pages",
+  "original_sha256": {
+    "browser.py": "c1028c52204a86d475290ce2877743ebe0bad442604a397262e4cd1d6da7ab86",
+    "captcha.py": "fceafd2c7c76c127b38c65488151d911dda3f585b7beaf0dccc6c1407f7b71d8",
+    "utils/live_capture.py": "2624a21ad738ca4cb2d673aba02e05e3fc675dc747e81e15944cc725929cf119",
+    "utils/telemetry.py": "5a87eca9203cfa43be12e26ff71480d95652a26b4443e781ac501c74d3c3ed29",
+    "utils/state_io.py": "a89c74d3961ec06831715df813367790db8cd511b9ba2b779c29f29eda35d763",
+    "utils/python_runtime.py": "22327418808f42b5dbdccaf3ec737b4a8a7340a0f9d633d4a8ea29cefb287b11",
+    "utils/detect.py": "deff688ce6d1d03f6a084033ecab7ca6b9b0959406d05414588ae85f004e96a9",
+    "utils/page_conditions.py": "b7e118893827de2f0e375c5169bcf5f06e8c8f11ba968abe5ffb928afef535b2",
+    "utils/prime_video.py": "7e5d194dc470782e1191e6a2b03fbf6a8de99c859d4d2c0a8cd3f535922af821",
+    "utils/identity_mismatch.py": "c42cf9735dcfbd2ca626387a7ff8787ca45cade14378092a63c5db39cb7fe450",
+    "utils/japan_redirect.py": "db7b1037d408b48eb8fb7bb1655b551f4d5bdaa510aab7b1121cb2e176de4461",
+    "utils/snapshot.py": "78011b5b863e9fc5fa17d2faeb92fa3c3c577887ac714c5909f764679f459547"
+  },
+  "adaptations": [
+    "file receipts replace PostgreSQL writes",
+    "no navigation gate, artificial delay, manual UI or async DB commit",
+    "identity classifier only"
+  ]
+}

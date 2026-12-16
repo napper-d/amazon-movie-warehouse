@@ -1,0 +1,15 @@
+*
+!Dockerfile
+!requirements.txt
+!collector/
+!collector/**
+!config/
+!config/**
+!tests/
+!tests/**
+!core_provenance.json
+!tools/
+!tools/receive_bundle.py
+**/__pycache__
+**/*.pyc
+**/.env*

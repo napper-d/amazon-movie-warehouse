@@ -1,0 +1,256 @@
+import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.zip.GZIPInputStream;
+
+// Paste this entire file into the "User Defined Java Class" code area.
+// Do not add a public class wrapper.
+
+private static final Set<String> FIELD_PREFIXES = new HashSet<String>(Arrays.asList(
+    "product/productId:",
+    "review/userId:",
+    "review/profileName:",
+    "review/helpfulness:",
+    "review/score:",
+    "review/time:",
+    "review/summary:",
+    "review/text:"
+));
+
+private boolean finished = false;
+private long recordNo = 0L;
+
+public boolean processRow(StepMetaInterface smi, StepDataInterface sdi) throws KettleException {
+    Object[] inputRow = getRow();
+
+    if (inputRow == null) {
+        setOutputDone();
+        return false;
+    }
+
+    if (finished) {
+        setOutputDone();
+        return false;
+    }
+    finished = true;
+
+    String filePath = getVariable(
+        "RAW_FILE",
+        "D:\\000folder\\000lessons\\数据存储与管理\\hw1\\movies.txt.gz"
+    );
+    long maxRecords = parseLong(getVariable("MAX_RECORDS", "0"), 0L);
+
+    BufferedReader reader = null;
+    boolean maxReached = false;
+
+    try {
+        reader = new BufferedReader(
+            new InputStreamReader(
+                new GZIPInputStream(new FileInputStream(filePath)),
+                "ISO-8859-1"
+            ),
+            1024 * 1024
+        );
+
+        Map<String, StringBuilder> record = new LinkedHashMap<String, StringBuilder>();
+        String currentKey = null;
+        String line;
+        boolean pendingBlank = false;
+
+        while ((line = reader.readLine()) != null) {
+            if (line.length() == 0) {
+                pendingBlank = true;
+                continue;
+            }
+
+            if (line.startsWith("product/productId:")) {
+                if (record.containsKey("product/productId")) {
+                    emitRecord(record);
+
+                    if (maxRecords > 0 && recordNo >= maxRecords) {
+                        maxReached = true;
+                        break;
+                    }
+
+                    record = new LinkedHashMap<String, StringBuilder>();
+                }
+
+                currentKey = addField(record, "product/productId:", line);
+                pendingBlank = false;
+                continue;
+            }
+
+            String matchedPrefix = matchKnownPrefix(line);
+            if (matchedPrefix != null) {
+                if (pendingBlank && currentKey != null) {
+                    StringBuilder previousValue = (StringBuilder) record.get(currentKey);
+                    previousValue.append('\n');
+                }
+
+                currentKey = addField(record, matchedPrefix, line);
+                pendingBlank = false;
+                continue;
+            }
+
+            if (currentKey != null) {
+                StringBuilder value = (StringBuilder) record.get(currentKey);
+
+                if (pendingBlank) {
+                    value.append('\n');
+                }
+
+                value.append('\n');
+                value.append(line);
+            }
+
+            pendingBlank = false;
+        }
+
+        if (!maxReached && !record.isEmpty() && (maxRecords <= 0 || recordNo < maxRecords)) {
+            emitRecord(record);
+        }
+    } catch (Exception e) {
+        throw new KettleException("Failed to parse gzip file: " + filePath, e);
+    } finally {
+        closeQuietly(reader);
+    }
+
+    setOutputDone();
+    return false;
+}
+
+private void closeQuietly(BufferedReader reader) {
+    if (reader == null) {
+        return;
+    }
+
+    try {
+        reader.close();
+    } catch (Exception closeException) {
+        // Closing the input stream must not hide the parsing result.
+    }
+}
+
+private String matchKnownPrefix(String line) {
+    for (String prefix : FIELD_PREFIXES) {
+        if (line.startsWith(prefix)) {
+            return prefix;
+        }
+    }
+    return null;
+}
+
+private String addField(Map<String, StringBuilder> record, String prefix, String line) {
+    String key = prefix.substring(0, prefix.length() - 1);
+    String value = line.substring(prefix.length());
+
+    if (value.startsWith(" ")) {
+        value = value.substring(1);
+    }
+
+    record.put(key, new StringBuilder(value));
+    return key;
+}
+
+private void emitRecord(Map<String, StringBuilder> record) throws KettleException {
+    recordNo++;
+
+    String productId = value(record, "product/productId");
+    String reviewerId = value(record, "review/userId");
+    String recordStatus = "VALID";
+    StringBuilder errors = new StringBuilder();
+
+    if (productId == null || productId.length() == 0) {
+        recordStatus = "QUARANTINE";
+        errors.append("missing product/productId; ");
+    }
+
+    if (reviewerId == null || reviewerId.length() == 0) {
+        recordStatus = "QUARANTINE";
+        errors.append("missing review/userId; ");
+    }
+
+    String helpfulness = value(record, "review/helpfulness");
+    Long helpfulnessNumerator = null;
+    Long helpfulnessDenominator = null;
+
+    if (helpfulness != null) {
+        String[] parts = helpfulness.split("/", -1);
+        if (parts.length == 2) {
+            helpfulnessNumerator = parseInt(parts[0]);
+            helpfulnessDenominator = parseInt(parts[1]);
+        }
+    }
+
+    Object[] out = new Object[data.outputRowMeta.size()];
+
+    set(out, "source_row_num", recordNo);
+    set(out, "product_id", productId);
+    set(out, "reviewer_id", reviewerId);
+    set(out, "profile_name", value(record, "review/profileName"));
+    set(out, "helpfulness_raw", helpfulness);
+    set(out, "helpfulness_numerator", helpfulnessNumerator);
+    set(out, "helpfulness_denominator", helpfulnessDenominator);
+    set(out, "review_score", parseDouble(value(record, "review/score")));
+    set(out, "review_time_epoch", parseLongObject(value(record, "review/time")));
+    set(out, "review_summary", value(record, "review/summary"));
+    set(out, "review_text", value(record, "review/text"));
+    set(out, "record_status", recordStatus);
+    set(out, "error_message", errors.length() == 0 ? null : errors.toString().trim());
+
+    putRow(data.outputRowMeta, out);
+}
+
+private String value(Map<String, StringBuilder> record, String key) {
+    StringBuilder value = (StringBuilder) record.get(key);
+    return value == null ? null : value.toString();
+}
+
+private void set(Object[] row, String fieldName, Object value) throws KettleException {
+    get(Fields.Out, fieldName).setValue(row, value);
+}
+
+private Long parseInt(String value) {
+    try {
+        return value == null || value.length() == 0
+            ? null
+            : Long.valueOf(value.trim());
+    } catch (NumberFormatException e) {
+        return null;
+    }
+}
+
+private Long parseLongObject(String value) {
+    try {
+        return value == null || value.length() == 0
+            ? null
+            : Long.valueOf(value.trim());
+    } catch (NumberFormatException e) {
+        return null;
+    }
+}
+
+private Double parseDouble(String value) {
+    try {
+        return value == null || value.length() == 0
+            ? null
+            : Double.valueOf(value.trim());
+    } catch (NumberFormatException e) {
+        return null;
+    }
+}
+
+private long parseLong(String value, long defaultValue) {
+    try {
+        return value == null || value.length() == 0
+            ? defaultValue
+            : Long.parseLong(value.trim());
+    } catch (NumberFormatException e) {
+        return defaultValue;
+    }
+}

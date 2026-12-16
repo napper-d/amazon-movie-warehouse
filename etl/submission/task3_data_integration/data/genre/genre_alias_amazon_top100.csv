@@ -1,0 +1,101 @@
+﻿rank,raw_value,count,normalized_value,disposition,genre_codes,non_genre_type,mapping_type,note
+1,Drama,8820,drama,genre,DRAMA,,exact,
+2,Action & Adventure,8348,action & adventure,genre,ACTION;ADVENTURE,,split,按 & 拆分
+3,Comedy,8281,comedy,genre,COMEDY,,exact,
+4,Kids & Family,6585,kids & family,genre,FAMILY,,split,儿童/家庭类目归入 Family
+5,Mystery & Thrillers,4033,mystery & thrillers,genre,MYSTERY;THRILLER,,split,按 & 拆分
+6,Romance,3961,romance,genre,ROMANCE,,exact,
+7,Horror,3527,horror,genre,HORROR,,exact,
+8,Music Videos & Concerts,3216,music videos & concerts,genre,MUSIC,,split,
+9,Anime & Manga,2521,anime & manga,genre,ANIMATION,,split,动画大类，不单设 Anime
+10,Exercise & Fitness,2383,exercise & fitness,non_genre,,special_interest,non_genre,健身教学，不是电影类型
+11,Documentary,2290,documentary,genre,DOCUMENTARY,,exact,
+12,Military & War,2263,military & war,genre,WAR,,split,
+13,Special Interests,1687,special interests,non_genre,,special_interest,non_genre,专题/兴趣类目
+14,Science Fiction,1501,science fiction,genre,SCI_FI,,exact,
+15,Westerns,1317,westerns,genre,WESTERN,,exact,
+16,Music Video & Concerts,1287,music video & concerts,genre,MUSIC,,split,
+17,Animation,1283,animation,genre,ANIMATION,,exact,
+18,Sports,1186,sports,genre,SPORT,,exact,
+19,Blu-ray Movie,1072,blu-ray movie,non_genre,,format,non_genre,载体，不是类型
+20,DVD Movie,1070,dvd movie,non_genre,,format,non_genre,载体，不是类型
+21,Mystery & Suspense,1027,mystery & suspense,genre,MYSTERY;THRILLER,,split,按 & 拆分
+22,Action,969,action,genre,ACTION,,exact,
+23,Performing Arts,944,performing arts,genre,MUSIC,,exact,表演艺术，暂归 Music，待确认
+24,Musicals,940,musicals,genre,MUSICAL,,exact,
+25,Television,837,television,non_genre,,content_type,non_genre,内容形态 TV
+26,Science Fiction & Fantasy,757,science fiction & fantasy,genre,SCI_FI;FANTASY,,split,按 & 拆分
+27,Fantasy,715,fantasy,genre,FANTASY,,exact,
+28,Rock,713,rock,genre,MUSIC,,exact,音乐子类归入 Music
+29,Feature,607,feature,non_genre,,content_type,non_genre,内容形态
+30,Foreign,553,foreign,non_genre,,origin,non_genre,产地标签
+31,Thriller,531,thriller,genre,THRILLER,,exact,
+32,Mystery & Suspense/Thrillers,508,mystery & suspense/thrillers,genre,MYSTERY;THRILLER,,split,按 & 与 / 拆分
+33,TV,432,tv,non_genre,,content_type,non_genre,内容形态 TV
+34,Comedy/Television,432,comedy/television,genre+non_genre,COMEDY,content_type,split,喜剧 + TV 形态
+35,Classic,415,classic,non_genre,,era,non_genre,年代标签
+36,Action & Adventure/Thrillers,388,action & adventure/thrillers,genre,ACTION;ADVENTURE;THRILLER,,split,按 & 与 / 拆分
+37,Sci-Fi,364,sci-fi,genre,SCI_FI,,exact,Science Fiction 同义
+38,Drama/Love & Romance,358,drama/love & romance,genre,DRAMA;ROMANCE,,split,按 / 与 & 拆分
+39,Animated,316,animated,genre,ANIMATION,,exact,Animation 同义
+40,Family,288,family,genre,FAMILY,,exact,
+41,Adventure,278,adventure,genre,ADVENTURE,,exact,
+42,Anime,258,anime,genre,ANIMATION,,exact,动画大类
+43,exercise_&_fitness_-_dance_fitness,251,exercise & fitness - dance fitness,non_genre,,special_interest,non_genre,健身教学
+44,Gay & Lesbian Video,234,gay & lesbian video,non_genre,,audience,non_genre,受众/题材标签，不是类型
+45,Children's,224,children's,genre,FAMILY,,exact,
+46,Crime,221,crime,genre,CRIME,,exact,
+47,Performance,212,performance,genre,MUSIC,,exact,演出实况，暂归 Music，待确认
+48,Art House & International,211,art house & international,non_genre,,origin,non_genre,艺术院线/产地标签
+49,Classical,207,classical,genre,MUSIC,,exact,音乐子类
+50,Classical / Symphonies,202,classical / symphonies,genre,MUSIC,,split,音乐子类
+51,rock-music,194,rock-music,genre,MUSIC,,exact,音乐子类
+52,Classics,192,classics,non_genre,,era,non_genre,年代标签
+53,Children,188,children,genre,FAMILY,,exact,
+54,Action/Adventure,188,action/adventure,genre,ACTION;ADVENTURE,,split,按 / 拆分
+55,Mystery & Suspense/Crime,183,mystery & suspense/crime,genre,MYSTERY;THRILLER;CRIME,,split,按 & 与 / 拆分
+56,Science Fiction & Fantasy See more,178,science fiction & fantasy,genre,SCI_FI;FANTASY,,split,按 & 拆分
+57,exercise_&_fitness_-_yoga,174,exercise & fitness - yoga,non_genre,,special_interest,non_genre,健身教学
+58,Television/Crime,171,television/crime,genre+non_genre,CRIME,content_type,split,犯罪 + TV 形态
+59,International,167,international,non_genre,,origin,non_genre,产地标签
+60,Musicals & Performing Arts/Musicals,162,musicals & performing arts/musicals,genre,MUSICAL,,split,
+61,Western,161,western,genre,WESTERN,,exact,
+62,Comedy/Romantic Comedies,159,comedy/romantic comedies,genre,COMEDY;ROMANCE,,split,按 / 拆分
+63,Suspense,155,suspense,genre,THRILLER,,exact,
+64,Mystery,150,mystery,genre,MYSTERY,,exact,
+65,Musicals & Performing Arts,149,musicals & performing arts,genre,MUSICAL,,split,
+66,kids & family,145,kids & family,genre,FAMILY,,split,儿童/家庭类目归入 Family
+67,Classical / Opera & Vocal,141,classical / opera & vocal,genre,MUSIC,,split,音乐子类
+68,Drama/Television,138,drama/television,genre+non_genre,DRAMA,content_type,split,剧情 + TV 形态
+69,Cult Movies,137,cult movies,non_genre,,era,non_genre,营销/年代标签
+70,Gay & Lesbian,120,gay & lesbian,non_genre,,audience,non_genre,受众/题材标签
+71,Christian,114,christian,non_genre,,audience,non_genre,宗教/受众标签
+72,Documentary/Biography,114,documentary/biography,genre,DOCUMENTARY;BIOGRAPHY,,split,按 / 拆分
+73,Romantic Comedy,112,romantic comedy,genre,ROMANCE;COMEDY,,exact,同义复合
+74,Fitness & Exercise,110,fitness & exercise,non_genre,,special_interest,non_genre,健身教学
+75,Bollywood,108,bollywood,non_genre,,origin,non_genre,产业/产地标签，不单设类型
+76,Musicals & Performing Arts/Musicals/General,107,musicals & performing arts/musicals/general,genre,MUSICAL,,split,
+77,Children's Music,105,children's music,genre,FAMILY;MUSIC,,exact,儿童 + 音乐
+78,Musicals & Performing Arts/Classical,103,musicals & performing arts/classical,genre,MUSIC,,split,音乐子类
+79,exercise_&_fitness_-_pilates,98,exercise & fitness - pilates,non_genre,,special_interest,non_genre,健身教学
+80,Special Interest,96,special interest,non_genre,,special_interest,non_genre,专题/兴趣类目
+81,,95,,unmapped,,,unmapped,空值
+82,Action & Adventure/Television,95,action & adventure/television,genre+non_genre,ACTION;ADVENTURE,content_type,split,动作冒险 + TV 形态
+83,Pop,92,pop,genre,MUSIC,,exact,音乐子类
+84,Latin Music / Latin Pop,90,latin music / latin pop,genre,MUSIC,,split,音乐子类
+85,exercise & fitness - barre method,88,exercise & fitness - barre method,non_genre,,special_interest,non_genre,健身教学
+86,ACTION,86,action,genre,ACTION,,exact,
+87,LIVE,85,live,non_genre,,format,non_genre,演出形态标签
+88,Country,84,country,genre,MUSIC,,exact,音乐子类
+89,Comedy/Stand-Up,83,comedy/stand-up,genre,COMEDY,,split,
+90,Jazz,83,jazz,genre,MUSIC,,exact,音乐子类
+91,Fitness,82,fitness,non_genre,,special_interest,non_genre,健身教学
+92,War,82,war,genre,WAR,,exact,
+93,Musical,80,musical,genre,MUSICAL,,exact,
+94,Classics/Silent Films,80,classics/silent films,non_genre,,era,non_genre,年代/风格标签
+95,Television/Reality Shows,79,television/reality shows,genre+non_genre,REALITY_TV,content_type,split,真人秀 + TV 形态
+96,Educational,79,educational,non_genre,,special_interest,non_genre,教育类目
+97,Rap & Hip-Hop,78,rap & hip-hop,genre,MUSIC,,split,音乐子类
+98,Comedy/Classic Comedies,75,comedy/classic comedies,genre,COMEDY,,split,
+99,Action & Adventure/Martial Arts,73,action & adventure/martial arts,genre,ACTION;ADVENTURE,,split,武术归入 Action
+100,classical-music,72,classical-music,genre,MUSIC,,exact,音乐子类

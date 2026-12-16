@@ -1,0 +1,41 @@
+{
+  "workers": 4,
+  "limit": 10000,
+  "chunk_size": 50,
+  "global_interval": 1.0,
+  "worker_interval": 0.0,
+  "budget": 21600,
+  "headless": false,
+  "images": true,
+  "download_timeout": 45,
+  "retry_delay": 30,
+  "transient_retries": 0,
+  "long_running": true,
+  "source_health_enabled": false,
+  "long_running_policy": {
+    "consecutive_failures": 5,
+    "window": 20,
+    "minimum_samples": 10,
+    "network_failure_ratio": 0.5,
+    "review_minimum_samples": 20,
+    "review_ratio": 0.5,
+    "cooldown_seconds": [
+      120,
+      300,
+      900
+    ]
+  },
+  "robots_transient_retries": 1,
+  "defer_unrecognized": true,
+  "deferred_limit": 5,
+  "defer_japan_redirect": true,
+  "defer_identity_mismatch": true,
+  "identity_mismatch_limit": 5,
+  "profiles_dir": "output/parallel_profiles",
+  "observation_seconds": 0,
+  "manual_wait_seconds": 300,
+  "continue_automatic_click": false,
+  "min_free_gb": 10.0,
+  "amazoncaptcha": false,
+  "amazoncaptcha_max_operations_per_worker": 50
+}

@@ -1,0 +1,8 @@
+# 本地参数覆盖 settings.py 的同名大写配置项（缩进去掉注释符号即可生效）。
+#本文件不得提交真实凭据；数据库连接一律放 .env。
+# DOWNLOAD_DELAY: 1.0
+# CONCURRENT_REQUESTS: 1
+# HW1_BASE_URL: "https://www.amazon.com"
+# HW1_BATCH_SIZE: 500
+# HW1_MAX_ATTEMPTS: 5
+# HW1_FETCH_STALE_MINUTES: 120

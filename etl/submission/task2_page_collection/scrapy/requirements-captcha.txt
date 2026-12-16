@@ -1,0 +1,2 @@
+# Optional Windows Selenium image-CAPTCHA support; upstream dependency bounds apply.
+amazoncaptcha==0.5.11

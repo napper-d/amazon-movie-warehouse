@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recordlinkage 合并演示</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#202b35;background:#f6f5f0;font-size:15px}*{box-sizing:border-box}body{margin:0}main{max-width:1380px;margin:auto;padding:36px 32px}h1{font-size:30px;letter-spacing:-1px;margin:8px 0 12px}h2{font-size:18px}.eyebrow{font-size:12px;letter-spacing:2px;color:#42695e}.intro{max-width:950px;line-height:1.8;color:#56616a}.metrics{display:flex;gap:36px;flex-wrap:wrap;padding:24px 0;border-top:1px solid #d8ddd6;border-bottom:1px solid #d8ddd6;margin:24px 0}.metric b{display:block;font-size:25px;color:#184f42}.metric span{display:block;font-size:13px;color:#627068;margin-top:5px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0}button,select,input{font:inherit;padding:9px 12px;border:1px solid #bfcac3;border-radius:5px;background:white;color:inherit}button{cursor:pointer}button[aria-pressed=true]{background:#184f42;color:white;border-color:#184f42}input{flex:1;min-width:180px}.layout{display:grid;grid-template-columns:minmax(450px,1.1fr) minmax(350px,1fr);gap:24px}.list{background:white;border:1px solid #dce1db;border-radius:7px;overflow:hidden}.pair{display:block;border:0;border-bottom:1px solid #edf0eb;border-radius:0;width:100%;text-align:left;padding:15px 18px;line-height:1.6;background:white}.pair:hover{background:#f0f5ef}.pair.selected{background:#e8f1eb;box-shadow:inset 3px 0 #2a7359}.pair strong{display:block;white-space:normal}.meta{font-size:12px;color:#6a766f}.tag{font-size:12px;font-weight:600;color:#2c7151}.tag.review{color:#8c640b}.tag.do_not_merge{color:#a33b37}.detail{background:white;border:1px solid #dce1db;border-radius:7px;padding:24px;align-self:start;position:sticky;top:18px}.sideby{display:grid;grid-template-columns:1fr 1fr;gap:18px}.side{min-width:0}.side h3{font-size:15px;line-height:1.6;word-break:break-word}.side p{font-size:13px;line-height:1.8;color:#5d6862;word-break:break-word}.feature{display:grid;grid-template-columns:130px 1fr 54px;gap:10px;align-items:center;margin:12px 0;font-size:13px}.track{height:6px;background:#edf1eb;border-radius:4px;overflow:hidden}.bar{height:100%;background:#44876b}.reason{padding-top:18px;margin-top:18px;border-top:1px solid #e1e6de;font-size:14px;line-height:1.8}.foot{margin:22px 0;color:#69736c;font-size:13px;line-height:1.8}.pagination{display:flex;justify-content:space-between;align-items:center;margin:14px 0;font-size:13px}.empty{padding:30px;color:#68726c}a{color:#1e6a53}.statusline{color:#627068;font-size:13px}.flow{font-size:13px;color:#42695e;margin-top:18px}@media(max-width:900px){main{padding:22px 16px}.layout{grid-template-columns:1fr}.detail{position:static}.metrics{gap:20px}.feature{grid-template-columns:110px 1fr 46px}}
+</style></head><body><main>
+<div class="eyebrow">RECORDLINKAGE · LOCAL DEMO</div>
+<h1>从“名字相似”到“多字段证据”</h1>
+<p class="intro"><strong>历史演示：本页只使用了原始 Amazon 字段，未接入 IMDb 补充值。后续合并以当前冻结补全全部完成为前提，本页不再作为合并工作入口。</strong></p>
+<p class="intro">固定 1,000 条真实产品，另列 8 条已提交的关联商品作为边界案例。使用 recordlinkage 生成候选并比较标题、导演、演员、片长和姓名上下文。所有结果均为演示建议，尚无独立人工评价；未写入正式合并结果。</p>
+<div class="flow">原始字段 → 候选索引 → 多字段比较 → 简单演示判定 → 簇一致性检查</div>
+<div id="metrics" class="metrics"></div>
+<div class="toolbar"><button id="movies" aria-pressed="true">电影</button><button id="people" aria-pressed="false">人物</button>
+<select id="cohort" aria-label="样本范围"><option value="all">全部候选</option><option value="primary">只看原始千条</option><option value="supplement">涉及补充案例</option></select>
+<select id="decision" aria-label="判定"><option value="all">全部判定</option><option value="suggest_merge">建议合并</option><option value="review">待复核</option><option value="do_not_merge">当前不建议合并</option></select>
+<input id="search" type="search" placeholder="搜索片名、人名或 ASIN" aria-label="搜索候选"></div>
+<div id="status" class="statusline" aria-live="polite"></div>
+<div class="layout"><section><div id="list" class="list"></div><div class="pagination"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></section><section id="detail" class="detail" aria-live="polite"></section></div>
+<p class="foot">“建议合并”来自本 demo 的未校准阈值，并非 recordlinkage 自带的身份结论。空白字段表示缺少证据。人物的跨商品建议依赖电影建议，仍待核实。补充案例经定向筛选，不用于估计全量准确率。源码及比较表保存在本目录对应文件中。</p>
+<p class="foot"><a href="movie_comparisons.csv">电影完整比较表</a> · <a href="person_comparisons.csv">人物比较表</a> · <a href="summary.json">计时与统计</a> · <a href="运行结果.md">运行说明</a></p>
+</main>
+<script id="data" type="application/json">__DEMO_DATA__</script>
+<script>
+'use strict';
+const demo=JSON.parse(document.getElementById('data').textContent);
+let mode='movies',page=0,selected=null,filtered=[];
+const $=id=>document.getElementById(id), labels={suggest_merge:'建议合并',review:'待复核',do_not_merge:'当前不建议合并'};
+const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=x=>x===null||x===undefined?'缺失':Number(x).toFixed(3);
+function metric(n,label){return `<div class="metric"><b>${esc(n)}</b><span>${esc(label)}</span></div>`}
+function render(){
+ const data=demo[mode],scope=$('cohort').value,state=$('decision').value,q=$('search').value.trim().toLocaleLowerCase();
+ filtered=data.filter(r=>(scope==='all'||r.cohort===scope)&&(state==='all'||r.decision===state)&&(!q||JSON.stringify(r).toLocaleLowerCase().includes(q)));
+ const stats=mode==='movies'?demo.summary.movies:demo.summary.persons;
+ const suggestions=data.filter(r=>r.decision==='suggest_merge').length;
+ $('metrics').innerHTML=metric(stats.candidate_pairs.toLocaleString(),'索引候选对')+metric(suggestions,'建议配对（含补充案例）')+metric(stats.comparison_seconds.toFixed(3)+' s','多字段比较耗时')+metric('0','正式写入合并数');
+ $('status').textContent=`当前显示 ${filtered.length} 对 · 真实千条与补充案例可分别筛选 · recordlinkage ${demo.summary.libraries.recordlinkage}`;
+ page=Math.min(page,Math.max(0,Math.ceil(filtered.length/12)-1));
+ const visible=filtered.slice(page*12,page*12+12);
+ $('list').innerHTML=visible.length?visible.map((r,i)=>`<button class="pair" data-index="${page*12+i}"><span class="tag ${r.decision}">${labels[r.decision]}</span><strong>${esc(r.left_title)} ↔ ${esc(r.right_title)}</strong><span class="meta">${r.cohort==='primary'?'原始千条':'涉及补充案例'} · ${esc(mode==='movies'?r.left_id+' / '+r.right_id:r.left_asin+' / '+r.right_asin)}</span></button>`).join(''):'<div class="empty">当前筛选下没有候选。</div>';
+ document.querySelectorAll('.pair').forEach(el=>el.addEventListener('click',()=>{selected=filtered[Number(el.dataset.index)];detail();document.querySelectorAll('.pair').forEach(x=>x.classList.toggle('selected',x===el))}));
+ $('page').textContent=`${filtered.length?page+1:0} / ${Math.max(1,Math.ceil(filtered.length/12))}`;
+ $('prev').disabled=page===0;$('next').disabled=(page+1)*12>=filtered.length;
+ selected=visible[0]||null;detail();if(visible.length)$('list').firstElementChild.classList.add('selected');
+}
+function feature(label,value,max=1){const width=value==null?0:Math.max(0,Math.min(100,100*value/max));return `<div class="feature"><span>${esc(label)}</span><div class="track"><div class="bar" style="width:${width}%"></div></div><span>${max===1?val(value):value??'缺失'}</span></div>`}
+function detail(){
+ const r=selected;if(!r){$('detail').innerHTML='<h2>候选详情</h2><p>调整筛选条件查看比较结果。</p>';return}
+ function side(prefix){if(mode==='movies')return `<div class="side"><h3>${esc(r[prefix+'_title'])}</h3><p>ASIN：${esc(r[prefix+'_id'])}<br>导演：${esc(r[prefix+'_directors'].join('、')||'缺失')}<br>演员：${esc(r[prefix+'_actors'].join('、')||'缺失')}<br>片长：${esc(r[prefix+'_runtime']??'缺失')}<br>作品年份：${esc(r[prefix+'_year']??'缺失')}<br>证据 ID：${esc(r[prefix+'_evidence'])}</p></div>`;
+ return `<div class="side"><h3>${esc(r[prefix+'_title'])}</h3><p>商品：${esc(r[prefix+'_asin'])}<br>作品：${esc(r[prefix+'_work'])}<br>来源角色：${esc(r[prefix+'_role'])}<br>证据 ID：${esc(r[prefix+'_evidence'])}</p></div>`}
+ const features=mode==='movies'?feature('标题 Jaro-Winkler',r.title_jaro)+feature('标题编辑相似度',r.title_edit)+feature('共同导演数',r.director_shared,3)+feature('共同演员数',r.actor_shared,5)+feature('片长接近程度',r.runtime_similarity)+feature('作品年份接近',r.year_similarity):feature('姓名相似度',r.name_jaro)+feature('名字相似度',r.given_similarity)+feature('姓氏相同',r.family_equal)+feature('来源角色相同',r.role_equal)+feature('同一建议作品',r.same_proposed_work);
+ $('detail').innerHTML=`<span class="tag ${r.decision}">${labels[r.decision]}</span><div class="sideby">${side('left')}${side('right')}</div>${features}<div class="reason">${esc(r.reason)}</div>`;
+}
+for(const id of ['movies','people'])$(id).addEventListener('click',()=>{mode=id;page=0;for(const x of ['movies','people'])$(x).setAttribute('aria-pressed',String(x===mode));render()});
+for(const id of ['cohort','decision'])$(id).addEventListener('change',()=>{page=0;render()});
+$('search').addEventListener('input',()=>{page=0;render()});
+$('prev').addEventListener('click',()=>{page--;render()});$('next').addEventListener('click',()=>{page++;render()});
+render();
+</script></body></html>
