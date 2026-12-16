@@ -93,7 +93,7 @@ RANGE_CHECKS = [
         "range_entity_person_role",
         "entity_person",
         "role",
-        "role NOT IN ('director', 'actor', 'writer', 'producer', 'composer', 'other')",
+        "role NOT IN ('director', 'actor')",
     ),
 ]
 
@@ -307,6 +307,9 @@ def main() -> int:
     report = {
         "engine": "distributed",
         "engine_version": f"Spark {os.environ.get('SPARK_VERSION', '3.5.10')}",
+        "dataset_scope": (
+            "sample" if "sample" in hadoop_env.warehouse_dir().name.lower() else "full"
+        ),
         "dataset_version": manifest.get("dataset_version"),
         "loaded_at": datetime.now(timezone.utc).astimezone().isoformat(),
         "tables": tables,

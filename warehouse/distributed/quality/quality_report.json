@@ -1,8 +1,9 @@
 {
   "engine": "distributed",
   "engine_version": "Spark 3.5.10",
+  "dataset_scope": "full",
   "dataset_version": "20261202",
-  "loaded_at": "2026-12-12T16:44:01.342776+08:00",
+  "loaded_at": "2026-12-16T14:26:07.396531+08:00",
   "tables": {
     "genre_dim": {
       "rows": 27,
@@ -147,6 +148,16 @@
       "status": "pass"
     },
     {
+      "id": "PK_review",
+      "type": "uniqueness",
+      "table": "review",
+      "columns": [
+        "review_id"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
       "id": "PK_entity",
       "type": "uniqueness",
       "table": "entity",
@@ -197,6 +208,38 @@
       "columns": [
         "person_id"
       ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_person_alias",
+      "type": "uniqueness",
+      "table": "person_alias",
+      "columns": [
+        "person_id",
+        "raw_name"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "PK_entity_person",
+      "type": "uniqueness",
+      "table": "entity_person",
+      "columns": [
+        "entity_id",
+        "person_id",
+        "role"
+      ],
+      "failed_rows": 0,
+      "status": "pass"
+    },
+    {
+      "id": "FK_review_asin",
+      "type": "referential_integrity",
+      "table": "review",
+      "column": "asin",
+      "references": "product.asin",
       "failed_rows": 0,
       "status": "pass"
     },
@@ -377,8 +420,8 @@
     }
   ],
   "summary": {
-    "total": 31,
-    "passed": 31,
+    "total": 35,
+    "passed": 35,
     "failed": 0,
     "informational": 6
   }
