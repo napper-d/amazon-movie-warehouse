@@ -57,8 +57,22 @@ movies.txt.gz + 商品页面快照 + IMDb 冻结表
 
 ## 已知问题
 
-1. **两处 `.ktr` 仍含原工作区绝对路径**：`task1_review_extract/transformation/t1_parse_reviews_resumable.ktr:664` 与 `t1_parse_reviews_sample.ktr:635` 写的是 `D:\000folder\...\hw1\movies.txt.gz`，运行前须改成实际路径。
-2. **PDI 安装路径**统一写为 `D:\download\pdi-ce-11.0.0.0-SNAPSHOT\data-integration`，需按本机安装位置修改。
-3. **两处个人目录**：`collector_docker/SSH_AND_PULL.md` 与 `task1_review_extract/PostgreSQL_配置说明.md` 含 `C:\Users\duby0\...` 示例，仅作示意。
-4. **`submission/` 保持打包原样**，`MANIFEST.json` 的哈希对应这一版；直接修改文件后哈希不再匹配，属预期。
-5. **数据与产物不在本目录**：交付包、页面快照、`output/*.sqlite`、`samples/` 均不随仓库分发。Task3 菜单第 7、8 项演示需要 `samples/`，缺该目录时跳过。
+1. **PDI 安装路径**统一写为 `D:\download\pdi-ce-11.0.0.0-SNAPSHOT\data-integration`，需按本机安装位置修改。
+2. **数据与产物不在本目录**：交付包、页面快照、`output/*.sqlite`、`samples/` 均不随仓库分发。Task3 菜单第 7、8 项演示需要 `samples/`，缺该目录时跳过。
+3. **`MANIFEST.json` 对应入库后的版本**：打包后有 7 个文件被修正（见下），哈希已同步，可直接用于校验。
+
+## 入库后的修正（2026-12-16）
+
+打包时替换了大部分本机路径，但漏了 7 处；入库时一并修正，`MANIFEST.json` 已重算。
+
+| 文件 | 修正内容 |
+| --- | --- |
+| `task1_review_extract/transformation/t1_parse_reviews_resumable.ktr` | 默认 `RAW_FILE` 路径 → `D:/your-path/hw1/movies.txt.gz` |
+| `task1_review_extract/transformation/t1_parse_reviews_sample.ktr` | 同上 |
+| `task1_review_extract/udjc/ParseAmazonReviews.udjc` | 默认输入路径 → `D:/your-path/hw1/movies.txt.gz` |
+| `task1_review_extract/udjc/ParseAmazonReviewsResume.udjc` | 同上 |
+| `task1_review_extract/Task1_Pentaho_初步操作指引.md` | 示例路径 → `D:/your-path/hw1/movies.txt.gz` |
+| `collector_docker/SSH_AND_PULL.md` | `C:\Users\duby0\...` → `C:\Users\<用户名>\...` |
+| `task1_review_extract/PostgreSQL_配置说明.md` | 同上 |
+
+修改只涉及路径占位，未改动任何逻辑。运行前仍需按本机实际目录覆盖 `RAW_FILE`。

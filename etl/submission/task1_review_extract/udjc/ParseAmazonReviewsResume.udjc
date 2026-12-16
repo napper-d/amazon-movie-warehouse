@@ -45,7 +45,7 @@ public boolean processRow(StepMetaInterface smi, StepDataInterface sdi) throws K
 
     String filePath = getVariable(
         "RAW_FILE",
-        "D:\\000folder\\000lessons\\数据存储与管理\\hw1\\movies.txt.gz"
+        "D:/your-path/hw1/movies.txt.gz"
     );
     long maxRecords = parseLong(getVariable("MAX_RECORDS", "0"), 0L);
 

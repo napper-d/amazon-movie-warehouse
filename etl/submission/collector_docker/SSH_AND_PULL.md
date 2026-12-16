@@ -87,7 +87,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-pull.ps1 -Action
 
 ## 1. 配置公钥认证
 
-本机已有 `C:\Users\duby0\.ssh\id_ed25519` 和对应 `.pub`，可以复用。私钥留在本机；只将公钥加入服务器当前用户的 `~/.ssh/authorized_keys`。
+本机已有 `C:\Users\<用户名>\.ssh\id_ed25519` 和对应 `.pub`，可以复用。私钥留在本机；只将公钥加入服务器当前用户的 `~/.ssh/authorized_keys`。
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup-ssh-key.ps1 -ServerIP 47.111.159.50 -IdentityFile "$env:USERPROFILE\.ssh\id_ed25519"

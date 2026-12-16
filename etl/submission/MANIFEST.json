@@ -196,8 +196,8 @@
   },
   {
     "path": "collector_docker/SSH_AND_PULL.md",
-    "bytes": 31453,
-    "sha256": "c41e37c7e54c4db7e6738ab01b18c8f5c6e38e87558666384097f4e6d19a15f6"
+    "bytes": 31459,
+    "sha256": "7d40b9e2f48e4afb5b4d5cf45002d95f3648a62d37705c594f535a2b8786a59d"
   },
   {
     "path": "collector_docker/start-pull.ps1",
@@ -401,8 +401,8 @@
   },
   {
     "path": "task1_review_extract/PostgreSQL_配置说明.md",
-    "bytes": 2725,
-    "sha256": "f08faf2ea1547654b9a8194005b473bf225fd92f3128270e0c04f27bcc57a6f7"
+    "bytes": 2731,
+    "sha256": "d102a2929f80c88dfb4c1435d3e9a2766d33356afef6fb374e6d4f6179144ece"
   },
   {
     "path": "task1_review_extract/README.md",
@@ -431,8 +431,8 @@
   },
   {
     "path": "task1_review_extract/Task1_Pentaho_初步操作指引.md",
-    "bytes": 13103,
-    "sha256": "fa1ee0ef800279b999850f1698da5a67676037d85a113279ba7b9c32901c99b4"
+    "bytes": 12635,
+    "sha256": "1a6ff7ac425feb714d0a14b15c4a30d1c38adba7ca2736b6d705a31f8c55f01e"
   },
   {
     "path": "task1_review_extract/task1总结.md",
@@ -451,23 +451,23 @@
   },
   {
     "path": "task1_review_extract/transformation/t1_parse_reviews_resumable.ktr",
-    "bytes": 29292,
-    "sha256": "cfbf91a843e18b2b8f578d926094091c91a99e4cd6ec6282f8ffe5f903d275ae"
+    "bytes": 28259,
+    "sha256": "63e1f00b7c18bcbad9437832d69a6ce767a8e491455fa634378b0c7403888ce3"
   },
   {
     "path": "task1_review_extract/transformation/t1_parse_reviews_sample.ktr",
-    "bytes": 26543,
-    "sha256": "6b99ca0510b2a718e026fbf93f049e115cc1ef6afa04235c8a3d5dabf6f8f0e2"
+    "bytes": 26504,
+    "sha256": "ac6159ffe4c56e06dccde0fe3b060caf10a41ee72292e28cdd62bcff682ef418"
   },
   {
     "path": "task1_review_extract/udjc/ParseAmazonReviews.udjc",
-    "bytes": 7556,
-    "sha256": "1f83f2fd23195da8e84afc519d8f5a73f1fdd30691a654cc8739bab04b684e0e"
+    "bytes": 7518,
+    "sha256": "bf28c2133b9f59a08322b7654de7bae598776a207f93de8c4fd3c2e4acbbafa5"
   },
   {
     "path": "task1_review_extract/udjc/ParseAmazonReviewsResume.udjc",
-    "bytes": 8290,
-    "sha256": "4df303f54ca1546bb6a6fc36edf3765f327389d448becc0d55ba9f8904a625da"
+    "bytes": 7990,
+    "sha256": "8365d375410f538b40376f1e44b3cc0b27eff8b9d04e228449156ff25a197beb"
   },
   {
     "path": "task1_review_extract/启动入口/menu.ps1",

@@ -62,7 +62,7 @@ $env:PGPASSWORD = $env:HW1_DB_PASSWORD
 已经预先创建全局连接文件：
 
 ```text
-C:\Users\duby0\.kettle\shared.xml
+C:\Users\<用户名>\.kettle\shared.xml
 ```
 
 重启 Spoon 后，连接列表里应能直接看到 `hw1_postgres`。如果看不到，再按下面步骤手工创建。

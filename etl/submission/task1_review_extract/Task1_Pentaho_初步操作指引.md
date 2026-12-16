@@ -181,7 +181,7 @@ task1_pentaho/udjc/ParseAmazonReviews.udjc
 
 ```java
 String filePath = getVariable("RAW_FILE",
-    "D:\\000folder\\000lessons\\数据存储与管理\\hw1\\movies.txt.gz");
+    "D:/your-path/hw1/movies.txt.gz");
 long maxRecords = parseLong(getVariable("MAX_RECORDS", "1000"), 1000L);
 ```
 
