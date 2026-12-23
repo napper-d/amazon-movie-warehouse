@@ -76,7 +76,7 @@
 | 4.4 查询实现 | B01–B11、B03/B04，分区裁剪如何生效 | 同文 §3 |
 | 4.5 优化实验 | 分区裁剪、广播、分桶、CBO、文件合并；负优化要保留 | 同文 §4、`optimization/` |
 | 4.6 质量与问题 | 35 项通过（6 信息项），`dataset_scope` 已写入 | `quality/` |
-| 4.7 全量结果 | 全量 8 条核心集 runner 结果，或明确写“未落盘” | `bench/results/` |
+| 4.7 全量结果 | 全量 8 条核心集已落盘；注明测法为直读本地 Parquet、未走容器卷 | `warehouse/distributed/optimization/final_benchmark.md` |
 | 4.8 适用边界 | 全量扫描/分区裁剪 vs 交互点查 | 第 6 章、`性能对比.md` |
 
 ### 5.3 核对要求
