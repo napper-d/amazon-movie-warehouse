@@ -16,12 +16,26 @@
 ## DataTrust 对齐环境（当前默认）
 
 本机已验证 DataTrust 的 PostgreSQL：`127.0.0.1:5432` / `movie_dw` / `public`，表名与
-`packs/movie-dw/rules.yaml` 一致。抽样数据装载：
+`packs/movie-dw/rules.yaml` 一致。在仓库根目录的 `.env` 配置 `RELATIONAL_DSN`（库名 `movie_dw`）、`RELATIONAL_SCHEMA=public` 和 `RELATIONAL_SCOPE=full`。已设置的进程环境变量优先。
+
+### 重装后验证
+
+已有全量数据时直接执行以下命令。第一条核对装载记录，第二条查询实时数据，第三条重新生成质量报告。
 
 ```powershell
-$env:RELATIONAL_DSN = "host=127.0.0.1 port=5432 dbname=movie_dw user=datatrust password=datatrust"
-$env:RELATIONAL_SCHEMA = "public"
-.\.venv\Scripts\python.exe warehouse/relational/load/full_tables.py --db data/sample.sqlite --allow-sample --derived
+.\.venv\Scripts\python.exe scripts/validate_counts.py --engine relational
+.\.venv\Scripts\python.exe warehouse/relational/adapter.py --scope full --once --query B14
+.\.venv\Scripts\python.exe warehouse/relational/quality/check_full.py
+```
+
+本次全量 B14 返回 48 行。UI 读取 `RELATIONAL_SCOPE`，直接运行适配器时需显式传入 `--scope full`，省略时使用抽样表。本机当前没有 `relational_sample`，下文抽样闭环需另行准备抽样库。
+
+### 可选的抽样装载
+
+装载会清空目标业务表。以下命令将抽样数据写入独立的 `sample_contract`，保留全量 `public`。验证这套同名表时需设置 `RELATIONAL_SCHEMA=sample_contract` 并使用 `--scope full`，结束后恢复 `public`。
+
+```powershell
+.\.venv\Scripts\python.exe warehouse/relational/load/full_tables.py --schema sample_contract --db data/sample.sqlite --allow-sample --derived
 ```
 
 - `--schema` / `RELATIONAL_SCHEMA`：把 DDL 里的 `relational_full` 渲染成目标 schema；
@@ -81,14 +95,14 @@ B01 使用查询目录中的默认年份范围 1900 至 2030，并按年份统�
 
 ## 阶段 1 全量装载与行数校验
 
-全量业务表位于 `relational_full`。沿用前面已经连通的 `RELATIONAL_DSN`，并在 `.env` 中将 `MOVIE_DATA_DB` 指向完整交付包。若交付包路径另有配置，可为校验和装载命令分别传入 `--db`。
+全量业务表位于 `movie_dw` 的 `public`。如运行过抽样示例，先将 `RELATIONAL_DSN` 切回全量库，确认 `RELATIONAL_SCHEMA=public`，并在 `.env` 中将 `MOVIE_DATA_DB` 指向完整交付包。若交付包路径另有配置，可为校验和装载命令分别传入 `--db`。
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/verify_package.py
-.\.venv\Scripts\python.exe warehouse/relational/load/full_tables.py
+.\.venv\Scripts\python.exe warehouse/relational/load/full_tables.py --derived
 ```
 
-装载器先确认 SQLite 的 10 张业务表行数与 manifest 一致，再按外键依赖顺序分批执行 PostgreSQL `COPY`。这 10 张表保留源列与业务键，类型关系保留 `source`。每次装载会在同一事务中重装 `relational_full` 的这 10 张表。全部 PostgreSQL 实测行数一致后才提交，失败会回滚。
+装载器先确认 SQLite 的 10 张业务表行数与 manifest 一致，再按外键依赖顺序分批执行 PostgreSQL `COPY`。这 10 张表保留源列与业务键，类型关系保留 `source`。每次装载会在同一事务中重装目标 schema 的这 10 张表。全部 PostgreSQL 实测行数一致后才提交，失败会回滚。
 
 成功提交后，装载器将 PostgreSQL 实测行数写入 `quality/counts.json`。用仓库统一校验脚本逐表核对。
 
@@ -100,13 +114,13 @@ B01 使用查询目录中的默认年份范围 1900 至 2030，并按年份统�
 
 ### 生成全量质量报告
 
-沿用 `RELATIONAL_DSN`，对 PostgreSQL 16 的 `relational_full` 执行只读检查。
+质检和全量适配器均读取 `RELATIONAL_SCHEMA`，未配置时回退到 `relational_full`。装载器的 `--schema` 只对当次装载生效。手动运行 DDL 时也需确认 schema 前缀。
 
 ```powershell
 .\.venv\Scripts\python.exe warehouse/relational/quality/check_full.py
 ```
 
-报告写入 `quality/quality_report.json`，记录行数、主键重复与空值、外键孤儿、逐列空值率和值域检查。允许为空的字段记录实际缺失率。有规则失败时仍会生成报告，退出码为 1。报告用 `counts.json` 中的 `loaded_at`标记装载完成，并单独记录实际检查时间。
+报告写入 `quality/quality_report.json`，记录行数、主键重复与空值、外键孤儿、逐列空值率和值域检查。允许为空的字段记录实际缺失率。有规则失败时仍会生成报告，退出码为 1。本次通过 119/120 项，8 条评论的有用票数超过总票数，详见[问题记录](../../governance/issues/relational.md)。退出码 2 表示执行出错。报告仅在数据版本和 schema 匹配时使用 `counts.json` 的 `loaded_at` 标记装载完成，并单独记录实际检查时间。
 
 ## B02 年度评论量与均分
 
@@ -210,7 +224,7 @@ DDL 使用 `CREATE TABLE IF NOT EXISTS`，不会给已有表补列。
 .\.venv\Scripts\python.exe bench/runner.py --query B13 --engine relational --adapter warehouse/relational/adapter.py --dataset-version 20261202-sample --golden bench/catalog/golden/B13.json
 ```
 
-默认预期 7 行。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B13`。核对全量构成时，将 B13 SQL 的数据表换为 `relational_full.product`，全量占比分母为 253,059。
+默认预期 7 行。要从 SQLite 复算 golden，运行 `python scripts/generate_golden.py --queries B13`。核对全量构成时，使用 `--scope full --once --query B13` 读取 `public.product`，全量占比分母为 253,059。
 
 ## B14 哈利波特系列溯源
 
@@ -224,7 +238,7 @@ DDL 使用 `CREATE TABLE IF NOT EXISTS`，不会给已有表补列。
 
 ## 阶段 4 PostgreSQL 全量基准
 
-设置 `RELATIONAL_DSN` 并完成全量装载。以下命令从仓库根目录逐条运行 8 条核心查询，使用目录默认参数。底层表为 `relational_full`，每条查询预热 1 次、正式运行 5 次。全量结果使用单独的数据版本目录。
+设置 `RELATIONAL_DSN` 并完成全量装载。以下命令从仓库根目录逐条运行 8 条核心查询，使用目录默认参数。本机底层表位于 `public`，每条查询预热 1 次、正式运行 5 次。全量结果使用单独的数据版本目录。
 
 ```powershell
 $fullSource = .\.venv\Scripts\python.exe -X utf8 -c "from scripts.config import get_path; print(get_path('MOVIE_DATA_DB', required=True))"
@@ -232,27 +246,19 @@ $fullSource = .\.venv\Scripts\python.exe -X utf8 -c "from scripts.config import 
 if ($LASTEXITCODE -ne 0) { throw '交付包校验失败' }
 $python = '.venv/Scripts/python.exe'
 $core = 'B01','B02','B05','B06','B07','B08','B09','B11'
-foreach ($mode in 'sample','base','optimized') {
-    $ids = $core
-    if ($mode -eq 'sample') {
-        $ids = $core + @('B12','B13','B14')
-        $opts = @('--dataset-version','20261202-sample')
-    } else {
-        $opts = @('--adapter-arg=--scope','--adapter-arg=full','--source-db',$fullSource,'--dataset-version','20261202','--no-golden')
-        if ($mode -eq 'base') { $opts += '--adapter-arg=--base-tables' }
-    }
-    foreach ($query in $ids) {
+foreach ($mode in 'base','optimized') {
+    $opts = @('--adapter-arg=--scope','--adapter-arg=full','--source-db',$fullSource,'--dataset-version','20261202','--no-golden')
+    if ($mode -eq 'base') { $opts += '--adapter-arg=--base-tables' }
+    foreach ($query in $core) {
         & $python bench/runner.py --query $query --engine relational --adapter warehouse/relational/adapter.py --warmup 1 --runs 5 --results-dir "bench/results/r2-aligned/$mode" @opts
         if ($LASTEXITCODE -ne 0) { throw "$mode $query 运行失败" }
     }
 }
-& $python -m warehouse.relational.quality.check_params
-if ($LASTEXITCODE -ne 0) { throw '参数核对失败' }
 & $python -m warehouse.relational.quality.verify_benchmark
 if ($LASTEXITCODE -ne 0) { throw '全量哈希核对失败' }
 ```
 
-`bench/results/r2-aligned/` 下分别保存抽样、基表和常规查询的 JSON 与 CSV。全量核对从交付包直接运行公共参考 SQL，不更改抽样 Golden。基表组通过 `--base-tables` 绕过汇总表和物化视图，保留数据库中的索引。提交给 R1 时使用常规组结果。 [最终全量复测](optimization/final_benchmark.md) · [R2 治理交接](../../governance/README.md#r2-postgresql-交接)
+`bench/results/r2-aligned/` 下本次保存基表和常规查询的 JSON 与 CSV。抽样参数核对需在准备好 `relational_sample` 后单独运行 `python -m warehouse.relational.quality.check_params`。全量核对从交付包直接运行公共参考 SQL，不更改抽样 Golden。基表组通过 `--base-tables` 绕过汇总表和物化视图，保留数据库中的索引。提交给 R1 时使用常规组结果。 [最终全量复测](optimization/final_benchmark.md) · [R2 治理交接](../../governance/README.md#r2-postgresql-交接)
 
 全量 B09 的演员对预聚合、部署方式、执行计划和 runner 对比见 [B09 优化记录](optimization/B09.md)。
 

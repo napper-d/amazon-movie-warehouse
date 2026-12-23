@@ -53,6 +53,7 @@ class Adapter(BaseAdapter):
     def __init__(self, scope: str = "sample", *, base_tables: bool = False) -> None:
         if scope not in ("sample", "full"):
             raise ValueError(f"未知数据范围：{scope}")
+        load_dotenv()
         self.scope = scope
         self.base_tables = base_tables
         self.entries = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
@@ -77,7 +78,6 @@ class Adapter(BaseAdapter):
         self.connection = None
 
     def connect(self) -> None:
-        load_dotenv()
         dsn = os.environ.get("RELATIONAL_DSN")
         if not dsn:
             raise RuntimeError("请设置 PostgreSQL 连接变量 RELATIONAL_DSN")

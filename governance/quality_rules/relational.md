@@ -1,6 +1,6 @@
 # PostgreSQL 关系型质量规则
 
-责任人为 R2。检查对象为版本 `20261202` 的 `relational_full`，期望行数取自同版本 manifest。质量脚本在只读、可重复读事务中执行，核对实时数据和实际约束。 [manifest](../../data/manifest.json) · [检查脚本](../../warehouse/relational/quality/check_full.py) · [实测报告](../../warehouse/relational/quality/quality_report.json)
+责任人为 R2。检查对象为版本 `20261202` 的 `movie_dw` 库下的 `public`（由 `RELATIONAL_SCHEMA` 指定），期望行数取自同版本 manifest。质量脚本在只读、可重复读事务中执行，核对实时数据和实际约束。 [manifest](../../data/manifest.json) · [检查脚本](../../warehouse/relational/quality/check_full.py) · [实测报告](../../warehouse/relational/quality/quality_report.json)
 
 | 类别 | 规则与判定标准 | 实测 |
 | --- | --- | ---: |

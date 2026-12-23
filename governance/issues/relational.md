@@ -6,12 +6,12 @@
 
 ## 复核证据
 
-在 PostgreSQL 执行以下查询。连接 SQLite 源包时去掉 `relational_full.` 前缀并以只读方式执行。两边得到的 8 行按 `review_id`、`helpful_yes`、`helpful_total`、`v8_class` 逐项完全相同。
+在 PostgreSQL 执行以下查询。连接 SQLite 源包时去掉 `public.` 前缀并以只读方式执行。两边得到的 8 行按 `review_id`、`helpful_yes`、`helpful_total`、`v8_class` 逐项完全相同。
 
 ```sql
 SELECT r.review_id, r.helpful_yes, r.helpful_total, p.v8_class
-FROM relational_full.review AS r
-JOIN relational_full.product AS p ON p.asin = r.asin
+FROM public.review AS r
+JOIN public.product AS p ON p.asin = r.asin
 WHERE r.helpful_yes > r.helpful_total
 ORDER BY r.review_id;
 ```
