@@ -1,13 +1,13 @@
 {
   "engine": "relational",
-  "engine_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1)",
-  "database": "movie_sample",
-  "schema": "relational_full",
+  "engine_version": "PostgreSQL 16.16",
+  "database": "movie_dw",
+  "schema": "public",
   "dataset_scope": "full",
   "dataset_version": "20261202",
-  "loaded_at": "2026-12-10T15:41:32+08:00",
+  "loaded_at": "2026-12-23T10:29:37+08:00",
   "loaded_at_source": "counts.json / loaded_at",
-  "checked_at": "2026-12-13T10:50:30+08:00",
+  "checked_at": "2026-12-23T10:39:48+08:00",
   "tables": {
     "product": {
       "rows": 253059,

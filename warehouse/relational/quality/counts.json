@@ -2,7 +2,7 @@
   "engine": "relational",
   "dataset_version": "20261202",
   "schema": "public",
-  "loaded_at": "2026-12-14T14:55:06+08:00",
+  "loaded_at": "2026-12-23T10:29:37+08:00",
   "tables": {
     "genre_dim": 27,
     "product": 253059,

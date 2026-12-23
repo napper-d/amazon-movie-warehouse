@@ -20,7 +20,6 @@ if str(REPO_ROOT) not in sys.path:
 from scripts.config import load_dotenv  # noqa: E402
 from scripts.validate_counts import DEFAULT_MANIFEST, expected_counts, load_manifest  # noqa: E402
 
-SCHEMA = "relational_full"
 REPORT_PATH = QUALITY_DIR / "quality_report.json"
 REPORT_TIMEZONE = timezone(timedelta(hours=8))
 
@@ -101,7 +100,7 @@ def result(check_id, kind, table, failed_rows, *, constraint_validated=None, **d
     return check
 
 
-def read_constraints(cursor):
+def read_constraints(cursor, schema):
     cursor.execute(
         """
         SELECT src.relname::text, c.contype::text, c.convalidated,
@@ -125,18 +124,18 @@ def read_constraints(cursor):
         LEFT JOIN pg_namespace AS dst_ns ON dst_ns.oid = dst.relnamespace
         WHERE src_ns.nspname = %s AND c.contype IN ('p', 'f')
         """,
-        (SCHEMA,),
+        (schema,),
     )
     primary, foreign = set(), set()
     for table, kind, validated, columns, parent_schema, parent, parent_columns in cursor:
         if validated and kind == "p":
             primary.add((table, tuple(columns)))
-        if validated and kind == "f" and parent_schema == SCHEMA:
+        if validated and kind == "f" and parent_schema == schema:
             foreign.add((table, tuple(columns), parent, tuple(parent_columns)))
     return primary, foreign
 
 
-def scan_table(cursor, table, expected, primary):
+def scan_table(cursor, schema, table, expected, primary):
     cursor.execute(
         """
         SELECT column_name, is_nullable = 'NO'
@@ -144,11 +143,11 @@ def scan_table(cursor, table, expected, primary):
         WHERE table_schema = %s AND table_name = %s
         ORDER BY ordinal_position
         """,
-        (SCHEMA, table),
+        (schema, table),
     )
     columns = cursor.fetchall()
     if not columns:
-        raise RuntimeError(f"找不到 PostgreSQL 业务表 {SCHEMA}.{table}")
+        raise RuntimeError(f"找不到 PostgreSQL 业务表 {schema}.{table}")
 
     key = PRIMARY_KEYS[table]
     key_columns = sql.SQL(", ").join(map(sql.Identifier, key))
@@ -173,7 +172,7 @@ def scan_table(cursor, table, expected, primary):
         for _, predicate, _ in rules
     )
     cursor.execute(
-        sql.SQL("SELECT {} FROM {}").format(sql.SQL(", ").join(measures), sql.Identifier(SCHEMA, table))
+        sql.SQL("SELECT {} FROM {}").format(sql.SQL(", ").join(measures), sql.Identifier(schema, table))
     )
     rows, key_null_rows, duplicates, *metrics = cursor.fetchone()
     validated = (table, key) in primary
@@ -195,7 +194,7 @@ def scan_table(cursor, table, expected, primary):
     return {"rows": rows, "expected": expected, "status": checks[0]["status"]}, checks
 
 
-def scan_foreign_keys(cursor, foreign):
+def scan_foreign_keys(cursor, schema, foreign):
     checks = []
     for table, column, parent, parent_column in FOREIGN_KEYS:
         cursor.execute(
@@ -207,8 +206,8 @@ def scan_foreign_keys(cursor, foreign):
                 )
                 """
             ).format(
-                child=sql.Identifier(SCHEMA, table), column=sql.Identifier(column),
-                parent=sql.Identifier(SCHEMA, parent), parent_column=sql.Identifier(parent_column),
+                child=sql.Identifier(schema, table), column=sql.Identifier(column),
+                parent=sql.Identifier(schema, parent), parent_column=sql.Identifier(parent_column),
             )
         )
         orphans = cursor.fetchone()[0]
@@ -222,29 +221,30 @@ def scan_foreign_keys(cursor, foreign):
 
 
 def build_report(dsn, manifest, expected):
+    schema = os.environ.get("RELATIONAL_SCHEMA") or "relational_full"
     tables, checks = {}, []
     with psycopg.connect(dsn) as connection, connection.cursor() as cursor:
         cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         cursor.execute("SELECT current_database(), current_setting('server_version'), transaction_timestamp()")
         database, engine_version, checked_at = cursor.fetchone()
-        primary, foreign = read_constraints(cursor)
+        primary, foreign = read_constraints(cursor, schema)
         for table, expected_rows in expected.items():
-            tables[table], table_checks = scan_table(cursor, table, expected_rows, primary)
+            tables[table], table_checks = scan_table(cursor, schema, table, expected_rows, primary)
             checks.extend(table_checks)
-        checks.extend(scan_foreign_keys(cursor, foreign))
+        checks.extend(scan_foreign_keys(cursor, schema, foreign))
 
     counts_path = QUALITY_DIR / "counts.json"
     loaded_at = None
     if counts_path.is_file():
         counts = json.loads(counts_path.read_bytes())
-        if counts.get("dataset_version") == manifest["dataset_version"]:
+        if counts.get("dataset_version") == manifest["dataset_version"] and counts.get("schema") == schema:
             loaded_at = counts.get("loaded_at")
     passed = sum(check["status"] == "pass" for check in checks)
     return {
         "engine": "relational",
         "engine_version": f"PostgreSQL {engine_version}",
         "database": database,
-        "schema": SCHEMA,
+        "schema": schema,
         "dataset_scope": "full",
         "dataset_version": manifest["dataset_version"],
         "loaded_at": loaded_at,
