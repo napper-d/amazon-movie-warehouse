@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "engine": "Neo4j/5.26.12",
+  "dataset": "20261202",
+  "scope": "extended/full",
+  "checked_at": "2026-12-23T15:46:59.436153+08:00",
+  "sha256": "41acd7fa680aa815c2803bb4b0c4a2735945343169996b59b291be5f7e4a3f96",
+  "graph": {
+    "entities": 109402,
+    "person_aliases": 231643,
+    "title_aliases": 14057,
+    "links": 14299,
+    "covered_entities": 9169,
+    "ambiguous_keys": 224,
+    "duplicate_pairs": 0,
+    "orphan_aliases": 0,
+    "invalid_endpoints": 0,
+    "mismatched_rows": 0
+  },
+  "indexes": [
+    {
+      "name": "entity_title",
+      "state": "ONLINE",
+      "type": "TEXT"
+    },
+    {
+      "name": "title_alias_key",
+      "state": "ONLINE",
+      "type": "RANGE"
+    }
+  ],
+  "ordered_cases_passed": 32,
+  "common_cases": 29,
+  "extended_cases": 3,
+  "expected_errors": 1,
+  "defaults_ok": true,
+  "limit_zero_ok": true,
+  "duplicate_hit_ok": true,
+  "harry_potter": {
+    "entities": 48,
+    "products": 95,
+    "reviews": 1202
+  },
+  "performance": {
+    "罗马假日": {
+      "rows": 1,
+      "median_ms": 3.942,
+      "db_hits": 46
+    },
+    "致命魔术": {
+      "rows": 1,
+      "median_ms": 2.613,
+      "db_hits": 543
+    },
+    "哈利波特": {
+      "rows": 48,
+      "median_ms": 8.061,
+      "db_hits": 2357
+    },
+    "Harry Potter": {
+      "rows": 48,
+      "median_ms": 8.191,
+      "db_hits": 2357
+    },
+    "兄弟": {
+      "rows": 3,
+      "median_ms": 5.243,
+      "db_hits": 141
+    }
+  }
+}

@@ -28,6 +28,7 @@ from bench.base_adapter import Adapter as BaseAdapter, serve  # noqa: E402
 from neo4j import GraphDatabase
 from bench.catalog import catalog_by_id, resolve_params
 from scripts.config import load_dotenv
+from warehouse.graph.title_search import resolve_title, title_key
 
 GRAPH = Path(__file__).resolve().parent
 CATALOG = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
@@ -36,7 +37,6 @@ CATALOG["G03"] = {**CATALOG["S02"], "id": "G03", "title": "类型内三人演员
                   "output": ["person1_id", "person1_name", "person2_id", "person2_name",
                              "person3_id", "person3_name", "entity_count", "review_count"]}
 QUERIES = {p.stem: p.read_text(encoding="utf-8") for p in (GRAPH / "queries").glob("*.cypher")}
-ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
 
 
 def prepare(query_id, overrides):
@@ -50,10 +50,14 @@ def prepare(query_id, overrides):
         if params["tconst"]:
             params["entity_id"] = None
     if query_id == "B05":
-        params["keyword"] = params["keyword"].translate(ASCII_LOWER)
+        params.update(resolve_title(params.pop("keyword")))
+        params["title_term"] = title_key(params["title_term"])
+        # SQLite LIMIT -1 means unlimited. Neo4j requires a nonnegative limit.
+        if params["limit"] < 0:
+            params["limit"] = 2**63 - 1
     if query_id in ("B06", "B07"):
         name = params["person_name"]
-        params["key"] = name.translate(ASCII_LOWER) if name is not None else None
+        params["key"] = title_key(name) if name is not None else None
     if query_id in ("B09", "B10") and (
         params.get("genre_id") is not None or params["min_collaborations"] < 2
     ):
