@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="780" viewBox="0 0 1600 780">
+<style>text{font-family:"Microsoft YaHei","Segoe UI",sans-serif;}</style>
+<rect width="1600" height="780" fill="#ffffff"/>
+<text x="56.0" y="58.0" font-size="32" fill="#111827" text-anchor="start" font-weight="bold" >B09 演员合作 Top10（抽样 golden）</text>
+<text x="56.0" y="94.0" font-size="17" fill="#6b7280" text-anchor="start" font-weight="normal" >数据集 20261202-sample · 共同出演作品数 Top10 组合（min_collaborations=2, top_n=20）</text>
+<text x="454.0" y="187.2" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Oliver Hardy × Stan Laurel</text>
+<rect x="470.0" y="166.0" width="990.0" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="1470.0" y="187.2" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >17 部</text>
+<text x="454.0" y="239.8" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Roy Rogers × George 'Gabby' Hayes</text>
+<rect x="470.0" y="218.5" width="640.6" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="1120.6" y="239.8" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >11 部</text>
+<text x="454.0" y="292.2" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Roy Rogers × Trigger</text>
+<rect x="470.0" y="271.0" width="640.6" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="1120.6" y="292.2" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >11 部</text>
+<text x="454.0" y="344.8" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Gene Autry × Smiley Burnette</text>
+<rect x="470.0" y="323.5" width="524.1" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="1004.1" y="344.8" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >9 部</text>
+<text x="454.0" y="397.2" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Bud Abbott × Lou Costello</text>
+<rect x="470.0" y="376.0" width="465.9" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="945.9" y="397.2" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >8 部</text>
+<text x="454.0" y="449.8" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Oliver Hardy × Chet Brandenburg</text>
+<rect x="470.0" y="428.5" width="407.6" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="887.6" y="449.8" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >7 部</text>
+<text x="454.0" y="502.2" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Moe Howard × Larry Fine</text>
+<rect x="470.0" y="481.0" width="407.6" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="887.6" y="502.2" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >7 部</text>
+<text x="454.0" y="554.8" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >William Boyd × Andy Clyde</text>
+<rect x="470.0" y="533.5" width="407.6" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="887.6" y="554.8" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >7 部</text>
+<text x="454.0" y="607.2" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Chet Brandenburg × Stan Laurel</text>
+<rect x="470.0" y="586.0" width="407.6" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="887.6" y="607.2" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >7 部</text>
+<text x="454.0" y="659.8" font-size="16" fill="#111827" text-anchor="end" font-weight="normal" >Tex Ritter × White Flash</text>
+<rect x="470.0" y="638.5" width="407.6" height="30.4" fill="#8b5cf6" rx="3" />
+<text x="887.6" y="659.8" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >7 部</text>
+<line x1="470.0" y1="151.0" x2="470.0" y2="684.0" stroke="#6b7280" stroke-width="1.5" />
+<text x="56.0" y="730.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal" >数据来源：bench/catalog/golden/B09.json（dataset_scope=sample）；用于展示合作网络中的高频组合，不替代图数据库多跳查询。</text>
+</svg>

@@ -87,7 +87,7 @@ npm install
 npm run dev
 ```
 
-桥接的连接参数见 `.env.example`；三库的启停、重装和 DataTrust 端点见 `docs/10_本地运行环境.md`。
+桥接的连接参数见 `.env.example`；三库的启停、重装和本机端点见 `docs/10_本地运行环境.md`。
 
 抽样库 `data/sample.sqlite` 与实体清单不提交；golden 与参考 SQL 提交；`bench/results/` 当前默认忽略，最终全量结果是否入库再决定。
 

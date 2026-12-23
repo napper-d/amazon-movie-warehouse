@@ -57,7 +57,7 @@ class Adapter(BaseAdapter):
         self.scope = scope
         self.base_tables = base_tables
         self.entries = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
-        # 全量数据默认落在 relational_full；接 DataTrust 时可指向 public。
+        # 全量数据默认落在 relational_full；需要时可通过 RELATIONAL_SCHEMA 指向 public。
         self.schema = (
             os.environ.get("RELATIONAL_SCHEMA") or DEFAULT_SCHEMA
             if scope == "full"

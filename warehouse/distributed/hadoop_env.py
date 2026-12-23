@@ -81,7 +81,7 @@ def check_ascii_path() -> bool:
         f"仓库路径含非 ASCII 字符：{path}\n"
         "  Windows 上 JVM 的 sun.jnu.encoding 默认是 GBK，中文路径会被错误解码，\n"
         "  可能导致 hadoop.dll 定位失败或文件访问异常。\n"
-        "  建议把仓库移到纯英文路径，例如 C:/dev/amazon-movie-warehouse。"
+        "  建议把仓库移到纯英文路径，例如 C:/dev/<repo>。"
     )
     return False
 

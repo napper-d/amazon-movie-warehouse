@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+<style>text{font-family:"Microsoft YaHei","Segoe UI",sans-serif;}</style>
+<rect width="1600" height="960" fill="#ffffff"/>
+<text x="56.0" y="58.0" font-size="32" fill="#111827" text-anchor="start" font-weight="bold" >三库核心查询耗时对比（UI 全量实测）</text>
+<text x="56.0" y="94.0" font-size="17" fill="#6b7280" text-anchor="start" font-weight="normal" >数据版本 20261202 · 2026-12-23 · UI 桥接三库并行 · 预热 1 次 + 正式 5 次取中位数（engine_ms）</text>
+<rect x="1040.0" y="120.0" width="16.0" height="16.0" fill="#2563eb" rx="3" />
+<text x="1064.0" y="134.0" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >关系型 PostgreSQL</text>
+<rect x="1220.0" y="120.0" width="16.0" height="16.0" fill="#10b981" rx="3" />
+<text x="1244.0" y="134.0" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >图 Neo4j</text>
+<rect x="1400.0" y="120.0" width="16.0" height="16.0" fill="#f59e0b" rx="3" />
+<text x="1424.0" y="134.0" font-size="15" fill="#111827" text-anchor="start" font-weight="normal" >分布式 Spark</text>
+<line x1="320.0" y1="165.0" x2="320.0" y2="835.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="320.0" y="861.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >1 ms</text>
+<line x1="597.5" y1="165.0" x2="597.5" y2="835.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="597.5" y="861.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >10 ms</text>
+<line x1="875.0" y1="165.0" x2="875.0" y2="835.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="875.0" y="861.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >100 ms</text>
+<line x1="1152.5" y1="165.0" x2="1152.5" y2="835.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="1152.5" y="861.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >1,000 ms</text>
+<line x1="1430.0" y1="165.0" x2="1430.0" y2="835.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="1430.0" y="861.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >10,000 ms</text>
+<line x1="320.0" y1="165.0" x2="320.0" y2="835.0" stroke="#6b7280" stroke-width="1.5" />
+<line x1="320.0" y1="835.0" x2="1430.0" y2="835.0" stroke="#6b7280" stroke-width="1.5" />
+<text x="302.0" y="212.9" font-size="18" fill="#111827" text-anchor="end" font-weight="normal" >B01 年度电影数</text>
+<rect x="320.0" y="176.4" width="546.1" height="17.0" fill="#2563eb" rx="3" />
+<text x="874.1" y="190.4" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >92.92</text>
+<rect x="320.0" y="198.4" width="464.9" height="17.0" fill="#10b981" rx="3" />
+<text x="792.9" y="212.4" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >47.33</text>
+<rect x="320.0" y="220.4" width="838.2" height="17.0" fill="#f59e0b" rx="3" />
+<text x="1166.2" y="234.4" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >1,048</text>
+<text x="302.0" y="296.6" font-size="18" fill="#111827" text-anchor="end" font-weight="normal" >B02 年度评论量与均分</text>
+<rect x="320.0" y="260.1" width="120.8" height="17.0" fill="#2563eb" rx="3" />
+<text x="448.8" y="274.1" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >2.72</text>
+<rect x="320.0" y="282.1" width="1032.6" height="17.0" fill="#10b981" rx="3" />
+<text x="1360.6" y="296.1" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >5,263</text>
+<rect x="320.0" y="304.1" width="1039.1" height="17.0" fill="#f59e0b" rx="3" />
+<text x="1367.1" y="318.1" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >5,555</text>
+<text x="302.0" y="380.4" font-size="18" fill="#111827" text-anchor="end" font-weight="normal" >B05 片名检索与版本数</text>
+<rect x="320.0" y="343.9" width="567.6" height="17.0" fill="#2563eb" rx="3" />
+<text x="895.6" y="357.9" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >111.0</text>
+<rect x="320.0" y="365.9" width="449.2" height="17.0" fill="#10b981" rx="3" />
+<text x="777.2" y="379.9" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >41.55</text>
+<rect x="320.0" y="387.9" width="1073.1" height="17.0" fill="#f59e0b" rx="3" />
+<text x="1401.1" y="401.9" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >7,360</text>
+<text x="302.0" y="464.1" font-size="18" fill="#111827" text-anchor="end" font-weight="normal" >B06 导演作品数</text>
+<rect x="320.0" y="427.6" width="624.3" height="17.0" fill="#2563eb" rx="3" />
+<text x="952.3" y="441.6" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >177.6</text>
+<rect x="320.0" y="449.6" width="386.9" height="17.0" fill="#10b981" rx="3" />
+<text x="714.9" y="463.6" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >24.79</text>
+<rect x="320.0" y="471.6" width="801.3" height="17.0" fill="#f59e0b" rx="3" />
+<text x="1129.3" y="485.6" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >772.0</text>
+<text x="302.0" y="547.9" font-size="18" fill="#111827" text-anchor="end" font-weight="normal" >B07 演员参演/主演作品数</text>
+<rect x="320.0" y="511.4" width="664.5" height="17.0" fill="#2563eb" rx="3" />
+<text x="992.5" y="525.4" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >248.2</text>
+<rect x="320.0" y="533.4" width="392.3" height="17.0" fill="#10b981" rx="3" />
+<text x="720.3" y="547.4" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >25.91</text>
+<rect x="320.0" y="555.4" width="854.7" height="17.0" fill="#f59e0b" rx="3" />
+<text x="1182.7" y="569.4" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >1,202</text>
+<text x="302.0" y="631.6" font-size="18" fill="#111827" text-anchor="end" font-weight="normal" >B08 各类型电影数</text>
+<rect x="320.0" y="595.1" width="145.5" height="17.0" fill="#2563eb" rx="3" />
+<text x="473.5" y="609.1" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >3.35</text>
+<rect x="320.0" y="617.1" width="672.9" height="17.0" fill="#10b981" rx="3" />
+<text x="1000.9" y="631.1" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >266.1</text>
+<rect x="320.0" y="639.1" width="797.4" height="17.0" fill="#f59e0b" rx="3" />
+<text x="1125.4" y="653.1" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >747.6</text>
+<text x="302.0" y="715.4" font-size="18" fill="#111827" text-anchor="end" font-weight="normal" >B09 演员合作 TopN</text>
+<rect x="320.0" y="678.9" width="182.3" height="17.0" fill="#2563eb" rx="3" />
+<text x="510.3" y="692.9" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >4.54</text>
+<rect x="320.0" y="700.9" width="753.6" height="17.0" fill="#10b981" rx="3" />
+<text x="1081.6" y="714.9" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >519.4</text>
+<rect x="320.0" y="722.9" width="947.2" height="17.0" fill="#f59e0b" rx="3" />
+<text x="1275.2" y="736.9" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >2,591</text>
+<text x="302.0" y="799.1" font-size="18" fill="#111827" text-anchor="end" font-weight="normal" >B11 高分电影 TopN</text>
+<rect x="320.0" y="762.6" width="159.8" height="17.0" fill="#2563eb" rx="3" />
+<text x="487.8" y="776.6" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >3.77</text>
+<rect x="320.0" y="784.6" width="936.8" height="17.0" fill="#10b981" rx="3" />
+<text x="1264.8" y="798.6" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >2,377</text>
+<rect x="320.0" y="806.6" width="1054.5" height="17.0" fill="#f59e0b" rx="3" />
+<text x="1382.5" y="820.6" font-size="14" fill="#111827" text-anchor="start" font-weight="normal" >6,312</text>
+<text x="56.0" y="900.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal" >横轴为对数刻度；三库在同一次 UI 请求内并行执行，耗时含并发竞争；本图是 2026-12-23 同日全量实测主口径，旧的不同日期 runner 记录仅作历史留档。</text>
+<text x="56.0" y="926.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal" >数据来源：docs/figures/chart_data_20261223.json；每查询 5 次正式运行的 engine_ms 中位数；三库 rows 逐行一致。</text>
+</svg>

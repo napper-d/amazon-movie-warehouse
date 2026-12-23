@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam dpi 180
+skinparam shadowing false
+skinparam nodesep 150
+skinparam ranksep 70
+skinparam defaultTextAlignment center
+top to bottom direction
+
+title 三库协同方式
+
+database "只读交付包 SQLite 20261202\n10 张业务表 / 3,856,944 行" as delivery
+
+rectangle "PostgreSQL 16.16\n星型模型 + 汇总表\n10 张业务表全量 + 物化视图" as pg
+rectangle "Spark 3.5.10 + Parquet\n10 张外部表 / 182+7 分区\n10 张业务表全量" as spark
+rectangle "Neo4j 5.26.12\n6 类节点 / 9 类关系\n1,709,527 节点 / 3,386,559 关系" as neo4j
+
+rectangle "统一适配器\nstdin/stdout JSON Lines，engine_ms" as adapter
+
+rectangle "bench/runner.py\n预热 + 5 次中位数 + 校验" as runner
+rectangle "ui/server.py\n三库并行、结果与耗时展示" as ui
+
+delivery --> pg : COPY
+delivery --> spark : 导出 Parquet
+delivery --> neo4j : 导出 CSV
+pg --> adapter
+spark --> adapter
+neo4j --> adapter
+adapter --> runner
+adapter --> ui
+
+@enduml

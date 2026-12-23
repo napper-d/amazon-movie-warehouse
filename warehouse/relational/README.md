@@ -13,10 +13,10 @@
 | `quality/` | `quality_report.json` 与检查说明 |
 | `adapter.py` | 适配器入口 |
 
-## DataTrust 对齐环境（当前默认）
+## 本机全量环境（当前默认）
 
-本机已验证 DataTrust 的 PostgreSQL：`127.0.0.1:5432` / `movie_dw` / `public`，表名与
-`packs/movie-dw/rules.yaml` 一致。在仓库根目录的 `.env` 配置 `RELATIONAL_DSN`（库名 `movie_dw`）、`RELATIONAL_SCHEMA=public` 和 `RELATIONAL_SCOPE=full`。已设置的进程环境变量优先。
+本机 PostgreSQL：`127.0.0.1:5432` / `movie_dw` / `public`，表名与查询契约一致。
+在仓库根目录的 `.env` 配置 `RELATIONAL_DSN`（库名 `movie_dw`）、`RELATIONAL_SCHEMA=public` 和 `RELATIONAL_SCOPE=full`。已设置的进程环境变量优先。
 
 ### 重装后验证
 

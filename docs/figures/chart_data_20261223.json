@@ -1,0 +1,299 @@
+{
+  "dataset_version": "20261202",
+  "captured_at": "2026-12-23T13:55:28+0800",
+  "method": "UI 桥接三库并行；每条查询预热 1 次（不计入）+ 正式 5 次取中位数",
+  "queries": [
+    {
+      "query_id": "B01",
+      "title": "年度电影数",
+      "row_count": 120,
+      "rows_equal": true,
+      "medians": {
+        "relational": 92.916,
+        "graph": 47.333,
+        "distributed": 1048.241
+      },
+      "runs": {
+        "relational": [
+          50.702,
+          58.021,
+          92.916,
+          151.399,
+          259.395
+        ],
+        "graph": [
+          25.497,
+          39.399,
+          54.51,
+          47.333,
+          76.58
+        ],
+        "distributed": [
+          645.559,
+          1050.349,
+          973.961,
+          1290.978,
+          1048.241
+        ]
+      }
+    },
+    {
+      "query_id": "B02",
+      "title": "年度评论量与均分",
+      "row_count": 16,
+      "rows_equal": true,
+      "medians": {
+        "relational": 2.724,
+        "graph": 5262.766,
+        "distributed": 5554.518
+      },
+      "runs": {
+        "relational": [
+          2.724,
+          2.929,
+          2.22,
+          2.465,
+          4.033
+        ],
+        "graph": [
+          5542.006,
+          5262.766,
+          5619.418,
+          4482.643,
+          3840.245
+        ],
+        "distributed": [
+          6518.698,
+          5554.518,
+          5771.856,
+          4387.887,
+          3945.2
+        ]
+      }
+    },
+    {
+      "query_id": "B05",
+      "title": "片名检索与版本数",
+      "row_count": 20,
+      "rows_equal": true,
+      "medians": {
+        "relational": 111.043,
+        "graph": 41.555,
+        "distributed": 7359.589
+      },
+      "runs": {
+        "relational": [
+          100.04,
+          111.043,
+          141.843,
+          103.183,
+          119.209
+        ],
+        "graph": [
+          42.042,
+          41.555,
+          42.967,
+          29.444,
+          29.734
+        ],
+        "distributed": [
+          6016.384,
+          8480.716,
+          7921.326,
+          5923.621,
+          7359.589
+        ]
+      }
+    },
+    {
+      "query_id": "B06",
+      "title": "导演作品数",
+      "row_count": 1,
+      "rows_equal": true,
+      "medians": {
+        "relational": 177.644,
+        "graph": 24.79,
+        "distributed": 771.965
+      },
+      "runs": {
+        "relational": [
+          172.424,
+          167.329,
+          230.971,
+          227.342,
+          177.644
+        ],
+        "graph": [
+          19.117,
+          24.875,
+          24.999,
+          24.79,
+          23.458
+        ],
+        "distributed": [
+          767.53,
+          771.965,
+          1214.311,
+          782.49,
+          607.696
+        ]
+      }
+    },
+    {
+      "query_id": "B07",
+      "title": "演员参演/主演作品数",
+      "row_count": 4,
+      "rows_equal": true,
+      "medians": {
+        "relational": 248.166,
+        "graph": 25.914,
+        "distributed": 1201.972
+      },
+      "runs": {
+        "relational": [
+          179.552,
+          280.845,
+          121.568,
+          248.166,
+          356.478
+        ],
+        "graph": [
+          25.743,
+          37.975,
+          14.328,
+          25.914,
+          37.385
+        ],
+        "distributed": [
+          1177.614,
+          1051.911,
+          1201.972,
+          1634.652,
+          2109.297
+        ]
+      }
+    },
+    {
+      "query_id": "B08",
+      "title": "各类型电影数",
+      "row_count": 27,
+      "rows_equal": true,
+      "medians": {
+        "relational": 3.345,
+        "graph": 266.066,
+        "distributed": 747.608
+      },
+      "runs": {
+        "relational": [
+          3.134,
+          3.345,
+          3.676,
+          2.603,
+          3.971
+        ],
+        "graph": [
+          384.363,
+          266.066,
+          401.676,
+          264.983,
+          176.09
+        ],
+        "distributed": [
+          953.465,
+          747.608,
+          785.333,
+          572.502,
+          613.776
+        ]
+      }
+    },
+    {
+      "query_id": "B09",
+      "title": "演员合作 TopN",
+      "row_count": 20,
+      "rows_equal": true,
+      "medians": {
+        "relational": 4.539,
+        "graph": 519.413,
+        "distributed": 2590.803
+      },
+      "runs": {
+        "relational": [
+          3.289,
+          3.568,
+          4.539,
+          5.337,
+          9.83
+        ],
+        "graph": [
+          519.413,
+          591.83,
+          456.001,
+          512.691,
+          579.861
+        ],
+        "distributed": [
+          3418.162,
+          2649.801,
+          2283.827,
+          2198.242,
+          2590.803
+        ]
+      }
+    },
+    {
+      "query_id": "B11",
+      "title": "高分电影 TopN",
+      "row_count": 20,
+      "rows_equal": true,
+      "medians": {
+        "relational": 3.765,
+        "graph": 2376.559,
+        "distributed": 6312.009
+      },
+      "runs": {
+        "relational": [
+          3.508,
+          3.765,
+          4.163,
+          3.51,
+          6.436
+        ],
+        "graph": [
+          2451.886,
+          1719.04,
+          2525.629,
+          2110.115,
+          2376.559
+        ],
+        "distributed": [
+          6102.851,
+          6541.326,
+          6312.009,
+          5234.729,
+          7802.706
+        ]
+      }
+    }
+  ],
+  "optimization": [
+    {
+      "label": "关系型 B09 物化视图",
+      "before_ms": 2292.418,
+      "after_ms": 1.344,
+      "source": "docs/06_报告与PPT/性能对比.md §4.1 / warehouse/relational/optimization/B09.md"
+    },
+    {
+      "label": "分布式 B02 分区裁剪（单年变体）",
+      "before_ms": 2871.973,
+      "after_ms": 453.994,
+      "source": "warehouse/distributed/optimization/experiment_report.json"
+    },
+    {
+      "label": "图库 B10 预计算合作边",
+      "before_ms": 802.125,
+      "after_ms": 30.072,
+      "source": "warehouse/graph/optimization/profile.json"
+    }
+  ]
+}

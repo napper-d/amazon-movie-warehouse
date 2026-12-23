@@ -15,7 +15,7 @@ interface TimingPanelProps {
   active: Engine
   samples?: Record<Engine, number[]>
   running: boolean
-  progress?: { round: number; total: number } | null
+  progress?: { round: number; total: number; warmup?: boolean } | null
   onSelect: (engine: Engine) => void
 }
 
@@ -50,8 +50,10 @@ export function TimingPanel({
           <h2 className="panel-title">三库耗时</h2>
           <p className="panel-sub">
             {running
+
               ? `连续 ${progress?.total ?? 5} 次取中位数 · 已完成 ${progress?.round ?? 0} 次`
               : '引擎耗时（毫秒） · 点击卡片切换结果'}
+
           </p>
         </div>
         <button className="btn btn-ghost btn-sm" onClick={() => setLog(!log)}>
@@ -59,7 +61,8 @@ export function TimingPanel({
         </button>
         <span className="result-badge">
           {running
-            ? `运行中 ${progress?.round ?? 0}/${progress?.total ?? 5}`
+         
+              : `运行中 ${progress?.round ?? 0}/${progress?.total ?? 5}`
             : okCount > 0
               ? `${okCount} 个引擎返回`
               : '暂无结果'}

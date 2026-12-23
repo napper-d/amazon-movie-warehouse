@@ -75,7 +75,9 @@ const EMPTY_TIMINGS: TimingMap = {
   graph: null,
 }
 
+
 const RUNS = 1
+
 
 function median(values: number[]): number | null {
   if (values.length === 0) return null
@@ -153,7 +155,7 @@ function App() {
   })
   const [activeEngine, setActiveEngine] = useState<Engine>('relational')
   const [running, setRunning] = useState(false)
-  const [progress, setProgress] = useState<{ round: number; total: number } | null>(null)
+  const [progress, setProgress] = useState<{ round: number; total: number; warmup?: boolean } | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [sqlOpen, setSqlOpen] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -268,7 +270,9 @@ function App() {
     let displayEngine: Engine = 'relational'
 
     try {
+
       for (let round = 1; round <= rounds; round += 1) {
+
         const response = await fetch('/api/run', {
           method: 'POST',
           signal: abort.signal,
@@ -279,13 +283,14 @@ function App() {
           }),
         })
         const payload = await response.json()
-        if (seq !== requestRef.current) return
+        if (seq !== requestRef.current) return null
         if (!response.ok || payload.ok === false) {
           throw new Error(payload.error ?? `HTTP ${response.status}`)
         }
-
+       
         const engines = payload.engines as RunResults
         checks.push(compare(engines))
+
         for (const engine of ENGINES) {
           const run = engines[engine.key]
           if (run?.status === 'ok' && typeof run.engine_ms === 'number') {
@@ -303,8 +308,10 @@ function App() {
         }
 
         lastEngines = engines
+
         lastRows = engines[displayEngine]?.rows ?? []
         setProgress({ round, total: rounds })
+
         // 每跑完一轮就刷新页面上的中位数，最终结果在循环结束后写入缓存。
         setResult({
           rows: lastRows,
@@ -498,6 +505,7 @@ function App() {
         </header>
 
         <div className="content">
+
           <div hidden={!batch}>
             <Benchmark current={selectedId} core={health?.core ?? []} />
           </div>
@@ -534,6 +542,7 @@ function App() {
                         : '尚未运行'}
                   </span>
                 </div>
+
               </div>
 
               <div className="query-hero-side">

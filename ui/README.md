@@ -41,10 +41,10 @@ npm run lint
 
 见仓库根目录 `.env.example`：
 
-- `RELATIONAL_DSN`：PostgreSQL 连接串（默认 DataTrust 的 `movie_dw`）
-- `RELATIONAL_SCHEMA`：全量 schema，默认 `relational_full`；DataTrust 对齐时设为 `public`
+- `RELATIONAL_DSN`：PostgreSQL 连接串（默认库 `movie_dw`）
+- `RELATIONAL_SCHEMA`：全量 schema，默认 `relational_full`；使用契约表名时设为 `public`
 - `RELATIONAL_SCOPE`：`sample` 或 `full`；默认 `sample`
-- `NEO4J_URI` / `NEO4J_USER` / `NEO4J_PASSWORD`：Neo4j 连接（默认 DataTrust 的 7687）
+- `NEO4J_URI` / `NEO4J_USER` / `NEO4J_PASSWORD`：Neo4j 连接（默认端口 7687）
 - `DISTRIBUTED_ADAPTER_CMD`：分布式适配器命令；不设置时界面显示“未连接”
 - `UI_BRIDGE_PORT`：桥接端口，默认 8787
 - `DATASET_VERSION`：顶栏展示的数据版本
@@ -63,7 +63,7 @@ DISTRIBUTED_ADAPTER_CMD=docker exec -i -w /repo movie-spark-local python3 wareho
 - 查询头部：当前查询、类别、最快引擎与结果行数
 - 参数区：数字、文本、下拉、开关四类控件，默认值取自 `bench/catalog/queries.yaml`
 - 三库耗时：三张卡片与条形图，位于结果表上方；未连接的引擎显示状态而不是假耗时
-- 每次点击运行会连续执行 5 次，界面按轮次实时刷新，最终展示 5 次的中位数
+- 每次点击运行先预热 1 次（不计入统计），再连续执行 5 次，界面按轮次实时刷新，最终展示 5 次的中位数
 - 每个查询首次打开时自动运行一次并缓存；之后切回同一查询直接复用缓存，只有再次点击“运行查询”才重新执行
 - 结果表：按查询定义渲染列、数字格式与空值；片名等长文本按列的实际可用宽度截断，悬停查看完整内容
 - B14 主表用固定列宽：数字列宽度写死，片名列吃掉剩余宽度，窗口变宽时片名自动变宽；片名最多显示两行再省略
@@ -73,7 +73,7 @@ DISTRIBUTED_ADAPTER_CMD=docker exec -i -w /repo movie-spark-local python3 wareho
 
 ## 口径说明
 
-界面展示的是**5 次连续运行的中位数**（与 `bench/runner.py` 的“预热 + 多次取中位数”口径一致），
+界面展示的是**预热 1 次后连续 5 次正式运行的中位数**（与 `bench/runner.py` 的“预热 + 多次取中位数”口径一致），
 用于减少单次抖动；正式性能数字仍以 `bench/runner.py` 落盘的 CSV/JSON 为准，两者不要混用。
 B14 一行一个命中实体，`products` 聚合该实体的商品版本，展开卡片用于核对版本合并。
 
