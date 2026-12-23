@@ -99,7 +99,7 @@ R1 可按现有协议常驻调用，标准输入和输出均为 UTF-8 JSON Lines
 & $py warehouse/graph/adapter.py --once --query S01 --params '{"entity_id":null,"tconst":"tt0482571"}'
 ~~~
 
-12 条共享查询的参数见 bench/catalog/queries.yaml。S01 会优先使用去掉首尾空格后的非空 tconst，即使 runner 自动填入了默认 entity_id。显式清空两者则返回空数组。S01 三个数组按契约序列化为紧凑 JSON 字符串。--db 仅供 runner 标记数据来源，不切换图实例。接口的 rows、row_count、engine_ms、engine_version 和错误结构由共享基类输出。demo/index.html 的 render(rows,q) 可供组长移植；演示服务只调用图库，不伪造其他库的耗时。当前仓库 ui/ 为静态样例，正式三库联调需 R1 接入各库适配器。
+12 条共享查询的参数见 bench/catalog/queries.yaml。S01 会优先使用去掉首尾空格后的非空 tconst，即使 runner 自动填入了默认 entity_id。显式清空两者则返回空数组。S01 三个数组按契约序列化为紧凑 JSON 字符串。--db 仅供 runner 标记数据来源，不切换图实例。接口的 rows、row_count、engine_ms、engine_version 和错误结构由共享基类输出。demo/index.html 的 render(rows,q) 可供组长移植；演示服务只调用图库，不伪造其他库的耗时。公共工作台通过 `ui/server.py` 调用三库适配器。分别核对各库结果后再比较性能。见[图库质量规则](../../governance/quality_rules/graph.md)和[问题台账](../../governance/issues/graph.md)。
 
 ## 5. 整改后复验与联调
 

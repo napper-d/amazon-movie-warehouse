@@ -1,0 +1,24 @@
+{
+  "dataset_version": "20261202",
+  "entities": 109402,
+  "source_comparison": "pass",
+  "issues": {
+    "year": {
+      "missing": 67589,
+      "different_ids": 0
+    },
+    "tconst": {
+      "missing": 67574,
+      "different_ids": 0
+    },
+    "votes": {
+      "invalid_rows": 8,
+      "different_rows": 0,
+      "yes_above_total": 8,
+      "by_product_class": {
+        "movie": 7,
+        "not_applicable": 1
+      }
+    }
+  }
+}
