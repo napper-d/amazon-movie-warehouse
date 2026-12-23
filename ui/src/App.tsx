@@ -299,11 +299,12 @@ function App() {
         }
 
         if (round === 1 || engines[displayEngine]?.status !== 'ok') {
-          const fastestRun = fastestOf(engines)
-          displayEngine =
-            engines.relational?.status === 'ok'
-              ? 'relational'
-              : (fastestRun?.engine ?? 'relational')
+          // During a staged rollout, one engine can have matches while another
+          // returns zero rows. Keep the discrepancy visible and show the matches.
+          const matched = ENGINES.find(({ key }) =>
+            engines[key]?.status === 'ok' && (engines[key]?.rows?.length ?? 0) > 0,
+          )
+          displayEngine = matched?.key ?? fastestOf(engines)?.engine ?? 'relational'
           setActiveEngine(displayEngine)
         }
 
