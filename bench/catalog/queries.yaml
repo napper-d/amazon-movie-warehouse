@@ -1,5 +1,5 @@
 # 查询目录（机器可读）。参数、输出列与口径见 docs/02_查询目录.md。
-# tier: core=三库必做；coverage=stores 列出的库必做；showcase=图库展示。
+# tier: core=三库必做；coverage=stores 列出的库必做；showcase=专题展示。
 # B01–B14、S01–S03 已补全参数、输出与 golden。
 
 - id: B01
@@ -32,7 +32,7 @@
   category: time
   title: 月度/季度评论量
   tier: coverage
-  stores: [distributed]
+  stores: [relational, distributed, graph]
   params:
     year: {type: int, default: 2010}
     granularity: {type: string, default: month, enum: [month, quarter]}
@@ -46,7 +46,7 @@
   category: time
   title: 周几评论量
   tier: coverage
-  stores: [distributed]
+  stores: [relational, distributed, graph]
   params:
     year_from: {type: int, default: 1900}
     year_to: {type: int, default: 2030}
@@ -128,7 +128,7 @@
   category: relation
   title: 导演—演员合作 TopN
   tier: coverage
-  stores: [graph]
+  stores: [relational, distributed, graph]
   params:
     min_collaborations: {type: int, default: 2}
     top_n: {type: int, default: 20}
@@ -156,7 +156,7 @@
   category: combo
   title: 类型 + 年代统计
   tier: coverage
-  stores: [relational]
+  stores: [relational, distributed, graph]
   params:
     genre_id: {type: string, default: "G_DRAMA"}
     year_from: {type: int, default: 1900}
@@ -170,7 +170,7 @@
   category: lineage
   title: 非电影数据量
   tier: coverage
-  stores: [relational]
+  stores: [relational, distributed, graph]
   output: [v8_class, product_count, share]
   order: [product_count desc, v8_class asc]
   reference: reference/B13.sql
@@ -180,21 +180,21 @@
   category: lineage
   title: 哈利波特系列溯源
   tier: coverage
-  stores: [relational]
+  stores: [relational, distributed, graph]
   params:
     keyword: {type: string, default: "Harry Potter"}
-  output: [entity_id, display_title, year, product_count, review_count, products]
+  output: [entity_id, display_title, year, tconst, imdb_title_type, method, product_count, review_count, products]
   order: []
   reference: reference/B14.sql
   golden: golden/B14.json
   golden_series: golden/B14.series.json
   golden_series_keyword: "Rocky"
-  notes: "标题按大小写不敏感的子串匹配；一行一个命中实体，商品版本聚合为 JSON 对象（键为 asin，含 product_title、v8_class、media_format、review_count），供界面展开核对；排序：年份（空排最后）、标题、entity_id。抽样库中 Harry Potter 只有 1 个实体，另用 Rocky 变体（3 个实体）覆盖多实体排序。注意短关键词可能命中更长单词，样例关键词选整词。"
+  notes: "标题按大小写不敏感的子串匹配；一行一个命中实体，商品版本聚合为 JSON 对象（键为 asin，含 product_title、v8_class、media_format、page_status、review_count），供界面展开核对；排序：年份（空排最后）、标题、entity_id。抽样库中 Harry Potter 只有 1 个实体，另用 Rocky 变体（3 个实体）覆盖多实体排序。注意短关键词可能命中更长单词，样例关键词选整词。"
 - id: S01
   category: showcase
   title: 实体全景
   tier: showcase
-  stores: [graph]
+  stores: [relational, distributed, graph]
   params:
     entity_id: {type: string, default: "EB000L212HC"}
     tconst: {type: string, default: null}
@@ -207,7 +207,7 @@
   category: showcase
   title: 类型内演员组合
   tier: showcase
-  stores: [graph]
+  stores: [relational, distributed, graph]
   params:
     genre_id: {type: string, default: "G_DRAMA"}
     top_n: {type: int, default: 20}
@@ -221,7 +221,7 @@
   category: showcase
   title: 正面评价占比
   tier: showcase
-  stores: [graph]
+  stores: [relational, distributed, graph]
   params:
     genre_id: {type: string, default: null}
     year_from: {type: int, default: 1900}

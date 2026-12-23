@@ -1,55 +1,20 @@
 import type { QueryDef } from '../types'
 
-const GENRES = [
-  { value: 'G_DRAMA', label: '剧情' },
-  { value: 'G_COMEDY', label: '喜剧' },
-  { value: 'G_ACTION_ADVENTURE', label: '动作冒险' },
-  { value: 'G_THRILLER', label: '惊悚' },
-  { value: 'G_ROMANCE', label: '爱情' },
-  { value: 'G_HORROR', label: '恐怖' },
-  { value: 'G_DOCUMENTARY', label: '纪录片' },
-  { value: 'G_ANIMATION', label: '动画' },
-  { value: 'G_SCI_FI', label: '科幻' },
-  { value: 'G_CRIME', label: '犯罪' },
-  { value: 'G_MYSTERY', label: '悬疑' },
-  { value: 'G_FANTASY', label: '奇幻' },
-  { value: 'G_FAMILY', label: '家庭' },
-  { value: 'G_BIOGRAPHY', label: '传记' },
-  { value: 'G_HISTORY', label: '历史' },
-  { value: 'G_WAR', label: '战争' },
-  { value: 'G_WESTERN', label: '西部' },
-  { value: 'G_MUSICAL', label: '歌舞' },
-  { value: 'G_MUSIC', label: '音乐' },
-  { value: 'G_SPORT', label: '体育' },
-  { value: 'G_SHORT', label: '短片' },
-  { value: 'G_FILM_NOIR', label: '黑色电影' },
-  { value: 'G_NEWS', label: '新闻' },
-  { value: 'G_REALITY_TV', label: '真人秀' },
-  { value: 'G_TALK_SHOW', label: '脱口秀' },
-  { value: 'G_GAME_SHOW', label: '游戏节目' },
-]
-
-const ALL_GENRES = [{ value: '', label: '全部类型' }, ...GENRES]
-
 export const QUERIES: QueryDef[] = [
   {
     id: 'B01',
     category: '时间',
     title: '年度电影数',
-    description: '按作品年份统计实体数量，观察电影供给的年度变化。',
+    description:
+      '按上映年份统计有年份的作品实体。默认截至今年，缺失年份和异常值可在治理查询中查看。',
     params: [
       { key: 'year_from', label: '起始年份', type: 'number', defaultValue: 1900 },
-      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: 2030 },
+      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: new Date().getFullYear() },
     ],
     columns: [
       { key: 'year', label: '年份', align: 'right', format: 'year' },
       { key: 'entity_count', label: '实体数', align: 'right', format: 'integer' },
     ],
-    sql: `SELECT year, COUNT(DISTINCT entity_id) AS entity_count
-FROM entity
-WHERE year BETWEEN :year_from AND :year_to
-GROUP BY year
-ORDER BY year;`,
     profile: 'scan',
   },
   {
@@ -59,22 +24,13 @@ ORDER BY year;`,
     description: '按评论时间聚合电影评论量与平均评分。',
     params: [
       { key: 'year_from', label: '起始年份', type: 'number', defaultValue: 1900 },
-      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: 2030 },
+      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: new Date().getFullYear() },
     ],
     columns: [
       { key: 'year', label: '年份', align: 'right', format: 'year' },
       { key: 'review_count', label: '评论数', align: 'right', format: 'integer' },
       { key: 'avg_rating', label: '平均评分', align: 'right', format: 'decimal' },
     ],
-    sql: `SELECT EXTRACT(YEAR FROM r.review_date) AS year,
-       COUNT(*) AS review_count,
-       ROUND(AVG(r.rating), 3) AS avg_rating
-FROM review r
-JOIN product p USING (asin)
-WHERE p.v8_class = 'movie'
-  AND EXTRACT(YEAR FROM r.review_date) BETWEEN :year_from AND :year_to
-GROUP BY 1
-ORDER BY 1;`,
     profile: 'scan',
   },
   {
@@ -99,14 +55,6 @@ ORDER BY 1;`,
       { key: 'period', label: '期间' },
       { key: 'review_count', label: '评论数', align: 'right', format: 'integer' },
     ],
-    sql: `SELECT DATE_TRUNC(:granularity, r.review_date) AS period,
-       COUNT(*) AS review_count
-FROM review r
-JOIN product p USING (asin)
-WHERE p.v8_class = 'movie'
-  AND EXTRACT(YEAR FROM r.review_date) = :year
-GROUP BY 1
-ORDER BY 1;`,
     profile: 'scan',
   },
   {
@@ -116,20 +64,12 @@ ORDER BY 1;`,
     description: '按星期几统计电影评论量，观察观影讨论的周期性。',
     params: [
       { key: 'year_from', label: '起始年份', type: 'number', defaultValue: 1900 },
-      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: 2030 },
+      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: new Date().getFullYear() },
     ],
     columns: [
       { key: 'weekday', label: '星期', align: 'right', format: 'integer' },
       { key: 'review_count', label: '评论数', align: 'right', format: 'integer' },
     ],
-    sql: `SELECT EXTRACT(ISODOW FROM r.review_date) AS weekday,
-       COUNT(*) AS review_count
-FROM review r
-JOIN product p USING (asin)
-WHERE p.v8_class = 'movie'
-  AND EXTRACT(YEAR FROM r.review_date) BETWEEN :year_from AND :year_to
-GROUP BY 1
-ORDER BY 1;`,
     profile: 'scan',
   },
   {
@@ -148,16 +88,6 @@ ORDER BY 1;`,
       { key: 'version_count', label: '版本数', align: 'right', format: 'integer', width: 56 },
       { key: 'review_count', label: '评论数', align: 'right', format: 'integer', width: 56 },
     ],
-    sql: `SELECT e.entity_id, e.display_title, e.year, e.size AS version_count,
-       COUNT(DISTINCT ep.asin) AS product_count,
-       COUNT(DISTINCT r.review_id) AS review_count
-FROM entity e
-LEFT JOIN entity_product ep USING (entity_id)
-LEFT JOIN review r USING (asin)
-WHERE e.display_title ILIKE '%' || :keyword || '%'
-GROUP BY e.entity_id, e.display_title, e.year, e.size
-ORDER BY e.year
-LIMIT :limit;`,
     profile: 'point',
   },
   {
@@ -167,20 +97,13 @@ LIMIT :limit;`,
     description: '按人物查询导演作品数量，可切换严格 IMDb 口径。',
     params: [
       { key: 'person_name', label: '人物姓名', type: 'text', defaultValue: 'Alfred Hitchcock' },
-      { key: 'strict', label: '严格口径', type: 'boolean', defaultValue: true  },
+      { key: 'strict', label: '严格口径', type: 'boolean', defaultValue: true },
     ],
     columns: [
       { key: 'person_id', label: '人物 ID' },
       { key: 'name', label: '姓名' },
       { key: 'directed_count', label: '导演作品数', align: 'right', format: 'integer' },
     ],
-    sql: `SELECT p.person_id, p.name, COUNT(DISTINCT ep.entity_id) AS directed_count
-FROM person p
-JOIN entity_person ep USING (person_id)
-WHERE p.name = :person_name
-  AND ep.role = 'director'
-  AND (:strict = FALSE OR ep.sources IN ('imdb', 'imdb,page'))
-GROUP BY p.person_id, p.name;`,
     profile: 'point',
   },
   {
@@ -190,7 +113,7 @@ GROUP BY p.person_id, p.name;`,
     description: '分别统计全部参演与主演作品数，主演用 billing order 前 5 作为代理。',
     params: [
       { key: 'person_name', label: '人物姓名', type: 'text', defaultValue: 'Charles King' },
-      { key: 'strict', label: '严格口径', type: 'boolean', defaultValue: true  },
+      { key: 'strict', label: '严格口径', type: 'boolean', defaultValue: true },
     ],
     columns: [
       { key: 'person_id', label: '人物 ID' },
@@ -198,18 +121,6 @@ GROUP BY p.person_id, p.name;`,
       { key: 'acted_count', label: '参演作品数', align: 'right', format: 'integer' },
       { key: 'lead_count', label: '主演作品数', align: 'right', format: 'integer' },
     ],
-    sql: `SELECT p.person_id, p.name,
-       COUNT(DISTINCT ep.entity_id) AS acted_count,
-       COUNT(DISTINCT CASE
-         WHEN ep.ordering ~ '^[0-9]+$'
-          AND CAST(ep.ordering AS INTEGER) <= 5
-         THEN ep.entity_id END) AS lead_count
-FROM person p
-JOIN entity_person ep USING (person_id)
-WHERE p.name = :person_name
-  AND ep.role = 'actor'
-  AND (:strict = FALSE OR ep.sources IN ('imdb', 'imdb,page'))
-GROUP BY p.person_id, p.name;`,
     profile: 'point',
   },
   {
@@ -218,21 +129,14 @@ GROUP BY p.person_id, p.name;`,
     title: '类型电影数',
     description: '按类型统计作品数量，严格口径只使用 IMDb 来源。',
     params: [
-      { key: 'genre_id', label: '类型', type: 'select', defaultValue: '', options: ALL_GENRES },
-      { key: 'strict', label: '严格口径', type: 'boolean', defaultValue: true  },
+      { key: 'genre_id', label: '类型', type: 'select', defaultValue: '' },
+      { key: 'strict', label: '严格口径', type: 'boolean', defaultValue: true },
     ],
     columns: [
       { key: 'genre_id', label: '类型 ID' },
       { key: 'name_zh', label: '类型' },
       { key: 'entity_count', label: '实体数', align: 'right', format: 'integer' },
     ],
-    sql: `SELECT g.genre_id, g.name_zh, COUNT(DISTINCT eg.entity_id) AS entity_count
-FROM genre_dim g
-JOIN entity_genre eg USING (genre_id)
-WHERE (:genre_id = '' OR g.genre_id = :genre_id)
-  AND (:strict = FALSE OR eg.source = 'imdb')
-GROUP BY g.genre_id, g.name_zh
-ORDER BY entity_count DESC;`,
     profile: 'scan',
   },
   {
@@ -243,7 +147,7 @@ ORDER BY entity_count DESC;`,
     params: [
       { key: 'min_collaborations', label: '最少合作次数', type: 'number', defaultValue: 2 },
       { key: 'top_n', label: 'TopN', type: 'number', defaultValue: 20 },
-      { key: 'genre_id', label: '限定类型', type: 'select', defaultValue: '', options: ALL_GENRES },
+      { key: 'genre_id', label: '限定类型', type: 'select', defaultValue: '' },
     ],
     columns: [
       { key: 'person1_id', label: '演员 1 ID' },
@@ -252,19 +156,6 @@ ORDER BY entity_count DESC;`,
       { key: 'person2_name', label: '演员 2' },
       { key: 'collaboration_count', label: '合作次数', align: 'right', format: 'integer' },
     ],
-    sql: `SELECT a.person_id AS person1_id, pa.name AS person1_name,
-       b.person_id AS person2_id, pb.name AS person2_name,
-       COUNT(DISTINCT a.entity_id) AS collaboration_count
-FROM entity_person a
-JOIN entity_person b ON a.entity_id = b.entity_id
-JOIN person pa ON pa.person_id = a.person_id
-JOIN person pb ON pb.person_id = b.person_id
-WHERE a.role = 'actor' AND b.role = 'actor'
-  AND a.person_id < b.person_id
-GROUP BY 1, 2, 3, 4
-HAVING COUNT(DISTINCT a.entity_id) >= :min_collaborations
-ORDER BY collaboration_count DESC, person1_id
-LIMIT :top_n;`,
     profile: 'relation',
   },
   {
@@ -283,18 +174,6 @@ LIMIT :top_n;`,
       { key: 'actor_name', label: '演员' },
       { key: 'collaboration_count', label: '合作次数', align: 'right', format: 'integer' },
     ],
-    sql: `SELECT d.person_id AS director_id, pd.name AS director_name,
-       a.person_id AS actor_id, pa.name AS actor_name,
-       COUNT(DISTINCT d.entity_id) AS collaboration_count
-FROM entity_person d
-JOIN entity_person a ON d.entity_id = a.entity_id
-JOIN person pd ON pd.person_id = d.person_id
-JOIN person pa ON pa.person_id = a.person_id
-WHERE d.role = 'director' AND a.role = 'actor'
-GROUP BY 1, 2, 3, 4
-HAVING COUNT(DISTINCT d.entity_id) >= :min_collaborations
-ORDER BY collaboration_count DESC, director_id
-LIMIT :top_n;`,
     profile: 'relation',
   },
   {
@@ -314,17 +193,6 @@ LIMIT :top_n;`,
       { key: 'review_count', label: '评论数', align: 'right', format: 'integer' },
       { key: 'avg_rating', label: '平均评分', align: 'right', format: 'decimal' },
     ],
-    sql: `SELECT e.entity_id, e.display_title, e.year,
-       COUNT(r.review_id) AS review_count,
-       ROUND(AVG(r.rating), 2) AS avg_rating
-FROM entity e
-JOIN entity_product ep USING (entity_id)
-JOIN review r USING (asin)
-GROUP BY e.entity_id, e.display_title, e.year
-HAVING COUNT(r.review_id) >= :min_reviews
-   AND AVG(r.rating) >= :min_rating
-ORDER BY avg_rating DESC, review_count DESC
-LIMIT :top_n;`,
     profile: 'point',
   },
   {
@@ -333,9 +201,9 @@ LIMIT :top_n;`,
     title: '类型 + 年代统计',
     description: '限定类型与年份范围，按年统计作品数、评论量与均分。',
     params: [
-      { key: 'genre_id', label: '类型', type: 'select', defaultValue: 'G_DRAMA', options: GENRES },
+      { key: 'genre_id', label: '类型', type: 'select', defaultValue: 'G_DRAMA' },
       { key: 'year_from', label: '起始年份', type: 'number', defaultValue: 1900 },
-      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: 2030 },
+      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: new Date().getFullYear() },
     ],
     columns: [
       { key: 'year', label: '年份', align: 'right', format: 'year' },
@@ -343,19 +211,6 @@ LIMIT :top_n;`,
       { key: 'review_count', label: '评论数', align: 'right', format: 'integer' },
       { key: 'avg_rating', label: '平均评分', align: 'right', format: 'decimal' },
     ],
-    sql: `SELECT e.year,
-       COUNT(DISTINCT e.entity_id) AS entity_count,
-       COUNT(r.review_id) AS review_count,
-       ROUND(AVG(r.rating), 2) AS avg_rating
-FROM entity e
-JOIN entity_genre eg USING (entity_id)
-LEFT JOIN entity_product ep USING (entity_id)
-LEFT JOIN review r USING (asin)
-WHERE eg.genre_id = :genre_id
-  AND eg.source = 'imdb'
-  AND e.year BETWEEN :year_from AND :year_to
-GROUP BY e.year
-ORDER BY e.year;`,
     profile: 'scan',
   },
   {
@@ -369,12 +224,6 @@ ORDER BY e.year;`,
       { key: 'product_count', label: '商品数', align: 'right', format: 'integer' },
       { key: 'share', label: '占比', align: 'right', format: 'percent' },
     ],
-    sql: `SELECT v8_class,
-       COUNT(*) AS product_count,
-       ROUND(COUNT(*) * 1.0 / SUM(COUNT(*)) OVER (), 4) AS share
-FROM product
-GROUP BY v8_class
-ORDER BY product_count DESC, v8_class;`,
     profile: 'scan',
   },
   {
@@ -382,44 +231,17 @@ ORDER BY product_count DESC, v8_class;`,
     category: '溯源',
     title: '哈利波特系列溯源',
     description: '从关键词回到命中实体与商品版本，回答“这个数字怎么来的”。',
-    params: [
-      { key: 'keyword', label: '关键词', type: 'text', defaultValue: 'Harry Potter'  },
-    ],
+    params: [{ key: 'keyword', label: '关键词', type: 'text', defaultValue: 'Harry Potter' }],
     columns: [
       { key: 'entity_id', label: '实体 ID', width: 112 },
       { key: 'display_title', label: '片名', clip: true, lines: 2 },
       { key: 'year', label: '年份', align: 'right', format: 'year', width: 52 },
+      { key: 'tconst', label: 'IMDb', width: 92 },
+      { key: 'imdb_title_type', label: '作品类型', width: 78 },
+      { key: 'method', label: '合并依据', width: 80 },
       { key: 'product_count', label: '版本数', align: 'right', format: 'integer', width: 52 },
       { key: 'review_count', label: '评论数', align: 'right', format: 'integer', width: 56 },
     ],
-    sql: `WITH matched AS (
-  SELECT entity_id, display_title, year FROM entity
-  WHERE display_title ILIKE '%' || :keyword || '%'
-), product_rows AS (
-  SELECT ep.entity_id, p.asin, p.title AS product_title, p.v8_class,
-         p.media_format, COUNT(r.review_id) AS review_count
-  FROM entity_product ep
-  JOIN product p ON p.asin = ep.asin
-  LEFT JOIN review r ON r.asin = p.asin
-  WHERE ep.entity_id IN (SELECT entity_id FROM matched)
-  GROUP BY ep.entity_id, p.asin, p.title, p.v8_class, p.media_format
-)
-SELECT m.entity_id, m.display_title, m.year,
-       COUNT(pr.asin) AS product_count,
-       COALESCE(SUM(pr.review_count), 0) AS review_count,
-       COALESCE(jsonb_object_agg(
-         pr.asin,
-         jsonb_build_object(
-           'product_title', pr.product_title,
-           'v8_class', pr.v8_class,
-           'media_format', pr.media_format,
-           'review_count', pr.review_count
-         )
-       ) FILTER (WHERE pr.asin IS NOT NULL), jsonb_build_object())::text AS products
-FROM matched m
-LEFT JOIN product_rows pr ON pr.entity_id = m.entity_id
-GROUP BY m.entity_id, m.display_title, m.year
-ORDER BY m.year NULLS LAST, m.display_title, m.entity_id;`,
     profile: 'relation',
   },
   {
@@ -438,28 +260,19 @@ ORDER BY m.year NULLS LAST, m.display_title, m.entity_id;`,
       { key: 'imdb_title_type', label: '类型' },
       { key: 'genres', label: '题材' },
       { key: 'directors', label: '导演' },
-      { key: 'cast', label: '主演' },
+      { key: 'cast', label: '演员名单' },
       { key: 'review_count', label: '评论数', align: 'right', format: 'integer' },
       { key: 'avg_rating', label: '均分', align: 'right', format: 'decimal' },
     ],
-    sql: `MATCH (e:Entity {entity_id: $entity_id})
-OPTIONAL MATCH (e)-[:HAS_GENRE]->(g:Genre)
-OPTIONAL MATCH (e)-[:DIRECTED]-(d:Person)
-OPTIONAL MATCH (e)-[:ACTED_IN]-(a:Person)
-RETURN e.entity_id, e.display_title, e.year, e.runtime_minutes,
-       e.imdb_title_type,
-       collect(DISTINCT g.name) AS genres,
-       collect(DISTINCT d.name) AS directors,
-       collect(DISTINCT a.name) AS cast;`,
     profile: 'point',
   },
   {
     id: 'S02',
     category: '展示',
     title: '类型内演员组合',
-    description: '在指定类型内寻找共同出演最多的演员组合。',
+    description: '按共同出演作品的评论总量排名，同分时优先展示合作次数更多的双人组合。',
     params: [
-      { key: 'genre_id', label: '类型', type: 'select', defaultValue: 'G_DRAMA', options: GENRES },
+      { key: 'genre_id', label: '类型', type: 'select', defaultValue: 'G_DRAMA' },
       { key: 'top_n', label: 'TopN', type: 'number', defaultValue: 20 },
     ],
     columns: [
@@ -470,25 +283,18 @@ RETURN e.entity_id, e.display_title, e.year, e.runtime_minutes,
       { key: 'entity_count', label: '合作作品数', align: 'right', format: 'integer' },
       { key: 'review_count', label: '评论总量', align: 'right', format: 'integer' },
     ],
-    sql: `MATCH (g:Genre {genre_id: $genre_id})<-[:HAS_GENRE]-(e:Entity)
-      <-[:ACTED_IN]-(p1:Person),
-      (e)<-[:ACTED_IN]-(p2:Person)
-WHERE p1.person_id < p2.person_id
-RETURN p1.person_id, p1.name, p2.person_id, p2.name,
-       COUNT(DISTINCT e) AS entity_count
-ORDER BY entity_count DESC
-LIMIT $top_n;`,
     profile: 'relation',
   },
   {
     id: 'S03',
     category: '展示',
     title: '正面评价占比',
-    description: '用 rating >= 4 作为正面评价代理，比较作品的好评比例。',
+    description:
+      '以四星及以上作为好评，仅统计至少 5 条评论且有年份的作品。',
     params: [
-      { key: 'genre_id', label: '类型', type: 'select', defaultValue: '', options: ALL_GENRES },
+      { key: 'genre_id', label: '类型', type: 'select', defaultValue: '' },
       { key: 'year_from', label: '起始年份', type: 'number', defaultValue: 1900 },
-      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: 2030 },
+      { key: 'year_to', label: '结束年份', type: 'number', defaultValue: new Date().getFullYear() },
       { key: 'top_n', label: 'TopN', type: 'number', defaultValue: 20 },
     ],
     columns: [
@@ -498,19 +304,167 @@ LIMIT $top_n;`,
       { key: 'positive_count', label: '正面数', align: 'right', format: 'integer' },
       { key: 'positive_ratio', label: '正面占比', align: 'right', format: 'percent' },
     ],
-    sql: `SELECT e.entity_id, e.display_title,
-       COUNT(r.review_id) AS review_count,
-       SUM(CASE WHEN r.rating >= 4 THEN 1 ELSE 0 END) AS positive_count,
-       ROUND(SUM(CASE WHEN r.rating >= 4 THEN 1 ELSE 0 END) * 100.0
-             / COUNT(r.review_id), 2) AS positive_ratio
-FROM entity e
-JOIN entity_product ep USING (entity_id)
-JOIN review r USING (asin)
-WHERE e.year BETWEEN :year_from AND :year_to
-GROUP BY e.entity_id, e.display_title
-HAVING COUNT(r.review_id) >= 5
-ORDER BY positive_ratio DESC
-LIMIT 20;`,
     profile: 'scan',
   },
 ]
+
+const year = new Date().getFullYear()
+const numberParam = (key: string, label: string, defaultValue: number) => ({
+  key,
+  label,
+  defaultValue,
+  type: 'number' as const,
+})
+const textParam = (key: string, label: string, defaultValue = '') => ({
+  key,
+  label,
+  defaultValue,
+  type: 'text' as const,
+})
+const cols = (labels: Record<string, string>) =>
+  Object.entries(labels).map(([key, label]) => ({ key, label }))
+const movie = { entity_id: '实体 ID', display_title: '片名', year: '年份' }
+const extra = { profile: 'scan' as const }
+const duo = QUERIES.find((q) => q.id === 'S02')!
+QUERIES.push(
+  {
+    ...extra,
+    id: 'A01',
+    category: '探索',
+    title: '高级组合查询',
+    description:
+      '在有年份及评论的作品中同时筛选片名、主创、类型、版本与口碑。人物使用完整姓名，按评论量降序。',
+    params: [
+      textParam('keyword', '片名包含'),
+      textParam('director', '导演'),
+      textParam('actor', '演员'),
+      { key: 'genre_id', label: '类型', type: 'select', defaultValue: '' },
+      numberParam('year_from', '起始年份', 1900),
+      numberParam('year_to', '结束年份', year),
+      numberParam('min_versions', '最少版本', 1),
+      numberParam('min_reviews', '最少评论', 5),
+      numberParam('min_rating', '最低均分', 3),
+      numberParam('min_positive', '最低好评率 (%)', 0),
+      numberParam('top_n', '返回条数', 30),
+    ],
+    columns: [
+      ...cols({ ...movie, version_count: '版本数', review_count: '评论数', avg_rating: '均分' }),
+      { key: 'positive_ratio', label: '四星及以上', format: 'percent' },
+    ],
+  },
+  {
+    ...duo,
+    id: 'G03',
+    title: '三人演员组合',
+    description: '按三人共同出演作品的评论总量排名。组合数量随演员人数增长，大类型可能较慢。',
+    params: [{ ...duo.params[0], defaultValue: 'G_SCI_FI' }, duo.params[1]],
+    columns: [
+      ...duo.columns.slice(0, 4),
+      ...cols({ person3_id: '演员 3 ID', person3_name: '演员 3' }),
+      ...duo.columns.slice(4),
+    ],
+  },
+  {
+    ...extra,
+    id: 'T01',
+    category: '时间',
+    title: '首次评论时间',
+    description:
+      '按每部作品在数据集中最早的评论日期统计首次出现量，仅列有记录的时段。不能推断上映日或网页上线日。周一为 1。',
+    params: [
+      numberParam('year', '年份', 2010),
+      {
+        key: 'granularity',
+        label: '时间粒度',
+        defaultValue: 'month',
+        type: 'select',
+        options: [
+          { value: 'month', label: '月份' },
+          { value: 'quarter', label: '季度' },
+          { value: 'weekday', label: '星期' },
+        ],
+      },
+    ],
+    columns: cols({ period: '时段', entity_count: '作品数' }),
+  },
+  {
+    ...extra,
+    id: 'D01',
+    category: '治理',
+    title: '数据质量总览',
+    description: '统计仓内实体、商品、评论及缺失和冲突记录。未来年份以指定截止年为界。',
+    params: [numberParam('year', '截止年份', year)],
+    columns: cols({
+      entities: '作品',
+      missing_year: '年份缺失',
+      missing_id: 'IMDb ID 缺失',
+      future: '未来年份',
+      conflicts: '年份冲突',
+      products: '商品',
+      reviews: '评论',
+    }),
+  },
+  {
+    ...extra,
+    id: 'D02',
+    category: '治理',
+    title: '异常年份追踪',
+    description: '逐商品核对未来年份、IMDb 匹配与合并规则，最多显示 200 行。未来年份仅标记待核查。',
+    params: [numberParam('year', '截止年份', year)],
+    columns: cols({
+      ...movie,
+      tconst: 'IMDb',
+      method: '合并依据',
+      confidence: '置信度',
+      asin: 'ASIN',
+      title: '商品名',
+      imdb_match_status: '匹配方式',
+    }),
+  },
+  {
+    ...extra,
+    id: 'P01',
+    profile: 'relation',
+    category: '人物',
+    title: '人物作品档案',
+    description: '按人物 ID 区分同名演员和导演，查看署名顺序和作品。',
+    params: [textParam('person_id', '人物 ID', 'nm0454559')],
+    columns: cols({ ...movie, role: '角色', ordering: '署名顺序' }),
+  },
+  {
+    ...extra,
+    id: 'D03',
+    category: '治理',
+    title: '网页采集与分类',
+    description: '按商品采集状态、分类交叉统计。每个 ASIN 只计一次，无法推算重试请求数。',
+    params: [],
+    columns: cols({ page_status: '页面状态', v8_class: '商品分类', product_count: '商品数' }),
+  },
+  {
+    ...extra,
+    id: 'D04',
+    category: '治理',
+    title: '评论质量检查',
+    description: '常规检查覆盖全部评论的评分、日期和有用票数。深度检查额外扫描正文与用户标识，可能需要数分钟。',
+    params: [{ key: 'deep', label: '深度检查正文与用户', type: 'boolean', defaultValue: false }],
+    columns: cols({
+      reviews: '评论数',
+      invalid_rating: '评分异常',
+      missing_date: '日期缺失',
+      invalid_votes: '票数异常',
+      missing_body: '正文缺失',
+      missing_user: '用户缺失',
+    }),
+  },
+)
+
+for (const query of QUERIES) {
+  if (['B09', 'B10', 'S02', 'G03'].includes(query.id)) {
+    query.params.push({
+      key: 'strict',
+      label: '仅 IMDb 支撑的人物关系',
+      type: 'boolean',
+      defaultValue: true,
+    })
+  }
+}
