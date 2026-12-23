@@ -215,7 +215,12 @@ function App() {
       alive = false
     }
   }, [selectedId])
-  const sqlText = templates[variant || activeEngine] ?? '暂未获取到引擎模板'
+  const defaultTemplate =
+    selectedId === 'B14' && activeEngine === 'graph' && templates.graph_titles
+      ? 'graph_titles'
+      : activeEngine
+  const selectedTemplate = variant || defaultTemplate
+  const sqlText = templates[selectedTemplate] ?? '暂未获取到引擎模板'
   const displayRows = result.engines[activeEngine]?.rows ?? []
   const rows =
     selectedId === 'B14' && filter !== '全部'
@@ -656,7 +661,7 @@ function App() {
                 <div>
                   <h2 className="panel-title">查询定义</h2>
                   <p className="panel-sub">
-                    {templates[activeEngine]
+                    {templates[selectedTemplate]
                       ? '引擎查询模板 · 适配器按环境选择优化版本'
                       : '查询模板不可用'}
                   </p>
@@ -679,7 +684,7 @@ function App() {
                   {Object.keys(templates).map((k) => (
                     <button
                       key={k}
-                      aria-pressed={(variant || activeEngine) === k}
+                      aria-pressed={selectedTemplate === k}
                       onClick={() => setVariant(k)}
                     >
                       {k}
