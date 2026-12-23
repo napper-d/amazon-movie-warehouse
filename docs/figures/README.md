@@ -7,8 +7,10 @@
 | PNG | 源文件 | 使用位置 | 状态 |
 | --- | --- | --- | --- |
 | `er_conceptual.png` | 暂无（旧版外部绘图导出） | 《数据存储设计说明》§2.1 | **待改进**：补 PlantUML/Graphviz 源文件 |
+| `storage_collaboration.png` | `storage_collaboration.puml` | 《数据存储设计说明》§1.1 | 已完成 |
 | `star_schema.png` | `star_schema.puml` | 《数据存储设计说明》§2.2 | 已完成 |
 | `graph_schema.png` | `graph_schema.puml` | 《数据存储设计说明》§5.1 | 已完成 |
+| `etl_dataflow.png` | `etl_dataflow.puml` | `etl/项目报告.md` §3 | 已完成 |
 | `perf_three_engine.png` | `perf_three_engine.svg`（`scripts/make_report_charts.py`） | 《项目报告》§1.4 / 《性能对比》§3.1 | 已完成 |
 | `optimization_before_after.png` | `optimization_before_after.svg`（同上） | 《项目报告》§1.4 | 已完成 |
 | `b02_review_trend.png` | `b02_review_trend.svg`（同上） | 《项目报告》§1.4 | 已完成 |
@@ -22,10 +24,10 @@
 PlantUML 需要 Java 21。仓库不提交 `plantuml.jar`，从 [PlantUML Releases](https://github.com/plantuml/plantuml/releases) 下载后执行：
 
 ```powershell
-java "-Dfile.encoding=UTF-8" -jar plantuml.jar -tpng -charset UTF-8 docs/figures/star_schema.puml docs/figures/graph_schema.puml
+java "-Dfile.encoding=UTF-8" -jar plantuml.jar -tpng -charset UTF-8 docs/figures/storage_collaboration.puml docs/figures/star_schema.puml docs/figures/graph_schema.puml docs/figures/etl_dataflow.puml
 ```
 
-PNG 输出到源文件同目录。`star_schema.puml` 和 `graph_schema.puml` 已固定：
+PNG 输出到源文件同目录。`storage_collaboration.puml`、`star_schema.puml`、`graph_schema.puml` 和 `etl_dataflow.puml` 已固定：
 
 - `skinparam backgroundColor #FFFFFF`：白底，适合打印和 PDF。
 - `skinparam defaultFontName "Microsoft YaHei"`：中文字体。

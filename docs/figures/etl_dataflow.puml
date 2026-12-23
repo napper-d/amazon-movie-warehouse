@@ -1,0 +1,73 @@
+﻿@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam dpi 180
+skinparam shadowing false
+skinparam nodesep 50
+skinparam ranksep 55
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+skinparam packageStyle rectangle
+top to bottom direction
+
+title ETL 架构与数据流
+
+package "评论抽取与清洗" as p_review {
+  rectangle "movies.txt.gz\nStanford SNAP 原始评论" as movies
+  rectangle "staging.review_raw\nPostgreSQL 暂存表" as review_raw
+  rectangle "reviews.sqlite\n1,916,021 条逻辑评论" as reviews
+}
+
+package "页面采集与结构化暂存" as p_pages {
+  rectangle "商品页面快照" as snapshots
+  rectangle "Docker/Linux 采集器\n+ 本机 Selenium/Scrapy" as collectors
+  rectangle "归档包" as archive
+  rectangle "crawl 证据\nPostgreSQL 采集库" as crawl
+  rectangle "PDI stage3\n253,059 商品、字段、署名、质量标记" as stage3
+}
+
+package "IMDb 补全" as p_imdb {
+  rectangle "IMDb 冻结表\ntitle.basics / title.crew\nname.basics / title.principals" as imdb
+  rectangle "补全库 enrichment.sqlite\n81,904 匹配、1,421,846 断言" as enrichment
+}
+
+package "v8 分类、实体与关系库" as p_v8 {
+  rectangle "合并库导出\nmerge_extract.sqlite" as merge_export
+  rectangle "products_v8.sqlite\n7 类" as products
+  rectangle "movie_entities.sqlite\n109,402 实体、396,125 判定边" as entities
+  rectangle "movie_graph.sqlite\n类型、人物、11 表" as graph
+}
+
+package "交付" as p_delivery {
+  rectangle "export_share_package.py" as export
+  rectangle "电影数据交付包.sqlite\n10 张业务表" as delivery
+}
+
+movies --> review_raw : PDI 流式解析
+review_raw --> reviews : 评论清洗 v2\n全局文本身份
+
+snapshots --> collectors
+collectors --> archive
+archive --> crawl : 按包导入
+crawl --> stage3 : PDI stage3
+
+imdb --> enrichment : IMDb 匹配与补充
+stage3 --> enrichment
+stage3 --> products : classify_v8.py
+merge_export --> products : IMDb 投影
+
+products --> entities : build_movie_entities.py
+reviews --> entities : 评论去重
+merge_export --> entities : 合并库导出
+
+entities --> graph : build_movie_graph.py
+enrichment --> graph : 补全库
+imdb --> graph : IMDb 演职员
+stage3 --> graph : 页面批次
+
+products --> export
+graph --> export
+reviews --> export
+export --> delivery
+
+@enduml
