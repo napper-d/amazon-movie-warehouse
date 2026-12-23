@@ -1,7 +1,7 @@
 # R4 图数仓运行与验收
 
-> 小组联调环境：本机 Neo4j（`bolt://127.0.0.1:7687`）装载全量图，
-> 与本文的“抽样 17688 / 全量 7687”独立验收口径并存。端点与表名约定见
+> 小组联调环境：本机 Neo4j 全量实例映射到 `bolt://127.0.0.1:17687`（容器 `neo4j-full`），
+> 抽样实例使用 17688；与本文的“抽样 17688 / 全量 17687”独立验收口径一致。端点与表名约定见
 > `docs/10_本地运行环境.md`。
 
 在小组仓库根目录运行以下 PowerShell 命令。独立交付包按原目录结构解压，包含运行所需的共享脚本与目录。数据包与数据库软件另备。图查询始终使用 Bolt，参考 SQL 仅用于独立校验。
@@ -19,10 +19,10 @@ py -3.12 -m venv .venv
 $py = ".\.venv\Scripts\python.exe"
 & $py -m pip install -r warehouse/graph/requirements.txt
 $env:PYTHONUTF8 = "1"
-$env:JAVA_HOME = "D:\jdk-21"
-$sampleHome = 'D:\neo4j-sample'
-$fullHome = 'D:\neo4j-full'
-$env:MOVIE_DATA_DB = 'D:\data\电影数据交付包.sqlite'
+$env:JAVA_HOME = "<JDK21_HOME>"
+$sampleHome = '<neo4j-sample>'
+$fullHome = '<neo4j-full>'
+$env:MOVIE_DATA_DB = '<交付包路径>'
 & $py scripts/verify_package.py
 & $py scripts/make_sample.py
 & $py warehouse/graph/load/export.py --sample

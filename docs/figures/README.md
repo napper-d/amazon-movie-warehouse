@@ -40,7 +40,7 @@ PNG 输出到源文件同目录。`storage_collaboration.puml`、`star_schema.pu
 .\.venv\Scripts\python.exe scripts/make_report_charts.py
 ```
 
-脚本用本机 Edge/Chrome 无头模式把 SVG 渲染为 PNG，不依赖 Python 绘图库；数据版本或 runner 重跑后改 `chart_data_20261223.json` 再执行即可。
+脚本用本机 Edge/Chrome 无头模式把 SVG 渲染为 PNG，不依赖 Python 绘图库；数据版本或重跑基准后更新 `chart_data_20261223.json` 再执行即可。
 
 ## 3. 作图要求
 

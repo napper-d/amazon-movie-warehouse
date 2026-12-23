@@ -10,7 +10,7 @@
 | 2 总体架构 | 三库协同、数据流、存储边界 | R1 | R1 | `R1_项目报告.md` 第 2 章 |
 | 3 关系型 | 模型、DDL、优化前后、适用查询 | R2 | R1 | 已并入 `docs/项目报告.md` §1.1；素材见 `docs/04_存储设计/关系型.md` |
 | 4 分布式 | schema、分区、优化前后、适用查询 | R3 | R1 | 已并入 `docs/项目报告.md` §1.2；素材见 `docs/04_存储设计/分布式.md` |
-| 5 图 | 模型、索引、优化前后、适用查询 | R4 | R1 | `R4_项目报告.md` |
+| 5 图 | 模型、索引、优化前后、适用查询 | R4 | R1 | 已并入 `docs/项目报告.md` §1.3；素材见 `R4_项目报告.md` |
 | 6 性能对比 | 查询集、计时方法、结果、结论 | R1 | R1 | `性能对比.md`、`R1_项目报告.md` 第 6 章 |
 | 7 数据治理 | 质量规则、问题、血缘场景 | R2 初稿 | R1 | `R1_项目报告.md` 第 7 章、`docs/05_数据治理.md`、`governance/` |
 | 8 总结 | 分工、不足、改进 | R1 | R1 | `R1_项目报告.md` 第 8 章 |
@@ -37,18 +37,18 @@
 | 合作网络示例 | B09 golden | Top10 条形图 | 已生成：`docs/figures/b09_collaboration_top10.png` |
 | 优化前后对比 | 各库 `optimization/` | 分组柱状图（对数纵轴） | 已生成：`docs/figures/optimization_before_after.png` |
 
-图表由 `scripts/make_report_charts.py` 从 `docs/figures/chart_data_20261223.json` 和 `bench/catalog/golden/` 生成，同时输出 SVG 源文件和 PNG；数据版本与脚本一并提交。性能图基于 2026-12-23 全量 UI 实测（三库并行），runner 同机重跑后可用同一脚本重生成；当前性能表见 `性能对比.md`。
+图表由 `scripts/make_report_charts.py` 从 `docs/figures/chart_data_20261223.json` 和 `bench/catalog/golden/` 生成，同时输出 SVG 源文件和 PNG；数据版本与脚本一并提交。性能图基于 2026-12-23 全量同日 UI 实测（三库并行），是当前全量性能主口径；如后续重跑基准，更新数据文件后用同一脚本重生成。当前性能表见 `性能对比.md` §3.1。
 
 提交版插图统一放 `docs/figures/`，PNG 由 PlantUML 等外部工具生成，源文件与 PNG 一起提交；正文不写 Mermaid 代码块。现有概念 ER 图的源文件迁移列为待改进，见 `docs/figures/README.md`。
 
 ## 4. 提交前检查
 
-- [ ] R2、R3 核对《项目报告》§1.1、§1.2 的数字与表述，R1 统稿
-- [ ] 第 6 章数字与最终 `summary.csv` 一致
+- [x] 第 3、4 章已并入《项目报告》§1.1、§1.2，R1 统稿；核对提纲保留在第 5 节
+- [x] 第 6 章（报告 §1.4）数字以 2026-12-23 同日全量 UI 实测为准，与 `docs/figures/chart_data_20261223.json` 一致；旧 runner 数字仅作历史留档
 - [ ] PPT 有组员信息、分配比例、三库演示页
 - [x] 图表从最终结果生成，附脚本（`scripts/make_report_charts.py` + `docs/figures/chart_data_20261223.json`）
-- [ ] 插图统一为外部工具生成的 PNG，正文无 Mermaid 代码块
-- [ ] 报告与 PPT 不出现本机绝对路径、凭据和未验证的“全量”表述
+- [x] 插图统一为外部工具生成的 PNG，正文无 Mermaid 代码块（概念 ER 图源文件待补，见 `docs/figures/README.md`）
+- [x] 报告不出现本机绝对路径、凭据和未验证的“全量”表述（PPT 定稿时同样检查）
 
 ## 5. 第 3、4 章核对提纲
 

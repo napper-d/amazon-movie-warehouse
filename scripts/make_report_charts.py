@@ -146,7 +146,7 @@ def chart_perf(data: dict) -> str:
         body,
         900,
         width,
-        "横轴为对数刻度；耗时含并行执行竞争，与 bench/runner.py 顺序计时口径不同，只用于界面实测与量级对照，不作严格排名。",
+        "横轴为对数刻度；三库在同一次 UI 请求内并行执行，耗时含并发竞争；本图是 2026-12-23 同日全量实测主口径，旧的不同日期 runner 记录仅作历史留档。",
     )
     footer(body, 926, width, "数据来源：docs/figures/chart_data_20261223.json；每查询 5 次正式运行的 engine_ms 中位数；三库 rows 逐行一致。")
     return svg(width, height, body)

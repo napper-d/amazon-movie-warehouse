@@ -69,7 +69,7 @@ python -m pip install pyspark==3.5.10 pyarrow -i https://mirrors.aliyun.com/pypi
 `hadoop.dll` 需从 Hadoop winutils 发行包获取。
 
 > **仓库路径必须是纯英文。** Windows 上 JVM 的 `sun.jnu.encoding` 默认为 GBK，
-> 中文路径会导致 `hadoop.dll` 定位失败。建议放在 `C:/dev/amazon-movie-warehouse`。
+> 中文路径会导致 `hadoop.dll` 定位失败。建议放在纯英文路径，例如 `<仓库路径>`。
 
 ### 3.2 配置
 
@@ -85,7 +85,7 @@ MOVIE_DATA_DB=D:/data/交付数据包_20261202/电影数据交付包.sqlite
 ### 3.3 全量装载
 
 ```powershell
-$env:HADOOP_HOME = "C:\dev\amazon-movie-warehouse\warehouse\distributed\load\hadoop-bin"
+$env:HADOOP_HOME = "<仓库路径>\warehouse\distributed\load\hadoop-bin"
 
 # 1. SQLite -> Parquet（约 3 分钟，输出 1.3 GB）
 python warehouse/distributed/load/export_parquet.py
@@ -104,7 +104,7 @@ python scripts/validate_counts.py --engine distributed
 golden 是抽样库的标准答案，必须用抽样数据建一套独立的表：
 
 ```powershell
-$env:HADOOP_HOME = "C:\dev\amazon-movie-warehouse\warehouse\distributed\load\hadoop-bin"
+$env:HADOOP_HOME = "<仓库路径>\warehouse\distributed\load\hadoop-bin"
 $env:DISTRIBUTED_WAREHOUSE = "C:\dev\amazon-movie-warehouse\warehouse\distributed\data\sample_dw"
 $env:DISTRIBUTED_METASTORE = "$env:DISTRIBUTED_WAREHOUSE\metastore_db"
 

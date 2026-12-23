@@ -2,7 +2,7 @@
 
 Spark 的 FileScan 节点会把物理文件路径打进执行计划，例如：
 
-    Location: InMemoryFileIndex(1 paths)[file:/C:/dev/amazon-movie-warehouse/...]
+    Location: InMemoryFileIndex(1 paths)[file:/C:/work/repo/...]
 
 直接把计划写进仓库会泄露开发者的本机目录结构。本模块把这类路径统一
 替换成占位符，保留可读性，不改变任何测量数据。
