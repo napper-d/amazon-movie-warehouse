@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
+<style>text{font-family:"Microsoft YaHei","Segoe UI",sans-serif;}</style>
+<rect width="1600" height="820" fill="#ffffff"/>
+<text x="56.0" y="58.0" font-size="32" fill="#111827" text-anchor="start" font-weight="bold" >B02 年度评论量趋势（抽样 golden）</text>
+<text x="56.0" y="94.0" font-size="17" fill="#6b7280" text-anchor="start" font-weight="normal" >数据集 20261202-sample · 1998–2012 · 按评论年份统计电影评论量</text>
+<line x1="110.0" y1="690.0" x2="1510.0" y2="690.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="96.0" y="695.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="normal" >0</text>
+<line x1="110.0" y1="556.2" x2="1510.0" y2="556.2" stroke="#e5e7eb" stroke-width="1" />
+<text x="96.0" y="561.2" font-size="14" fill="#6b7280" text-anchor="end" font-weight="normal" >2,000</text>
+<line x1="110.0" y1="422.5" x2="1510.0" y2="422.5" stroke="#e5e7eb" stroke-width="1" />
+<text x="96.0" y="427.5" font-size="14" fill="#6b7280" text-anchor="end" font-weight="normal" >4,000</text>
+<line x1="110.0" y1="288.8" x2="1510.0" y2="288.8" stroke="#e5e7eb" stroke-width="1" />
+<text x="96.0" y="293.8" font-size="14" fill="#6b7280" text-anchor="end" font-weight="normal" >6,000</text>
+<line x1="110.0" y1="155.0" x2="1510.0" y2="155.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="96.0" y="160.0" font-size="14" fill="#6b7280" text-anchor="end" font-weight="normal" >8,000</text>
+<line x1="110.0" y1="690.0" x2="1510.0" y2="690.0" stroke="#6b7280" stroke-width="1.5" />
+<polyline points="156.7,687.7 250.0,642.9 343.3,525.4 436.7,543.9 530.0,521.7 623.3,530.0 716.7,473.4 810.0,401.2 903.3,413.0 996.7,287.3 1090.0,338.0 1183.3,330.3 1276.7,344.3 1370.0,277.2 1463.3,232.0" fill="none" stroke="#2563eb" stroke-width="3"/>
+<polygon points="156.7,690.0 156.7,687.7 250.0,642.9 343.3,525.4 436.7,543.9 530.0,521.7 623.3,530.0 716.7,473.4 810.0,401.2 903.3,413.0 996.7,287.3 1090.0,338.0 1183.3,330.3 1276.7,344.3 1370.0,277.2 1463.3,232.0 1463.3,690.0" fill="#2563eb" opacity="0.08"/>
+<circle cx="156.7" cy="687.7" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="156.7" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >1998</text>
+<text x="156.7" y="673.7" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >34</text>
+<circle cx="250.0" cy="642.9" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="250.0" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >1999</text>
+<text x="250.0" y="628.9" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >704</text>
+<circle cx="343.3" cy="525.4" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="343.3" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2000</text>
+<text x="343.3" y="511.4" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >2,462</text>
+<circle cx="436.7" cy="543.9" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="436.7" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2001</text>
+<text x="436.7" y="529.9" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >2,184</text>
+<circle cx="530.0" cy="521.7" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="530.0" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2002</text>
+<text x="530.0" y="507.7" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >2,516</text>
+<circle cx="623.3" cy="530.0" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="623.3" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2003</text>
+<text x="623.3" y="516.0" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >2,392</text>
+<circle cx="716.7" cy="473.4" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="716.7" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2004</text>
+<text x="716.7" y="459.4" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >3,239</text>
+<circle cx="810.0" cy="401.2" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="810.0" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2005</text>
+<text x="810.0" y="387.2" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >4,319</text>
+<circle cx="903.3" cy="413.0" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="903.3" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2006</text>
+<text x="903.3" y="399.0" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >4,142</text>
+<circle cx="996.7" cy="287.3" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="996.7" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2007</text>
+<text x="996.7" y="273.3" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >6,022</text>
+<circle cx="1090.0" cy="338.0" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="1090.0" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2008</text>
+<text x="1090.0" y="324.0" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >5,263</text>
+<circle cx="1183.3" cy="330.3" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="1183.3" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2009</text>
+<text x="1183.3" y="316.3" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >5,378</text>
+<circle cx="1276.7" cy="344.3" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="1276.7" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2010</text>
+<text x="1276.7" y="330.3" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >5,169</text>
+<circle cx="1370.0" cy="277.2" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="1370.0" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2011</text>
+<text x="1370.0" y="263.2" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >6,173</text>
+<circle cx="1463.3" cy="232.0" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="1463.3" y="716.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" >2012</text>
+<text x="1463.3" y="218.0" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" >6,848</text>
+<text x="56.0" y="760.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal" >数据来源：bench/catalog/golden/B02.json（dataset_scope=sample）；golden 用于口径与趋势展示，不代表全量评论量。</text>
+</svg>

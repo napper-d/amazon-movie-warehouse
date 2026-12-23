@@ -31,13 +31,13 @@
 
 | 图表 | 数据来源 | 说明 | 状态 |
 | --- | --- | --- | --- |
-| 三库查询耗时对比 | `bench/results/` | 按查询分组的柱状图 | 待生成 |
-| 年度评论量趋势 | B02 golden | 折线图 | 待生成 |
-| 类型分布 | B08 golden | 条形图 | 待生成 |
-| 合作网络示例 | B09 / S02 | 图或表格 | 待生成 |
-| 优化前后对比 | 各库 `optimization/` | 分组柱状图 | 待生成 |
+| 三库查询耗时对比 | `docs/figures/chart_data_20261223.json`（2026-12-23 UI 全量实测，预热 1 次 + 正式 5 次中位数） | 按查询分组的对数横轴柱状图 | 已生成：`docs/figures/perf_three_engine.png` |
+| 年度评论量趋势 | B02 golden | 折线图 | 已生成：`docs/figures/b02_review_trend.png` |
+| 类型分布 | B08 golden | 条形图 | 已生成：`docs/figures/b08_genre_distribution.png` |
+| 合作网络示例 | B09 golden | Top10 条形图 | 已生成：`docs/figures/b09_collaboration_top10.png` |
+| 优化前后对比 | 各库 `optimization/` | 分组柱状图（对数纵轴） | 已生成：`docs/figures/optimization_before_after.png` |
 
-最终图表以全量 `summary.csv` 为准；生成脚本与数据版本必须一起提交。当前性能表见 `性能对比.md`。
+图表由 `scripts/make_report_charts.py` 从 `docs/figures/chart_data_20261223.json` 和 `bench/catalog/golden/` 生成，同时输出 SVG 源文件和 PNG；数据版本与脚本一并提交。性能图基于 2026-12-23 全量 UI 实测（三库并行），runner 同机重跑后可用同一脚本重生成；当前性能表见 `性能对比.md`。
 
 提交版插图统一放 `docs/figures/`，PNG 由 PlantUML 等外部工具生成，源文件与 PNG 一起提交；正文不写 Mermaid 代码块。现有概念 ER 图的源文件迁移列为待改进，见 `docs/figures/README.md`。
 
@@ -46,7 +46,7 @@
 - [ ] R2、R3 核对《项目报告》§1.1、§1.2 的数字与表述，R1 统稿
 - [ ] 第 6 章数字与最终 `summary.csv` 一致
 - [ ] PPT 有组员信息、分配比例、三库演示页
-- [ ] 图表从最终结果生成，附脚本
+- [x] 图表从最终结果生成，附脚本（`scripts/make_report_charts.py` + `docs/figures/chart_data_20261223.json`）
 - [ ] 插图统一为外部工具生成的 PNG，正文无 Mermaid 代码块
 - [ ] 报告与 PPT 不出现本机绝对路径、凭据和未验证的“全量”表述
 

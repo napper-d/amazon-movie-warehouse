@@ -9,6 +9,11 @@
 | `er_conceptual.png` | 暂无（旧版外部绘图导出） | 《数据存储设计说明》§2.1 | **待改进**：补 PlantUML/Graphviz 源文件 |
 | `star_schema.png` | `star_schema.puml` | 《数据存储设计说明》§2.2 | 已完成 |
 | `graph_schema.png` | `graph_schema.puml` | 《数据存储设计说明》§5.1 | 已完成 |
+| `perf_three_engine.png` | `perf_three_engine.svg`（`scripts/make_report_charts.py`） | 《项目报告》§1.4 / 《性能对比》§3.1 | 已完成 |
+| `optimization_before_after.png` | `optimization_before_after.svg`（同上） | 《项目报告》§1.4 | 已完成 |
+| `b02_review_trend.png` | `b02_review_trend.svg`（同上） | 《项目报告》§1.4 | 已完成 |
+| `b08_genre_distribution.png` | `b08_genre_distribution.svg`（同上） | 《项目报告》§1.4 | 已完成 |
+| `b09_collaboration_top10.png` | `b09_collaboration_top10.svg`（同上） | 《项目报告》§1.4 | 已完成 |
 
 旧的 `docs/04_存储设计/关系型_ER图.svg` 仅作为矢量备份保留，正文不再引用。
 
@@ -26,6 +31,14 @@ PNG 输出到源文件同目录。`star_schema.puml` 和 `graph_schema.puml` 已
 - `skinparam defaultFontName "Microsoft YaHei"`：中文字体。
 - `skinparam dpi 180`：正文放大后仍清晰。
 - `skinparam shadowing false`：避免 PDF 中阴影发灰。
+
+统计图（三库耗时、优化前后、B02/B08/B09）由脚本一次生成 SVG + PNG，数据固化在 `docs/figures/chart_data_20261223.json`：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/make_report_charts.py
+```
+
+脚本用本机 Edge/Chrome 无头模式把 SVG 渲染为 PNG，不依赖 Python 绘图库；数据版本或 runner 重跑后改 `chart_data_20261223.json` 再执行即可。
 
 ## 3. 作图要求
 

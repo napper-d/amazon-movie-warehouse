@@ -13,7 +13,7 @@ interface TimingPanelProps {
   active: Engine
   rowCount: number
   running: boolean
-  progress?: { round: number; total: number } | null
+  progress?: { round: number; total: number; warmup?: boolean } | null
   onSelect: (engine: Engine) => void
 }
 
@@ -46,13 +46,17 @@ export function TimingPanel({
           <h2 className="panel-title">三库耗时</h2>
           <p className="panel-sub">
             {running
-              ? `连续 ${progress?.total ?? 5} 次取中位数 · 已完成 ${progress?.round ?? 0} 次`
-              : '单位毫秒 · 5 次运行取中位数 · 实时数据'}
+              ? progress?.warmup
+                ? '预热 1 次（不计入中位数）…'
+                : `预热完成 · 正式 ${progress?.total ?? 5} 次取中位数 · 已完成 ${progress?.round ?? 0} 次`
+              : '单位毫秒 · 预热 1 次后正式 5 次取中位数 · 实时数据'}
           </p>
         </div>
         <span className="result-badge">
           {running
-            ? `运行中 ${progress?.round ?? 0}/${progress?.total ?? 5}`
+            ? progress?.warmup
+              ? '预热中'
+              : `运行中 ${progress?.round ?? 0}/${progress?.total ?? 5}`
             : okCount > 0
               ? `${okCount} 个引擎返回`
               : '暂无结果'}

@@ -73,6 +73,7 @@ const EMPTY_TIMINGS: TimingMap = {
 }
 
 const RUNS = 5
+const WARMUP_RUNS = 1
 
 function median(values: number[]): number | null {
   if (values.length === 0) return null
@@ -156,7 +157,7 @@ function App() {
   })
   const [activeEngine, setActiveEngine] = useState<Engine>('relational')
   const [running, setRunning] = useState(false)
-  const [progress, setProgress] = useState<{ round: number; total: number } | null>(null)
+  const [progress, setProgress] = useState<{ round: number; total: number; warmup?: boolean } | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [sqlOpen, setSqlOpen] = useState(true)
   const [copied, setCopied] = useState(false)
@@ -226,7 +227,7 @@ function App() {
     let displayEngine: Engine = 'relational'
 
     try {
-      for (let round = 1; round <= RUNS; round += 1) {
+      const requestRun = async (): Promise<RunResults | null> => {
         const response = await fetch('/api/run', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -236,12 +237,25 @@ function App() {
           }),
         })
         const payload = await response.json()
-        if (seq !== requestRef.current) return
+        if (seq !== requestRef.current) return null
         if (!response.ok || payload.ok === false) {
           throw new Error(payload.error ?? `HTTP ${response.status}`)
         }
+        return payload.engines as RunResults
+      }
 
-        const engines = payload.engines as RunResults
+      // 预热：执行但不计入中位数，让适配器、数据库缓存和 Spark 会话先热起来。
+      setProgress({ round: 0, total: RUNS, warmup: true })
+      for (let warmup = 1; warmup <= WARMUP_RUNS; warmup += 1) {
+        const engines = await requestRun()
+        if (!engines) return
+      }
+
+      for (let round = 1; round <= RUNS; round += 1) {
+        setProgress({ round, total: RUNS, warmup: false })
+        const engines = await requestRun()
+        if (!engines) return
+
         for (const engine of ENGINES) {
           const run = engines[engine.key]
           if (run?.status === 'ok' && typeof run.engine_ms === 'number') {
@@ -259,7 +273,7 @@ function App() {
 
         lastEngines = engines
         lastRows = engines[displayEngine]?.rows ?? lastRows
-        setProgress({ round, total: RUNS })
+        setProgress({ round, total: RUNS, warmup: false })
         // 每跑完一轮就刷新页面上的中位数，最终结果在循环结束后写入缓存。
         setResult({
           rows: lastRows,
@@ -435,12 +449,16 @@ function App() {
                 </span>
                 <span>
                   {running
-                    ? `查询中… ${progress?.round ?? 0}/${progress?.total ?? RUNS}`
+                    ? progress?.warmup
+                      ? '预热中…'
+                      : `查询中… ${progress?.round ?? 0}/${progress?.total ?? RUNS}`
                     : `结果 ${result.rows.length} 行`}
                 </span>
                 <span>
                   {running
-                    ? `连续 ${RUNS} 次取中位数，已完成 ${progress?.round ?? 0} 次`
+                    ? progress?.warmup
+                      ? '预热 1 次（不计入中位数）'
+                      : `预热完成 · 正式 ${RUNS} 次取中位数，已完成 ${progress?.round ?? 0} 次`
                     : result.ranAt
                       ? `运行于 ${result.ranAt}`
                       : '尚未运行'}
