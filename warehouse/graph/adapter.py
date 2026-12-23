@@ -43,6 +43,12 @@ def prepare(query_id, overrides):
     if query_id not in CATALOG or query_id not in QUERIES:
         raise ValueError(f"图库不支持 {query_id}")
     params = resolve_params(CATALOG[query_id], overrides)
+    # The extended workbench adds B14 to graph and serializes the ASIN pairs
+    # returned by Cypher. The original catalog has no graph B14 implementation.
+    if query_id == "B14" and "graph" in CATALOG[query_id]["stores"]:
+        terms = resolve_title(params["keyword"])
+        terms["title_term"] = title_key(terms["title_term"])
+        return QUERIES["B14_titles"], terms
     # The shared runner injects the default entity_id even for a tconst-only request.
     if query_id == "S01":
         for key in ("entity_id", "tconst"):

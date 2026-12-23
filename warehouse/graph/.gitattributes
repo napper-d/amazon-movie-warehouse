@@ -1,3 +1,3 @@
 # Keep the two shared resolver files byte-compatible with the 9169 toolkit.
-title_search.py text eol=lf
-series_keyword.csv text eol=lf
+title_search.py text eol=lf whitespace=-blank-at-eof
+series_keyword.csv text eol=lf whitespace=-blank-at-eof

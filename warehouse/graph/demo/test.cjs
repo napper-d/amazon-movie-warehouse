@@ -29,7 +29,8 @@ async function test() {
       return data.rows
     }
     for(const q of ['B01','B02','B05','B06','B07','B08','B09','B10','B11','S01','S02','S03','G03']){
-      const rows = await query(q)
+      // G03 defaults differ between the standalone and shared query catalogs.
+      const rows = await query(q, q==='G03' ? {genre_id:'G_DRAMA'} : {})
       assert.ok(rows.length)
       if(q==='G03'){
         assert.equal(rows[0].review_count,864)
