@@ -40,7 +40,7 @@ COUNTS_PATH = RELATIONAL_DIR / "quality" / "counts.json"
 
 
 def render_ddl(text: str, schema: str) -> str:
-    """把 DDL 里的默认 schema 前缀换成目标 schema（例如 DataTrust 的 public）。"""
+    """把 DDL 里的默认 schema 前缀换成目标 schema（例如 public）。"""
     if schema == DEFAULT_SCHEMA:
         return text
     return text.replace(DEFAULT_SCHEMA, schema)

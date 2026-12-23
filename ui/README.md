@@ -41,10 +41,10 @@ npm run lint
 
 见仓库根目录 `.env.example`：
 
-- `RELATIONAL_DSN`：PostgreSQL 连接串（默认 DataTrust 的 `movie_dw`）
-- `RELATIONAL_SCHEMA`：全量 schema，默认 `relational_full`；DataTrust 对齐时设为 `public`
+- `RELATIONAL_DSN`：PostgreSQL 连接串（默认库 `movie_dw`）
+- `RELATIONAL_SCHEMA`：全量 schema，默认 `relational_full`；使用契约表名时设为 `public`
 - `RELATIONAL_SCOPE`：`sample` 或 `full`；默认 `sample`
-- `NEO4J_URI` / `NEO4J_USER` / `NEO4J_PASSWORD`：Neo4j 连接（默认 DataTrust 的 7687）
+- `NEO4J_URI` / `NEO4J_USER` / `NEO4J_PASSWORD`：Neo4j 连接（默认端口 7687）
 - `DISTRIBUTED_ADAPTER_CMD`：分布式适配器命令；不设置时界面显示“未连接”
 - `UI_BRIDGE_PORT`：桥接端口，默认 8787
 - `DATASET_VERSION`：顶栏展示的数据版本

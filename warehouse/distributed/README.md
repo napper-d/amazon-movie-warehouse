@@ -256,9 +256,9 @@ python bench/runner.py --query B01 --engine distributed `
 - [x] H7 文档（`docs/04_存储设计/分布式.md` 已补全实测结果）
 - [x] H8 环境支持（部署说明、导出脚本、Windows 踩坑记录）
 
-### 6.1 与 DataTrust 对齐
+### 6.1 本地常驻适配器
 
-本机改由常驻容器 `movie-spark-local` 提供适配器，数据放在 Docker 卷 `spark_warehouse`，不再使用 Windows 绑定挂载：
+本机由常驻容器 `movie-spark-local` 提供适配器，数据放在 Docker 卷 `spark_warehouse`，不再使用 Windows 绑定挂载：
 
 ```bash
 docker exec -i -w /repo movie-spark-local python3 warehouse/distributed/adapter.py --serve
