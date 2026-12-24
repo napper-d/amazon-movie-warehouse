@@ -10,7 +10,7 @@
 
 环境变量：
     UI_BRIDGE_PORT          监听端口，默认 8787
-    DATASET_VERSION         展示用数据版本，默认 20261202-sample
+    DATASET_VERSION         展示用数据版本，未配置时显示未知批次
     DISTRIBUTED_ADAPTER_CMD 分布式适配器命令（例如 docker exec -i 容器名 ...），
                             未设置时分布式引擎显示“未连接”
 """
@@ -22,6 +22,8 @@ import os
 import queue
 import shlex
 import socket
+import sqlite3
+from contextlib import closing
 import subprocess
 import sys
 import threading
@@ -37,13 +39,13 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from bench.catalog import catalog_by_id  # noqa: E402
-from scripts.config import load_dotenv  # noqa: E402
+from scripts.config import load_dotenv, get_path  # noqa: E402
 
 load_dotenv()
 
 CATALOG = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
 UI_ENGINES = ("relational", "distributed", "graph")
-DATASET_VERSION = os.environ.get("DATASET_VERSION", "20261202-sample")
+DATASET_VERSION = os.environ.get("DATASET_VERSION", "未知批次")
 REQUEST_TIMEOUT = float(os.environ.get("UI_BRIDGE_TIMEOUT", "180"))
 
 
@@ -312,6 +314,22 @@ def run_query(query_id: str, params: dict[str, Any], engines: list[str]) -> dict
     }
 
 
+def source_info():
+    """Read package metadata only. Never substitute it for engine query results."""
+    try:
+        path = get_path("MOVIE_DATA_DB")
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+            metadata = dict(db.execute("SELECT * FROM metadata"))
+            genres = [{"value": key, "label": name} for key, name in
+                      db.execute("SELECT genre_id, name_zh FROM genre_dim ORDER BY genre_id")]
+            return {"genres": genres, "metadata": {
+                k: metadata.get(k) for k in ("source_rows", "review_rows", "review_identity",
+                    "generated_at", "product_classification", "movie_graph", "review_clean")
+            }}
+    except (KeyError, sqlite3.Error, OSError, ValueError):
+        return {"genres": [], "metadata": {}}
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "MovieDWBridge/1.0"
 
@@ -334,6 +352,8 @@ class Handler(BaseHTTPRequestHandler):
                     "ok": True,
                     "dataset_version": DATASET_VERSION,
                     "engines": engine_health(),
+                    "source": source_info(),
+                    "core": [q for q, e in CATALOG.items() if e.get("tier") == "core"],
                     "adapters": {
                         key: {
                             "running": proc.proc is not None and proc.proc.poll() is None,
@@ -343,6 +363,19 @@ class Handler(BaseHTTPRequestHandler):
                     },
                 },
             )
+            return
+        if self.path.startswith("/api/templates/"):
+            qid = self.path.split("/")[-1]
+            if qid not in CATALOG:
+                self._send(404, {"error": "未知查询"})
+                return
+            templates = {}
+            for engine in UI_ENGINES:
+                ext = ".cypher" if engine == "graph" else ".sql"
+                folder = REPO_ROOT / "warehouse" / engine / "queries"
+                for path in sorted(folder.glob(qid + "*" + ext)):
+                    templates[engine + path.stem[len(qid):]] = path.read_text(encoding="utf-8")
+            self._send(200, templates)
             return
         if self.path == "/api/catalog":
             self._send(
