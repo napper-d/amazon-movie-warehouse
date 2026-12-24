@@ -1,0 +1,76 @@
+- id: G03
+  title: 三人演员组合
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+    genre_id: {type: string, default: "G_SCI_FI"}
+    strict: {type: bool, default: true}
+    top_n: {type: int, default: 20}
+  output: [person1_id, person1_name, person2_id, person2_name, person3_id, person3_name, entity_count, review_count]
+- id: A01
+  title: 高级组合查询
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+    keyword: {type: string, default: ""}
+    director: {type: string, default: ""}
+    actor: {type: string, default: ""}
+    genre_id: {type: string, default: null}
+    year_from: {type: int, default: 1900}
+    year_to: {type: int, default: 2030}
+    min_versions: {type: int, default: 1}
+    min_reviews: {type: int, default: 5}
+    min_rating: {type: float, default: 3.0}
+    min_positive: {type: int, default: 0}
+    top_n: {type: int, default: 30}
+  output: [entity_id, display_title, year, version_count, review_count, avg_rating, positive_ratio]
+- id: T01
+  title: 首次评论时间
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+    year: {type: int, default: 2010}
+    granularity: {type: string, default: "month"}
+  output: [period, entity_count]
+- id: D01
+  title: 数据质量
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+    year: {type: int, default: 2026}
+  output: [entities, missing_year, missing_id, future, conflicts, products, reviews]
+- id: D02
+  title: 异常年份追踪
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+    year: {type: int, default: 2026}
+  output: [entity_id, display_title, year, tconst, method, confidence, asin, title, imdb_match_status]
+- id: R01
+  title: 评论文本分析
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+    entity_id: {type: string, default: "EB000E1MTYK"}
+    top_n: {type: int, default: 200}
+  output: [entity_id, asin, review_id, reviewer_id, profile_name, review_date, rating, helpful_yes, helpful_total, summary, body]
+- id: P01
+  title: 人物作品
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+    person_id: {type: string, default: "nm0454559"}
+  output: [entity_id, display_title, year, role, ordering]
+- id: D03
+  title: 网页采集与分类
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+  output: [page_status, v8_class, product_count]
+- id: D04
+  title: 评论质量检查
+  tier: extension
+  stores: [relational, distributed, graph]
+  params:
+    deep: {type: bool, default: false}
+  output: [reviews, invalid_rating, missing_date, invalid_votes, missing_body, missing_user]
