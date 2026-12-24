@@ -33,7 +33,7 @@ from scripts.config import load_dotenv  # noqa: E402
 
 
 CORE_QUERIES = ("B01", "B02", "B05", "B06", "B07", "B08", "B09", "B11")
-SAMPLE_QUERIES = ("B12", "B13", "B14")
+SAMPLE_QUERIES = ("B12", "B13", "B14", "B03", "B04", "B10", "S01", "S02", "S03", "G03", "A01", "T01", "D01", "D02", "D03", "D04", "R01", "P01")
 DEFAULT_SCHEMA = "relational_full"
 SAMPLE_TABLES = {
     "entity": "dim_entity",
