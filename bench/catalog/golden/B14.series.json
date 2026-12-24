@@ -3,7 +3,7 @@
   "dataset_version": "20261202-sample",
   "source_dataset_version": "20261202",
   "dataset_scope": "sample",
-  "source_db": "data/sample.sqlite",
+  "source_db": "sample.sqlite",
   "params": {
     "keyword": "Rocky"
   },
@@ -11,6 +11,9 @@
     "entity_id",
     "display_title",
     "year",
+    "tconst",
+    "imdb_title_type",
+    "method",
     "product_count",
     "review_count",
     "products"
@@ -21,25 +24,34 @@
       "entity_id": "EB00022LJ4M",
       "display_title": "Rocky Jones, Space Ranger - Beyond The Moon (Plus Two Bonus Max Fleischer-Animated Superman Episodes)",
       "year": 1954,
+      "tconst": "tt0045553",
+      "imdb_title_type": "tvMovie",
+      "method": "tconst",
       "product_count": 1,
       "review_count": 2,
-      "products": "{\"B00022LJ4M\":{\"product_title\":\"Rocky Jones, Space Ranger - Beyond The Moon (Plus Two Bonus Max Fleischer-Animated Superman Episodes)\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"review_count\":2}}"
+      "products": "{\"B00022LJ4M\":{\"product_title\":\"Rocky Jones, Space Ranger - Beyond The Moon (Plus Two Bonus Max Fleischer-Animated Superman Episodes)\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"page_status\":\"valid_product\",\"review_count\":2}}"
     },
     {
       "entity_id": "EB0006IUE8Y",
       "display_title": "Rocky Jones, Space Ranger - Silver Needle In The Sky (Plus Two Bonus Max Fleischer-Animated Superman Episodes)",
       "year": 1954,
+      "tconst": "tt0046316",
+      "imdb_title_type": "tvMovie",
+      "method": "tconst",
       "product_count": 1,
       "review_count": 1,
-      "products": "{\"B0006IUE8Y\":{\"product_title\":\"Rocky Jones, Space Ranger - Silver Needle In The Sky (Plus Two Bonus Max Fleischer-Animated Superman Episodes)\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"review_count\":1}}"
+      "products": "{\"B0006IUE8Y\":{\"product_title\":\"Rocky Jones, Space Ranger - Silver Needle In The Sky (Plus Two Bonus Max Fleischer-Animated Superman Episodes)\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"page_status\":\"valid_product\",\"review_count\":1}}"
     },
     {
       "entity_id": "EB0006IUE8O",
       "display_title": "Rocky Jones, Space Ranger: Manhunt in Space",
       "year": 1956,
+      "tconst": "tt0047211",
+      "imdb_title_type": "tvMovie",
+      "method": "tconst",
       "product_count": 1,
       "review_count": 2,
-      "products": "{\"B0006IUE8O\":{\"product_title\":\"Rocky Jones, Space Ranger: Manhunt in Space\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"review_count\":2}}"
+      "products": "{\"B0006IUE8O\":{\"product_title\":\"Rocky Jones, Space Ranger: Manhunt in Space\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"page_status\":\"valid_product\",\"review_count\":2}}"
     }
   ]
 }

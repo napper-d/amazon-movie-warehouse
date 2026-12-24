@@ -6,7 +6,7 @@ WITH matched AS (
   SELECT
     entity_id,
     display_title,
-    year
+    year, tconst, imdb_title_type, method
   FROM entity
   WHERE display_title IS NOT NULL
     AND instr(lower(display_title), lower(:keyword)) > 0
@@ -17,7 +17,7 @@ product_rows AS (
     p.asin,
     p.title AS product_title,
     p.v8_class,
-    p.media_format,
+    p.media_format, p.page_status,
     (SELECT COUNT(*) FROM review AS r WHERE r.asin = p.asin) AS review_count
   FROM entity_product AS ep
   JOIN product AS p ON p.asin = ep.asin
@@ -26,7 +26,7 @@ product_rows AS (
 SELECT
   m.entity_id AS entity_id,
   m.display_title AS display_title,
-  m.year AS year,
+  m.year AS year, m.tconst, m.imdb_title_type, m.method,
   COUNT(pr.asin) AS product_count,
   COALESCE(SUM(pr.review_count), 0) AS review_count,
   COALESCE(
@@ -35,7 +35,7 @@ SELECT
       json_object(
         'product_title', pr.product_title,
         'v8_class', pr.v8_class,
-        'media_format', pr.media_format,
+        'media_format', pr.media_format, 'page_status', pr.page_status,
         'review_count', pr.review_count
       )
     ) FILTER (WHERE pr.asin IS NOT NULL),
@@ -43,7 +43,7 @@ SELECT
   ) AS products
 FROM matched AS m
 LEFT JOIN product_rows AS pr ON pr.entity_id = m.entity_id
-GROUP BY m.entity_id, m.display_title, m.year
+GROUP BY m.entity_id, m.display_title, m.year, m.tconst, m.imdb_title_type, m.method
 ORDER BY
   (m.year IS NULL),
   m.year ASC,

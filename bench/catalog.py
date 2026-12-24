@@ -117,7 +117,11 @@ def load_catalog(path: Path) -> list[dict[str, Any]]:
 
 
 def catalog_by_id(path: Path) -> dict[str, dict[str, Any]]:
-    return {entry["id"]: entry for entry in load_catalog(path)}
+    entries = load_catalog(path)
+    extra = path.with_name("extensions.yaml")
+    if path.name == "queries.yaml" and extra.is_file():
+        entries.extend(load_catalog(extra))
+    return {entry["id"]: entry for entry in entries}
 
 
 def default_params(entry: dict[str, Any]) -> dict[str, Any]:

@@ -124,6 +124,8 @@ class AdapterProcess:
 
     # -- 请求 ---------------------------------------------------------
     def request(self, payload: dict[str, Any], timeout: float = REQUEST_TIMEOUT) -> dict[str, Any]:
+        if payload.get("query_id") == "D04" and payload.get("params", {}).get("deep") is True:
+            timeout = max(timeout, 360)
         with self.lock:
             self._start()
             assert self.proc is not None and self.proc.stdin is not None
@@ -239,6 +241,20 @@ def run_query(query_id: str, params: dict[str, Any], engines: list[str]) -> dict
         raise KeyError(f"未知查询 {query_id}")
 
     stores = set(entry.get("stores") or [])
+    if query_id == "S01" and str(params.get("entity_id", "")).strip().startswith("tt"):
+        params = {"tconst": params["entity_id"].strip(), "entity_id": None}
+    if any(key in params and not 1 <= int(params[key]) <= 1000 for key in ("top_n", "limit")):
+        raise ValueError("返回条数应为 1 到 1000")
+    if params.get("granularity", "month") not in (["month", "quarter", "weekday"] if query_id == "T01" else ["month", "quarter"]):
+        raise ValueError("无效的时间粒度")
+    if not 0 <= float(params.get("min_rating", 0)) <= 5 or not 0 <= float(params.get("min_positive", 0)) <= 100:
+        raise ValueError("均分应在 0 到 5 之间，好评率应在 0 到 100 之间")
+    if any(float(params.get(key, 0)) < 0 for key in ("min_versions", "min_reviews", "min_collaborations")):
+        raise ValueError("数量不能为负数")
+    if int(params.get("year_from", 0)) > int(params.get("year_to", 9999)):
+        raise ValueError("起始年份不能晚于结束年份")
+    if not all(isinstance(e, str) and e in UI_ENGINES for e in engines) or len(engines) > 3:
+        raise ValueError("引擎参数无效")
 
     def run_one(engine: str) -> tuple[str, dict[str, Any]]:
         if engine not in UI_ENGINES:
@@ -366,6 +382,9 @@ class Handler(BaseHTTPRequestHandler):
 
         try:
             payload = run_query(query_id, params, engines)
+        except (ValueError, TypeError) as exc:
+            self._send(400, {"error": str(exc)})
+            return
         except KeyError as exc:
             self._send(404, {"ok": False, "error": str(exc)})
             return
