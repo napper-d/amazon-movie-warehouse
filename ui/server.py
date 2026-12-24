@@ -29,7 +29,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -42,6 +42,12 @@ from bench.catalog import catalog_by_id  # noqa: E402
 from scripts.config import load_dotenv, get_path  # noqa: E402
 
 load_dotenv()
+
+if os.environ.get("UI_POSTGRES_HOST"):
+    from psycopg.conninfo import make_conninfo
+    os.environ["RELATIONAL_DSN"] = make_conninfo(
+        os.environ["RELATIONAL_DSN"], host=os.environ["UI_POSTGRES_HOST"], port=5432
+    )
 
 CATALOG = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
 UI_ENGINES = ("relational", "distributed", "graph")
@@ -330,8 +336,19 @@ def source_info():
         return {"genres": [], "metadata": {}}
 
 
-class Handler(BaseHTTPRequestHandler):
+class Handler(SimpleHTTPRequestHandler):
     server_version = "MovieDWBridge/1.0"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(REPO_ROOT / "ui/dist"), **kwargs)
+
+    def list_directory(self, path):
+        self.send_error(404)
+
+    def do_HEAD(self):
+        if os.environ.get("UI_SERVE_DIST") == "1":
+            return super().do_HEAD()
+        self.send_error(404)
 
     def log_message(self, fmt: str, *args: Any) -> None:
         sys.stderr.write("[bridge] " + fmt % args + "\n")
@@ -393,6 +410,8 @@ class Handler(BaseHTTPRequestHandler):
                 },
             )
             return
+        if os.environ.get("UI_SERVE_DIST") == "1" and not self.path.startswith("/api/"):
+            return super().do_GET()
         self._send(404, {"ok": False, "error": "not found"})
 
     def do_POST(self) -> None:  # noqa: N802

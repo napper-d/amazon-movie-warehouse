@@ -1,0 +1,62 @@
+name: movie-warehouse
+services:
+  postgres:
+    image: postgres:16-alpine
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "movie_dw"]
+      interval: 3s
+      retries: 30
+  graph:
+    image: neo4j:5.26-community
+    ports: ["127.0.0.1:7687:7687", "127.0.0.1:7474:7474"]
+    volumes: ["graphdata:/data"]
+    environment:
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/7687'"]
+      interval: 5s
+      retries: 30
+  bridge:
+    build: .
+    init: true
+    depends_on:
+      postgres: {condition: service_healthy}
+      graph: {condition: service_healthy}
+    ports: ["127.0.0.1:5173:8787", "127.0.0.1:8787:8787"]
+    environment:
+      UI_SERVE_DIST: "1"
+      MOVIE_DATA_DB: /data-source/package.sqlite
+      RELATIONAL_DSN: ${RELATIONAL_DSN:?Set RELATIONAL_DSN in .env}
+      UI_POSTGRES_HOST: postgres
+      RELATIONAL_SCOPE: ${RELATIONAL_SCOPE:-full}
+      RELATIONAL_SCHEMA: ${RELATIONAL_SCHEMA:-public}
+      NEO4J_URI: bolt://graph:7687
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env}
+      NEO4J_DATABASE: ${NEO4J_DATABASE:-neo4j}
+      DATASET_VERSION: ${DATASET_VERSION:-20261202}
+      DISTRIBUTED_ADAPTER_CMD: python3 warehouse/distributed/adapter.py --serve
+      DISTRIBUTED_WAREHOUSE: /data
+      DISTRIBUTED_METASTORE: /data/metastore_db
+      SPARK_DRIVER_MEMORY: 4g
+    volumes:
+      - sparkdata:/data
+      - type: bind
+        source: ${MOVIE_DATA_DB:?Set MOVIE_DATA_DB in .env}
+        target: /data-source/package.sqlite
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./ui/server.py:/repo/ui/server.py:ro
+      - ./ui/dist:/repo/ui/dist:ro
+      - ./scripts:/repo/scripts:ro
+      - ./warehouse:/repo/warehouse:ro
+      - ./bench:/repo/bench:ro
+volumes:
+  pgdata: {external: true, name: datatrust_pgdata}
+  graphdata: {external: true, name: datatrust_neo4jdata}
+  sparkdata: {external: true, name: spark_warehouse}
