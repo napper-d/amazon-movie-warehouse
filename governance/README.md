@@ -17,6 +17,15 @@
 | [B14 关系型血缘](lineage/B14-relational.md) | 从交付包追到 PostgreSQL、查询输出和 golden 验收的示例 |
 | [PostgreSQL 最终全量复测](../warehouse/relational/optimization/final_benchmark.md) | 供 R1 汇总的 8 条核心查询耗时、行数和哈希核对 |
 
+## R3 Spark 分布式交接
+
+| 材料 | 内容 |
+| --- | --- |
+| [Spark 分布式质量规则](quality_rules/distributed.md) | 10 张表行数、主键、外键、值域与分区覆盖；35 项通过、6 项信息项 |
+| [Spark 分布式问题台账](issues/distributed.md) | DIST-DQ-001～007 的发现、处置、复核命令与源数据缺失限制 |
+| [B02 分布式血缘](lineage/B02-distributed.md) | 从交付包追到 Parquet 分区、Spark 外部表、查询与 golden 的示例 |
+| [Spark 最终全量复测](../warehouse/distributed/optimization/final_benchmark.md) | 全量 8 条核心查询耗时、行数和哈希核对 |
+
 ## R4 Neo4j 交接
 
 | 材料 | 内容 |

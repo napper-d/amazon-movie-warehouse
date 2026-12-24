@@ -45,12 +45,12 @@ $importDir = '..\runtime\neo4j-community-5.26.12\import'
 
 R1 继续发送原始关键词，无需向适配器传入内部参数。图适配器使用与三库工具同版的 `title_search.py` 和 `series_keyword.csv`。独立放在图目录，便于单库部署，验收脚本会检查两个文件与工具版的 SHA-256。公共解析模块统一后可复用同一实现。
 
-详见 [B05 数据血缘与查询口径](../../governance/lineage/B05-graph.md)。在 `055c56c` 的主分支目录中，B14 由关系库承担。[PR #13](https://github.com/napper-d/amazon-movie-warehouse/pull/13) 将 B14 扩展至三库。
+详见 [B05 数据血缘与查询口径](../../governance/lineage/B05-graph.md)。当前主分支中 B14 仍由关系库承担；[PR #13](https://github.com/napper-d/amazon-movie-warehouse/pull/13) 尚未合并，合入后 B14 才扩展至三库并启用图库兼容分支。
 
 ## B14 兼容性复验
 
 合入该查询目录及其 SQLite 参考 SQL 后，在全量环境执行 `python warehouse/graph/quality/check_b14.py`。图库复用 B05 的片名解析，按 B14 契约返回作品、商品清单及评论指标。脚本核对中英文、同名多实体、无匹配和嵌套商品字段等 9 组结果。公共界面传入原始关键词，各库分别执行。仅图库装有扩展表时，中文查询会出现行数差异，不能用这些输入比较三库耗时。
 
-本次[工作台联调记录](quality/pr13_integration.json)列出使用的提交版本、25 项页面查询和 1 项仅接口查询的默认行数，以及两组中文输入的实际差异。三库对比在合并测试目录中运行 `python scripts/check_workbench.py`，真实数据版本均为 `20261202`。
+本次[工作台联调记录](quality/pr13_integration.json)是合并 PR #13 前的集成验证，列出当时使用的提交版本、25 项页面查询和 1 项仅接口查询的默认行数，以及两组中文输入的实际差异；当前主分支尚未包含这些扩展查询。三库对比在合并测试目录中运行 `python scripts/check_workbench.py`，真实数据版本均为 `20261202`。
 
 Information courtesy of IMDb (https://www.imdb.com). Used with permission.
