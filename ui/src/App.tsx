@@ -155,7 +155,7 @@ function App() {
   })
   const [activeEngine, setActiveEngine] = useState<Engine>('relational')
   const [running, setRunning] = useState(false)
-  const [progress, setProgress] = useState<{ round: number; total: number; warmup?: boolean } | null>(null)
+  const [progress, setProgress] = useState<{ round: number; total: number } | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [sqlOpen, setSqlOpen] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -292,7 +292,7 @@ function App() {
         if (!response.ok || payload.ok === false) {
           throw new Error(payload.error ?? `HTTP ${response.status}`)
         }
-       
+
         const engines = payload.engines as RunResults
         checks.push(compare(engines))
 

@@ -3,7 +3,7 @@
   tier: extension
   stores: [relational, distributed, graph]
   params:
-    genre_id: {type: string, default: "G_SCI_FI"}
+    genre_id: {type: string, default: "G_DRAMA"}
     strict: {type: bool, default: true}
     top_n: {type: int, default: 20}
   output: [person1_id, person1_name, person2_id, person2_name, person3_id, person3_name, entity_count, review_count]

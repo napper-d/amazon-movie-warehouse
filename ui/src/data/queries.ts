@@ -357,7 +357,7 @@ QUERIES.push(
     id: 'G03',
     title: '三人演员组合',
     description: '按三人共同出演作品的评论总量排名。组合数量随演员人数增长，大类型可能较慢。',
-    params: [{ ...duo.params[0], defaultValue: 'G_SCI_FI' }, duo.params[1]],
+    params: [{ ...duo.params[0], defaultValue: 'G_DRAMA' }, duo.params[1]],
     columns: [
       ...duo.columns.slice(0, 4),
       ...cols({ person3_id: '演员 3 ID', person3_name: '演员 3' }),

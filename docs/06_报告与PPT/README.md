@@ -24,7 +24,7 @@
 | 1 | 封面：题目、组员姓名/学号/分工与 25% 贡献比例 | R1 |
 | 2 | 数据来源与上游 ETL（占比较小，讲清口径） | R1 |
 | 3 | 三库协同总体架构 | R1 |
-| 4 | 查询设计：课程要求逐类映射 B01–B14 / S01–S03，统一计时口径 | R1 |
+| 4 | 查询设计：三库 26 项全覆盖、8 条核心对比集与计时口径 | R1 |
 | 5 | 关系型：星型模型、汇总表/物化视图、B09 效果 | R2 |
 | 6 | 分布式：Spark + Parquet 分区、裁剪与合并、负优化 | R3 |
 | 7 | 图数据库：节点/关系、索引与预计算、B10 效果 | R4 |
@@ -39,7 +39,7 @@
 
 | 图表 | 数据来源 | 说明 | 状态 |
 | --- | --- | --- | --- |
-| 三库查询耗时对比 | `docs/figures/chart_data_20261223.json`（2026-12-23 UI 全量实测，预热 1 次 + 正式 5 次中位数） | 按查询分组的对数横轴柱状图 | 已生成：`docs/figures/perf_three_engine.png` |
+| 三库查询耗时对比 | `docs/figures/chart_data_20261223.json`（2026-12-23 UI 全量实测，旧版 UI 采集口径为预热 1 次 + 正式 5 次中位数） | 按查询分组的对数横轴柱状图 | 已生成：`docs/figures/perf_three_engine.png` |
 | 年度评论量趋势 | B02 golden | 折线图 | 已生成：`docs/figures/b02_review_trend.png` |
 | 类型分布 | B08 golden | 条形图 | 已生成：`docs/figures/b08_genre_distribution.png` |
 | 合作网络示例 | B09 golden | Top10 条形图 | 已生成：`docs/figures/b09_collaboration_top10.png` |
