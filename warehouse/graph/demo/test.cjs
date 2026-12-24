@@ -29,13 +29,33 @@ async function test() {
       return data.rows
     }
     for(const q of ['B01','B02','B05','B06','B07','B08','B09','B10','B11','S01','S02','S03','G03']){
-      const rows = await query(q)
+      // G03 defaults differ between the standalone and shared query catalogs.
+      const rows = await query(q, q==='G03' ? {genre_id:'G_DRAMA'} : {})
       assert.ok(rows.length)
       if(q==='G03'){
         assert.equal(rows[0].review_count,864)
         assert.ok((await page.locator('.row').first().innerText()).includes(rows[0].person3_name))
       }
     }
+    for (const [keyword, id] of [['罗马假日','EB00003CXCD'], ['霸王别姬','E6303187196'],
+                                  ['阿凡达','EB002VPE1AW'], ['致命魔术','EB000L212HC']]) {
+      const rows=await query('B05',{keyword})
+      assert.deepEqual(rows.map(r=>r.entity_id),[id])
+      assert.equal(await page.inputValue('[name=keyword]'),keyword)
+      assert.ok((await page.locator('tbody').innerText()).includes(rows[0].display_title))
+      assert.ok(await page.locator('#trail').isVisible())
+      assert.equal(await page.locator('#products code').count(),rows[0].product_count)
+      assert.equal(await page.locator('.trace strong').last().textContent(),rows[0].review_count+' 条评论')
+      if(keyword==='致命魔术'){
+        assert.deepEqual(await page.locator('#products code').allTextContents(),
+                         ['B000L212HC · 0 条评论','B000LC55F2 · 497 条评论'])
+        if(process.env.R4_B05_SCREENSHOT)await page.screenshot({path:process.env.R4_B05_SCREENSHOT,fullPage:true})
+      }
+    }
+    const hp=await query('B05',{keyword:'哈利·波特',limit:'100'})
+    assert.equal(hp.length,48)
+    assert.ok(await page.locator('#trail').isHidden())
+    assert.deepEqual(await query('B05',{keyword:'Harry Potter',limit:'100'}),hp)
     const [empty]=await query('S01',{tconst:'tt0036474'})
     assert.deepEqual([empty.entity_id,empty.review_count,empty.avg_rating],['E0307554066',0,null])
     assert.ok((await page.locator('tbody').innerText()).includes('—'))
@@ -43,7 +63,7 @@ async function test() {
     assert.deepEqual(await query('S01',{tconst:'tt_NOT_FOUND'}),[])
     assert.deepEqual(await query('G03',{genre_id:'G_UNKNOWN'}),[])
     assert.deepEqual(errors,[])
-    console.log('PASS 13 queries + 4 UI cases')
+    console.log('PASS 13 queries + 4 UI cases + 6 B05 title searches')
   } finally { await browser.close() }
 }
 test().catch(e=>{ console.error(e); process.exitCode=1 })

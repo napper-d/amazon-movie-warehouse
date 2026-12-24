@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "lookup_sha256": "41acd7fa680aa815c2803bb4b0c4a2735945343169996b59b291be5f7e4a3f96",
+  "base_sha256": "9deb675a6f3d0bb60caf8b21e43f49e30ef87fae182e671b0ff38613e8f30414",
+  "engine": "Neo4j/5.26.12",
+  "query": "B05",
+  "limit": 100,
+  "tested_keys": 14057,
+  "ambiguous_keys": 224,
+  "rows": 14299,
+  "distinct_entities": 9169,
+  "incorrect_or_unordered": 0
+}

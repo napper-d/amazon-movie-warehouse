@@ -4,6 +4,7 @@ CREATE CONSTRAINT key_Genre IF NOT EXISTS FOR (n:Genre) REQUIRE n.genre_id IS UN
 CREATE CONSTRAINT key_Person IF NOT EXISTS FOR (n:Person) REQUIRE n.person_id IS UNIQUE;
 CREATE CONSTRAINT key_Reviewer IF NOT EXISTS FOR (n:Reviewer) REQUIRE n.reviewer_id IS UNIQUE;
 CREATE CONSTRAINT key_alias IF NOT EXISTS FOR (n:Alias) REQUIRE (n.person_id,n.raw_name) IS UNIQUE;
+CREATE CONSTRAINT title_alias_key IF NOT EXISTS FOR (a:TitleAlias) REQUIRE a.normalized_title IS UNIQUE;
 CREATE CONSTRAINT key_review IF NOT EXISTS FOR ()-[r:REVIEWED]-() REQUIRE r.review_id IS UNIQUE;
 CREATE INDEX entity_year IF NOT EXISTS FOR (e:Entity) ON (e.year);
 CREATE INDEX entity_tconst IF NOT EXISTS FOR (e:Entity) ON (e.tconst);
