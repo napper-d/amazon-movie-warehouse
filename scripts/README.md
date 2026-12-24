@@ -7,6 +7,7 @@
 | `make_sample.py` | 生成抽样库与抽样实体清单 |
 | `generate_golden.py` | 在抽样库上执行参考 SQL，生成 B01–B14、S01–S03 的 golden |
 | `validate_counts.py` | 对照 manifest 校验各库装载行数 |
+| `check_workbench.py` | 按查询契约默认参数比较本机 8787 桥接的三库结果（默认后端 26 项） |
 | `package_submission.py` | 生成提交包 |
 
 脚本可重复执行；大文件输出到 `data/`，不提交。

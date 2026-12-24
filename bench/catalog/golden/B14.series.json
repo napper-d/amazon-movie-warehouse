@@ -3,7 +3,7 @@
   "dataset_version": "20261202-sample",
   "source_dataset_version": "20261202",
   "dataset_scope": "sample",
-  "source_db": "sample.sqlite",
+  "source_db": "data/sample.sqlite",
   "params": {
     "keyword": "Rocky"
   },

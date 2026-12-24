@@ -9,13 +9,7 @@ interface SidebarProps {
   datasetVersion?: string
 }
 
-export function Sidebar({
-  queries,
-  selectedId,
-  onSelect,
-  online,
-  datasetVersion,
-}: SidebarProps) {
+export function Sidebar({ queries, selectedId, onSelect, online, datasetVersion }: SidebarProps) {
   const [keyword, setKeyword] = useState('')
 
   const groups = useMemo(() => {
@@ -82,9 +76,7 @@ export function Sidebar({
           <span className={`foot-dot ${online ? '' : 'foot-dot-off'}`} />
           数据版本 v{datasetVersion ?? '未连接'}
         </div>
-        <div className="foot-row muted">
-          {online ? '实时桥接 · 本机引擎' : '桥接服务未启动'}
-        </div>
+        <div className="foot-row muted">{online ? '实时桥接 · 本机引擎' : '桥接服务未启动'}</div>
       </div>
     </aside>
   )
