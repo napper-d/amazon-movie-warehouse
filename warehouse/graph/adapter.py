@@ -32,10 +32,6 @@ from warehouse.graph.title_search import resolve_title, title_key
 
 GRAPH = Path(__file__).resolve().parent
 CATALOG = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
-# Graph-only extension. Keep the shared S02 contract and golden unchanged.
-CATALOG["G03"] = {**CATALOG["S02"], "id": "G03", "title": "类型内三人演员组合",
-                  "output": ["person1_id", "person1_name", "person2_id", "person2_name",
-                             "person3_id", "person3_name", "entity_count", "review_count"]}
 QUERIES = {p.stem: p.read_text(encoding="utf-8") for p in (GRAPH / "queries").glob("*.cypher")}
 
 
@@ -55,6 +51,8 @@ def prepare(query_id, overrides):
             params[key] = (params[key] or "").strip() or None
         if params["tconst"]:
             params["entity_id"] = None
+    if query_id == "D04" and params["deep"]:
+        query_id = "D04_deep"
     if query_id == "B05":
         params.update(resolve_title(params.pop("keyword")))
         params["title_term"] = title_key(params["title_term"])
@@ -90,6 +88,9 @@ class Adapter(BaseAdapter):
             for row in rows:
                 for key in ("genres", "directors", "cast"):
                     row[key] = json.dumps(row[key], ensure_ascii=False, separators=(",", ":"))
+        if query_id == "B14":
+            for row in rows:
+                row["products"] = json.dumps(dict(row["products"]), ensure_ascii=False)
         return rows
 
     def close(self):
