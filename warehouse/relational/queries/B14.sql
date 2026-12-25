@@ -1,10 +1,18 @@
+-- B14 系列溯源（跨语言片名查询扩展版 9169）
+-- 原标题子串匹配 + 中文别名精确匹配，两路 entity_id 先 UNION 去重，
+-- 再按 ASIN 汇总商品版本。输出列与排序保持当前查询契约不变。
 WITH matched AS (
     SELECT entity_id, display_title, year, tconst, imdb_title_type, method
     FROM {entity}
     WHERE strpos(
         lower(display_title COLLATE "C"),
-        lower(%(keyword)s::text COLLATE "C")
+        lower(%(title_term)s::text COLLATE "C")
     ) > 0
+    UNION
+    SELECT e.entity_id, e.display_title, e.year, e.tconst, e.imdb_title_type, e.method
+    FROM {entity} AS e
+    JOIN {title_lookup} AS a ON a.entity_id = e.entity_id
+    WHERE a.normalized_title = %(alias_key)s
 ),
 product_rows AS (
     SELECT

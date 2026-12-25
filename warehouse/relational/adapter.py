@@ -30,6 +30,7 @@ if str(REPO_ROOT) not in sys.path:
 from bench.base_adapter import Adapter as BaseAdapter, serve  # noqa: E402
 from bench.catalog import catalog_by_id, resolve_params  # noqa: E402
 from scripts.config import load_dotenv  # noqa: E402
+from warehouse.relational.title_search import resolve_title  # noqa: E402
 
 
 CORE_QUERIES = ("B01", "B02", "B05", "B06", "B07", "B08", "B09", "B11")
@@ -68,6 +69,14 @@ class Adapter(BaseAdapter):
             canonical: sql.Identifier(schema, sample if scope == "sample" else canonical)
             for canonical, sample in SAMPLE_TABLES.items()
         }
+        if scope == "full":
+            tables["title_lookup"] = sql.Identifier(schema, "title_lookup_9169")
+        else:
+            # 9169 扩展表只覆盖全量库；抽样库旧 golden 不装别名表，
+            # 用空关系让同一份 B05/B14 在抽样范围保持原有标题检索行为。
+            tables["title_lookup"] = sql.SQL(
+                "(SELECT NULL::text AS normalized_title, NULL::text AS entity_id WHERE false)"
+            )
         query_ids = CORE_QUERIES + SAMPLE_QUERIES
         self.queries = {}
         for query_id in query_ids:
@@ -148,6 +157,10 @@ class Adapter(BaseAdapter):
         if entry is None:
             raise ValueError(f"查询目录中没有 {query_id}")
         resolved = resolve_params(entry, params)
+        # 9169 跨语言片名查询：共享解析函数把原始 keyword 解析为
+        # title_term（原标题子串匹配）与 alias_key（中文别名精确匹配）。
+        if query_id in ("B05", "B14"):
+            resolved = {**resolved, **resolve_title(resolved["keyword"])}
         statement = self.query_statement(query_id, resolved)
         with self.connection.cursor() as cursor:
             cursor.execute(statement, resolved)

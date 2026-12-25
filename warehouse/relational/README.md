@@ -271,3 +271,32 @@ if ($LASTEXITCODE -ne 0) { throw '全量哈希核对失败' }
 全量 B08 的双口径类型计数汇总、执行计划和 runner 对比见 [B08 优化记录](optimization/B08.md)。
 
 全量 B07 的人物查询索引、执行计划和 runner 对比见 [B07 优化记录](optimization/B07.md)。
+
+## 跨语言片名查询扩展版（9169）
+
+按《三库扩展版9169_接入操作说明》在 PostgreSQL 全量库接入 `extended/full`：
+
+- `ddl/012_title_lookup_9169.sql`：新增 `title_lookup_9169`（五列，联合主键
+  `(normalized_title, entity_id)`，`entity_id` 外键到 `entity`）。
+- `load/load_title_lookup.py`：校验 `title_lookup.csv` 的 SHA-256 与映射计数后，
+  在事务内建表、装载并回读核对；重复装载同一版后总量保持 14,299 行，并导出
+  `pairs.csv` 供工具包 `check.py --pairs` 核对。
+- `queries/B05.sql`、`queries/B05_summary.sql`、`queries/B14.sql`：英文标题按
+  `title_term` 做大小写不敏感子串匹配，中文别名按 `alias_key` 精确匹配
+  `title_lookup_9169.normalized_title`，两路 `entity_id` 先 `UNION` 去重再统计。
+  输出列、排序和 `limit` 不变；空白关键词返回“请输入片名”。
+- `adapter.py` 调用共享解析函数 `warehouse.relational.title_search.resolve_title`；
+  B05 基表版与汇总版走同一套检索口径。
+- `quality/check_title_search.py`：B05 基表版 32/32、汇总版 32/32、B14 5/5；
+  报告写入 `quality/title_search_9169_report.json`（B14 按当前 master 的 9 列契约
+  语义比较，工具包旧 6 列 `expected.json` 只用于共同字段核对）。
+
+```powershell
+# 需要先装好仓库根目录 .env 的 RELATIONAL_DSN、RELATIONAL_SCHEMA
+python warehouse/relational/load/load_title_lookup.py --lookup D:\data\title_lookup.csv
+python -X utf8 -B title_search_9169/check.py --pairs data/title_lookup_pairs.csv
+python warehouse/relational/quality/check_title_search.py
+```
+
+`title_lookup.csv`、导出的 `pairs.csv` 不提交。抽样范围没有别名表，适配器用空关系
+保持旧 B05 golden 的标题检索行为；9169 只针对全量 `extended/full`。
