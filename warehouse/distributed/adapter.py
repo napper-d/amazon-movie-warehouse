@@ -28,6 +28,7 @@ if str(REPO_ROOT) not in sys.path:
 from bench.base_adapter import Adapter as BaseAdapter, serve  # noqa: E402
 
 from warehouse.distributed import hadoop_env  # noqa: E402
+from warehouse.distributed.title_search import resolve_title  # noqa: E402
 
 DEFAULT_QUERY_DIR = REPO_ROOT / "warehouse" / "distributed" / "queries"
 
@@ -85,6 +86,12 @@ class Adapter(BaseAdapter):
         resolved = resolve_params(entry, params)
         sql = self._load_sql(query_id)
         expected = list(entry.get("output") or [])
+
+        # 跨语言片名查询扩展版：共享解析函数把 keyword 解析成
+        # title_term（原英文标题检索）与 alias_key（中文别名精确检索）。
+        # 解析结果作为占位符注入 SQL；B05 由此同时覆盖两路命中。
+        if "{title_term}" in sql or "{alias_key}" in sql:
+            resolved = {**resolved, **resolve_title(resolved.get("keyword"))}
 
         # Spark SQL 用 {name} 占位，与 SQLite 的 :name 不同。
         # 参数已在 catalog 中做类型校验，这里用字面量安全注入。

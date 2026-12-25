@@ -1,0 +1,3313 @@
+{
+  "engine": "distributed",
+  "engine_version": "Spark 3.5.10",
+  "dataset_version": "20261202",
+  "dataset_scope": "extended/full",
+  "generated_at": "2026-12-23T17:04:05.224750+08:00",
+  "environment": {
+    "python": "3.10.0",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "lookup": {
+    "rows": 14299,
+    "distinct_keys": 14057,
+    "distinct_entities": 9169
+  },
+  "cases": [
+    {
+      "case_id": "B05-01",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "Harry Potter",
+        "alias_key": "harry potter"
+      },
+      "expected_row_count": 48,
+      "row_count": 48,
+      "status": "pass",
+      "elapsed_ms": 11842.394,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000E1MTYK",
+          "display_title": "Harry Potter and the Goblet of Fire (Full Screen Edition) (Harry Potter 4)",
+          "year": 2005,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 555
+        },
+        {
+          "entity_id": "EB007FSEAHY",
+          "display_title": "Harry Potter Wizard's Collection (Blu-ray / DVD Combo)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 443
+        },
+        {
+          "entity_id": "EB000E6UZZK",
+          "display_title": "Harry Potter: Years 1-4 (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 71
+        },
+        {
+          "entity_id": "EB0002TV2WY",
+          "display_title": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 43
+        },
+        {
+          "entity_id": "EB000W7DGHU",
+          "display_title": "Harry Potter Interactive DVD Game - Hogwarts Challenge",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 30
+        },
+        {
+          "entity_id": "EB003ZJ955Y",
+          "display_title": "Seekers Guide To Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "E1929125348",
+          "display_title": "Harry Potter: Witchcraft Repackaged VHS",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 11
+        },
+        {
+          "entity_id": "EB001UV4XIS",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 2 (Movie-Only Edition UltraViolet Digital Copy) [Blu-ray]",
+          "year": 2011,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0006N2EF0",
+          "display_title": "J.K. Rowling & The Birth of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0000633SA",
+          "display_title": "Discovering the Real World of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB001CQS7KQ",
+          "display_title": "Biography: Harry Potter Kids [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB009H42GWU",
+          "display_title": "Harry Potter and the Deathly Hallows: Parts 1 and 2 (2-Movie Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 2
+        },
+        {
+          "entity_id": "EB000FOT9OO",
+          "display_title": "60 Minutes - Harry Potter (September 12, 1999)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB002Q9VPFC",
+          "display_title": "Harry Potter Dvd Game: Wizarding World",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB000ZECQ08",
+          "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
+          "year": 2009,
+          "version_count": 9,
+          "product_count": 9,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005RDPZ",
+          "display_title": "Harry Potter and the Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXB",
+          "display_title": "Harry Potter and the Chamber of Secrets (Mini DVD) (Harry Potter 2)",
+          "year": 2002,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00003CXI0",
+          "display_title": "Harry Potter and the Sorcerer's Stone (Blu-ray + DVD + Digital Copy Combo Pack)",
+          "year": 2001,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JPI2",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Special Edition)",
+          "year": 2007,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001UV4XI8",
+          "display_title": "Harry Potter and the Deathly Hallows - Part 1 (UMD for PSP)",
+          "year": 2010,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146M",
+          "display_title": "Harry Potter and the Chamber of Secrets",
+          "year": null,
+          "version_count": 3,
+          "product_count": 3,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NM",
+          "display_title": "Harry Potter And The Prisoner Of Azkaban [VHS]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Full Screen Edition)",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000W7GFG4",
+          "display_title": "Harry Potter and the Order of the Phoenix",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9UCA",
+          "display_title": "Harry Potter & Chamber of Secrets [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004P9FAJS",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JMAH",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Two-Disc Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005UF8H",
+          "display_title": "Discovering the Real World of Harry Potter [VHS]",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000062TU2",
+          "display_title": "Harry Potter and the Sorcerer's Stone - Spanish Edition [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146N",
+          "display_title": "Harry Potter Und Die Kammer Des Schreckens [VHS] [German]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXM",
+          "display_title": "Harry Potter and the Chamber of Secrets (Spanish) [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002VB24K",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (2 Disc Edition) [2004] [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0008KLW7W",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Mini DVD) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0009PRU6S",
+          "display_title": "Harry Potter and the Goblet of Fire",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000FAOCHW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Widescreen Edition) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000GM4OFE",
+          "display_title": "Harry Potter & Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDI8",
+          "display_title": "Harry Potter Years 1-5 (5pc) (Ws Dub Sub Ac3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDIS",
+          "display_title": "Harry Potter Years 1-5 (Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDJ2",
+          "display_title": "Harry Potter Years 1-5 (Full-Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9T8K",
+          "display_title": "Harry Potter & Sorcerer's Stone VHS",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB003EYVY0E",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Three-Disc Ultimate Edition)",
+          "year": 2004,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004GJYR9Q",
+          "display_title": "Harry Potter & Prisoner of Azkaban [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004LRPCQK",
+          "display_title": "Harry Potter Years 1-7: Part 1",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004OBQDH0",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (With Dobby Bookend)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004WX8HFG",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (Four-Disc Blu-ray Deluxe Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0064ORVCQ",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 3D (Blu-ray 3D Combo Pack with Blu-ray 3D, Blu-ray, DVD & Digital Copy) [Blu-ray 3D",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB006671NPM",
+          "display_title": "Harry Potter and the Deathly Hallows: Part 2 (3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB008YUHQ3M",
+          "display_title": "Harry Potter & The Deathly Hallows: Part 2 (Blu-ray 3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-02",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利·波特",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "Harry Potter",
+        "alias_key": "harry potter"
+      },
+      "expected_row_count": 48,
+      "row_count": 48,
+      "status": "pass",
+      "elapsed_ms": 8640.99,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000E1MTYK",
+          "display_title": "Harry Potter and the Goblet of Fire (Full Screen Edition) (Harry Potter 4)",
+          "year": 2005,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 555
+        },
+        {
+          "entity_id": "EB007FSEAHY",
+          "display_title": "Harry Potter Wizard's Collection (Blu-ray / DVD Combo)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 443
+        },
+        {
+          "entity_id": "EB000E6UZZK",
+          "display_title": "Harry Potter: Years 1-4 (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 71
+        },
+        {
+          "entity_id": "EB0002TV2WY",
+          "display_title": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 43
+        },
+        {
+          "entity_id": "EB000W7DGHU",
+          "display_title": "Harry Potter Interactive DVD Game - Hogwarts Challenge",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 30
+        },
+        {
+          "entity_id": "EB003ZJ955Y",
+          "display_title": "Seekers Guide To Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "E1929125348",
+          "display_title": "Harry Potter: Witchcraft Repackaged VHS",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 11
+        },
+        {
+          "entity_id": "EB001UV4XIS",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 2 (Movie-Only Edition UltraViolet Digital Copy) [Blu-ray]",
+          "year": 2011,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0006N2EF0",
+          "display_title": "J.K. Rowling & The Birth of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0000633SA",
+          "display_title": "Discovering the Real World of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB001CQS7KQ",
+          "display_title": "Biography: Harry Potter Kids [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB009H42GWU",
+          "display_title": "Harry Potter and the Deathly Hallows: Parts 1 and 2 (2-Movie Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 2
+        },
+        {
+          "entity_id": "EB000FOT9OO",
+          "display_title": "60 Minutes - Harry Potter (September 12, 1999)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB002Q9VPFC",
+          "display_title": "Harry Potter Dvd Game: Wizarding World",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB000ZECQ08",
+          "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
+          "year": 2009,
+          "version_count": 9,
+          "product_count": 9,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005RDPZ",
+          "display_title": "Harry Potter and the Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXB",
+          "display_title": "Harry Potter and the Chamber of Secrets (Mini DVD) (Harry Potter 2)",
+          "year": 2002,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00003CXI0",
+          "display_title": "Harry Potter and the Sorcerer's Stone (Blu-ray + DVD + Digital Copy Combo Pack)",
+          "year": 2001,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JPI2",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Special Edition)",
+          "year": 2007,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001UV4XI8",
+          "display_title": "Harry Potter and the Deathly Hallows - Part 1 (UMD for PSP)",
+          "year": 2010,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146M",
+          "display_title": "Harry Potter and the Chamber of Secrets",
+          "year": null,
+          "version_count": 3,
+          "product_count": 3,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NM",
+          "display_title": "Harry Potter And The Prisoner Of Azkaban [VHS]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Full Screen Edition)",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000W7GFG4",
+          "display_title": "Harry Potter and the Order of the Phoenix",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9UCA",
+          "display_title": "Harry Potter & Chamber of Secrets [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004P9FAJS",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JMAH",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Two-Disc Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005UF8H",
+          "display_title": "Discovering the Real World of Harry Potter [VHS]",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000062TU2",
+          "display_title": "Harry Potter and the Sorcerer's Stone - Spanish Edition [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146N",
+          "display_title": "Harry Potter Und Die Kammer Des Schreckens [VHS] [German]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXM",
+          "display_title": "Harry Potter and the Chamber of Secrets (Spanish) [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002VB24K",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (2 Disc Edition) [2004] [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0008KLW7W",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Mini DVD) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0009PRU6S",
+          "display_title": "Harry Potter and the Goblet of Fire",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000FAOCHW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Widescreen Edition) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000GM4OFE",
+          "display_title": "Harry Potter & Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDI8",
+          "display_title": "Harry Potter Years 1-5 (5pc) (Ws Dub Sub Ac3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDIS",
+          "display_title": "Harry Potter Years 1-5 (Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDJ2",
+          "display_title": "Harry Potter Years 1-5 (Full-Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9T8K",
+          "display_title": "Harry Potter & Sorcerer's Stone VHS",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB003EYVY0E",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Three-Disc Ultimate Edition)",
+          "year": 2004,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004GJYR9Q",
+          "display_title": "Harry Potter & Prisoner of Azkaban [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004LRPCQK",
+          "display_title": "Harry Potter Years 1-7: Part 1",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004OBQDH0",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (With Dobby Bookend)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004WX8HFG",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (Four-Disc Blu-ray Deluxe Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0064ORVCQ",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 3D (Blu-ray 3D Combo Pack with Blu-ray 3D, Blu-ray, DVD & Digital Copy) [Blu-ray 3D",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB006671NPM",
+          "display_title": "Harry Potter and the Deathly Hallows: Part 2 (3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB008YUHQ3M",
+          "display_title": "Harry Potter & The Deathly Hallows: Part 2 (Blu-ray 3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-03",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利 波特",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "Harry Potter",
+        "alias_key": "harry potter"
+      },
+      "expected_row_count": 48,
+      "row_count": 48,
+      "status": "pass",
+      "elapsed_ms": 8630.379,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000E1MTYK",
+          "display_title": "Harry Potter and the Goblet of Fire (Full Screen Edition) (Harry Potter 4)",
+          "year": 2005,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 555
+        },
+        {
+          "entity_id": "EB007FSEAHY",
+          "display_title": "Harry Potter Wizard's Collection (Blu-ray / DVD Combo)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 443
+        },
+        {
+          "entity_id": "EB000E6UZZK",
+          "display_title": "Harry Potter: Years 1-4 (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 71
+        },
+        {
+          "entity_id": "EB0002TV2WY",
+          "display_title": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 43
+        },
+        {
+          "entity_id": "EB000W7DGHU",
+          "display_title": "Harry Potter Interactive DVD Game - Hogwarts Challenge",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 30
+        },
+        {
+          "entity_id": "EB003ZJ955Y",
+          "display_title": "Seekers Guide To Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "E1929125348",
+          "display_title": "Harry Potter: Witchcraft Repackaged VHS",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 11
+        },
+        {
+          "entity_id": "EB001UV4XIS",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 2 (Movie-Only Edition UltraViolet Digital Copy) [Blu-ray]",
+          "year": 2011,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0006N2EF0",
+          "display_title": "J.K. Rowling & The Birth of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0000633SA",
+          "display_title": "Discovering the Real World of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB001CQS7KQ",
+          "display_title": "Biography: Harry Potter Kids [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB009H42GWU",
+          "display_title": "Harry Potter and the Deathly Hallows: Parts 1 and 2 (2-Movie Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 2
+        },
+        {
+          "entity_id": "EB000FOT9OO",
+          "display_title": "60 Minutes - Harry Potter (September 12, 1999)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB002Q9VPFC",
+          "display_title": "Harry Potter Dvd Game: Wizarding World",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB000ZECQ08",
+          "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
+          "year": 2009,
+          "version_count": 9,
+          "product_count": 9,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005RDPZ",
+          "display_title": "Harry Potter and the Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXB",
+          "display_title": "Harry Potter and the Chamber of Secrets (Mini DVD) (Harry Potter 2)",
+          "year": 2002,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00003CXI0",
+          "display_title": "Harry Potter and the Sorcerer's Stone (Blu-ray + DVD + Digital Copy Combo Pack)",
+          "year": 2001,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JPI2",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Special Edition)",
+          "year": 2007,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001UV4XI8",
+          "display_title": "Harry Potter and the Deathly Hallows - Part 1 (UMD for PSP)",
+          "year": 2010,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146M",
+          "display_title": "Harry Potter and the Chamber of Secrets",
+          "year": null,
+          "version_count": 3,
+          "product_count": 3,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NM",
+          "display_title": "Harry Potter And The Prisoner Of Azkaban [VHS]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Full Screen Edition)",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000W7GFG4",
+          "display_title": "Harry Potter and the Order of the Phoenix",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9UCA",
+          "display_title": "Harry Potter & Chamber of Secrets [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004P9FAJS",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JMAH",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Two-Disc Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005UF8H",
+          "display_title": "Discovering the Real World of Harry Potter [VHS]",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000062TU2",
+          "display_title": "Harry Potter and the Sorcerer's Stone - Spanish Edition [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146N",
+          "display_title": "Harry Potter Und Die Kammer Des Schreckens [VHS] [German]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXM",
+          "display_title": "Harry Potter and the Chamber of Secrets (Spanish) [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002VB24K",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (2 Disc Edition) [2004] [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0008KLW7W",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Mini DVD) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0009PRU6S",
+          "display_title": "Harry Potter and the Goblet of Fire",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000FAOCHW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Widescreen Edition) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000GM4OFE",
+          "display_title": "Harry Potter & Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDI8",
+          "display_title": "Harry Potter Years 1-5 (5pc) (Ws Dub Sub Ac3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDIS",
+          "display_title": "Harry Potter Years 1-5 (Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDJ2",
+          "display_title": "Harry Potter Years 1-5 (Full-Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9T8K",
+          "display_title": "Harry Potter & Sorcerer's Stone VHS",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB003EYVY0E",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Three-Disc Ultimate Edition)",
+          "year": 2004,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004GJYR9Q",
+          "display_title": "Harry Potter & Prisoner of Azkaban [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004LRPCQK",
+          "display_title": "Harry Potter Years 1-7: Part 1",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004OBQDH0",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (With Dobby Bookend)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004WX8HFG",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (Four-Disc Blu-ray Deluxe Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0064ORVCQ",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 3D (Blu-ray 3D Combo Pack with Blu-ray 3D, Blu-ray, DVD & Digital Copy) [Blu-ray 3D",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB006671NPM",
+          "display_title": "Harry Potter and the Deathly Hallows: Part 2 (3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB008YUHQ3M",
+          "display_title": "Harry Potter & The Deathly Hallows: Part 2 (Blu-ray 3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-04",
+      "query_id": "B05",
+      "params": {
+        "keyword": "Harry Potter",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "Harry Potter",
+        "alias_key": "harry potter"
+      },
+      "expected_row_count": 48,
+      "row_count": 48,
+      "status": "pass",
+      "elapsed_ms": 10027.888,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000E1MTYK",
+          "display_title": "Harry Potter and the Goblet of Fire (Full Screen Edition) (Harry Potter 4)",
+          "year": 2005,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 555
+        },
+        {
+          "entity_id": "EB007FSEAHY",
+          "display_title": "Harry Potter Wizard's Collection (Blu-ray / DVD Combo)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 443
+        },
+        {
+          "entity_id": "EB000E6UZZK",
+          "display_title": "Harry Potter: Years 1-4 (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 71
+        },
+        {
+          "entity_id": "EB0002TV2WY",
+          "display_title": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 43
+        },
+        {
+          "entity_id": "EB000W7DGHU",
+          "display_title": "Harry Potter Interactive DVD Game - Hogwarts Challenge",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 30
+        },
+        {
+          "entity_id": "EB003ZJ955Y",
+          "display_title": "Seekers Guide To Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "E1929125348",
+          "display_title": "Harry Potter: Witchcraft Repackaged VHS",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 11
+        },
+        {
+          "entity_id": "EB001UV4XIS",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 2 (Movie-Only Edition UltraViolet Digital Copy) [Blu-ray]",
+          "year": 2011,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0006N2EF0",
+          "display_title": "J.K. Rowling & The Birth of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0000633SA",
+          "display_title": "Discovering the Real World of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB001CQS7KQ",
+          "display_title": "Biography: Harry Potter Kids [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB009H42GWU",
+          "display_title": "Harry Potter and the Deathly Hallows: Parts 1 and 2 (2-Movie Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 2
+        },
+        {
+          "entity_id": "EB000FOT9OO",
+          "display_title": "60 Minutes - Harry Potter (September 12, 1999)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB002Q9VPFC",
+          "display_title": "Harry Potter Dvd Game: Wizarding World",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB000ZECQ08",
+          "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
+          "year": 2009,
+          "version_count": 9,
+          "product_count": 9,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005RDPZ",
+          "display_title": "Harry Potter and the Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXB",
+          "display_title": "Harry Potter and the Chamber of Secrets (Mini DVD) (Harry Potter 2)",
+          "year": 2002,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00003CXI0",
+          "display_title": "Harry Potter and the Sorcerer's Stone (Blu-ray + DVD + Digital Copy Combo Pack)",
+          "year": 2001,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JPI2",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Special Edition)",
+          "year": 2007,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001UV4XI8",
+          "display_title": "Harry Potter and the Deathly Hallows - Part 1 (UMD for PSP)",
+          "year": 2010,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146M",
+          "display_title": "Harry Potter and the Chamber of Secrets",
+          "year": null,
+          "version_count": 3,
+          "product_count": 3,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NM",
+          "display_title": "Harry Potter And The Prisoner Of Azkaban [VHS]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Full Screen Edition)",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000W7GFG4",
+          "display_title": "Harry Potter and the Order of the Phoenix",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9UCA",
+          "display_title": "Harry Potter & Chamber of Secrets [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004P9FAJS",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JMAH",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Two-Disc Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005UF8H",
+          "display_title": "Discovering the Real World of Harry Potter [VHS]",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000062TU2",
+          "display_title": "Harry Potter and the Sorcerer's Stone - Spanish Edition [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146N",
+          "display_title": "Harry Potter Und Die Kammer Des Schreckens [VHS] [German]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXM",
+          "display_title": "Harry Potter and the Chamber of Secrets (Spanish) [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002VB24K",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (2 Disc Edition) [2004] [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0008KLW7W",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Mini DVD) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0009PRU6S",
+          "display_title": "Harry Potter and the Goblet of Fire",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000FAOCHW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Widescreen Edition) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000GM4OFE",
+          "display_title": "Harry Potter & Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDI8",
+          "display_title": "Harry Potter Years 1-5 (5pc) (Ws Dub Sub Ac3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDIS",
+          "display_title": "Harry Potter Years 1-5 (Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDJ2",
+          "display_title": "Harry Potter Years 1-5 (Full-Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9T8K",
+          "display_title": "Harry Potter & Sorcerer's Stone VHS",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB003EYVY0E",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Three-Disc Ultimate Edition)",
+          "year": 2004,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004GJYR9Q",
+          "display_title": "Harry Potter & Prisoner of Azkaban [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004LRPCQK",
+          "display_title": "Harry Potter Years 1-7: Part 1",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004OBQDH0",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (With Dobby Bookend)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004WX8HFG",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (Four-Disc Blu-ray Deluxe Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0064ORVCQ",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 3D (Blu-ray 3D Combo Pack with Blu-ray 3D, Blu-ray, DVD & Digital Copy) [Blu-ray 3D",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB006671NPM",
+          "display_title": "Harry Potter and the Deathly Hallows: Part 2 (3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB008YUHQ3M",
+          "display_title": "Harry Potter & The Deathly Hallows: Part 2 (Blu-ray 3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-05",
+      "query_id": "B05",
+      "params": {
+        "keyword": "harry potter",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "Harry Potter",
+        "alias_key": "harry potter"
+      },
+      "expected_row_count": 48,
+      "row_count": 48,
+      "status": "pass",
+      "elapsed_ms": 10030.455,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000E1MTYK",
+          "display_title": "Harry Potter and the Goblet of Fire (Full Screen Edition) (Harry Potter 4)",
+          "year": 2005,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 555
+        },
+        {
+          "entity_id": "EB007FSEAHY",
+          "display_title": "Harry Potter Wizard's Collection (Blu-ray / DVD Combo)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 443
+        },
+        {
+          "entity_id": "EB000E6UZZK",
+          "display_title": "Harry Potter: Years 1-4 (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 71
+        },
+        {
+          "entity_id": "EB0002TV2WY",
+          "display_title": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 43
+        },
+        {
+          "entity_id": "EB000W7DGHU",
+          "display_title": "Harry Potter Interactive DVD Game - Hogwarts Challenge",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 30
+        },
+        {
+          "entity_id": "EB003ZJ955Y",
+          "display_title": "Seekers Guide To Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "E1929125348",
+          "display_title": "Harry Potter: Witchcraft Repackaged VHS",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 11
+        },
+        {
+          "entity_id": "EB001UV4XIS",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 2 (Movie-Only Edition UltraViolet Digital Copy) [Blu-ray]",
+          "year": 2011,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0006N2EF0",
+          "display_title": "J.K. Rowling & The Birth of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0000633SA",
+          "display_title": "Discovering the Real World of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB001CQS7KQ",
+          "display_title": "Biography: Harry Potter Kids [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB009H42GWU",
+          "display_title": "Harry Potter and the Deathly Hallows: Parts 1 and 2 (2-Movie Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 2
+        },
+        {
+          "entity_id": "EB000FOT9OO",
+          "display_title": "60 Minutes - Harry Potter (September 12, 1999)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB002Q9VPFC",
+          "display_title": "Harry Potter Dvd Game: Wizarding World",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB000ZECQ08",
+          "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
+          "year": 2009,
+          "version_count": 9,
+          "product_count": 9,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005RDPZ",
+          "display_title": "Harry Potter and the Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXB",
+          "display_title": "Harry Potter and the Chamber of Secrets (Mini DVD) (Harry Potter 2)",
+          "year": 2002,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00003CXI0",
+          "display_title": "Harry Potter and the Sorcerer's Stone (Blu-ray + DVD + Digital Copy Combo Pack)",
+          "year": 2001,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JPI2",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Special Edition)",
+          "year": 2007,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001UV4XI8",
+          "display_title": "Harry Potter and the Deathly Hallows - Part 1 (UMD for PSP)",
+          "year": 2010,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146M",
+          "display_title": "Harry Potter and the Chamber of Secrets",
+          "year": null,
+          "version_count": 3,
+          "product_count": 3,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NM",
+          "display_title": "Harry Potter And The Prisoner Of Azkaban [VHS]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Full Screen Edition)",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000W7GFG4",
+          "display_title": "Harry Potter and the Order of the Phoenix",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9UCA",
+          "display_title": "Harry Potter & Chamber of Secrets [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004P9FAJS",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JMAH",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Two-Disc Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005UF8H",
+          "display_title": "Discovering the Real World of Harry Potter [VHS]",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000062TU2",
+          "display_title": "Harry Potter and the Sorcerer's Stone - Spanish Edition [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146N",
+          "display_title": "Harry Potter Und Die Kammer Des Schreckens [VHS] [German]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXM",
+          "display_title": "Harry Potter and the Chamber of Secrets (Spanish) [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002VB24K",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (2 Disc Edition) [2004] [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0008KLW7W",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Mini DVD) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0009PRU6S",
+          "display_title": "Harry Potter and the Goblet of Fire",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000FAOCHW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Widescreen Edition) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000GM4OFE",
+          "display_title": "Harry Potter & Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDI8",
+          "display_title": "Harry Potter Years 1-5 (5pc) (Ws Dub Sub Ac3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDIS",
+          "display_title": "Harry Potter Years 1-5 (Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDJ2",
+          "display_title": "Harry Potter Years 1-5 (Full-Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9T8K",
+          "display_title": "Harry Potter & Sorcerer's Stone VHS",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB003EYVY0E",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Three-Disc Ultimate Edition)",
+          "year": 2004,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004GJYR9Q",
+          "display_title": "Harry Potter & Prisoner of Azkaban [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004LRPCQK",
+          "display_title": "Harry Potter Years 1-7: Part 1",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004OBQDH0",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (With Dobby Bookend)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004WX8HFG",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (Four-Disc Blu-ray Deluxe Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0064ORVCQ",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 3D (Blu-ray 3D Combo Pack with Blu-ray 3D, Blu-ray, DVD & Digital Copy) [Blu-ray 3D",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB006671NPM",
+          "display_title": "Harry Potter and the Deathly Hallows: Part 2 (3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB008YUHQ3M",
+          "display_title": "Harry Potter & The Deathly Hallows: Part 2 (Blu-ray 3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-06",
+      "query_id": "B05",
+      "params": {
+        "keyword": "致命魔术",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "致命魔术",
+        "alias_key": "致命魔术"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 10135.321,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000L212HC",
+          "display_title": "The Prestige",
+          "year": 2006,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 497
+        }
+      ]
+    },
+    {
+      "case_id": "B05-07",
+      "query_id": "B05",
+      "params": {
+        "keyword": "The Prestige",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "The Prestige",
+        "alias_key": "the prestige"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9856.018,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000L212HC",
+          "display_title": "The Prestige",
+          "year": 2006,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 497
+        }
+      ]
+    },
+    {
+      "case_id": "B05-08",
+      "query_id": "B05",
+      "params": {
+        "keyword": "頂尖對決",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "頂尖對決",
+        "alias_key": "頂尖對決"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 10000.277,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000L212HC",
+          "display_title": "The Prestige",
+          "year": 2006,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 497
+        }
+      ]
+    },
+    {
+      "case_id": "B05-09",
+      "query_id": "B05",
+      "params": {
+        "keyword": "盗梦空间",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "盗梦空间",
+        "alias_key": "盗梦空间"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9875.665,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB002ZG980U",
+          "display_title": "Inception (Limited Edition Blu-ray Steelbook) [Blu-ray + DVD + Digital Copy]",
+          "year": 2010,
+          "version_count": 5,
+          "product_count": 5,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-10",
+      "query_id": "B05",
+      "params": {
+        "keyword": "全面啟動",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "全面啟動",
+        "alias_key": "全面啟動"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9912.295,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB002ZG980U",
+          "display_title": "Inception (Limited Edition Blu-ray Steelbook) [Blu-ray + DVD + Digital Copy]",
+          "year": 2010,
+          "version_count": 5,
+          "product_count": 5,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-11",
+      "query_id": "B05",
+      "params": {
+        "keyword": "潛行凶間",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "潛行凶間",
+        "alias_key": "潛行凶間"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9706.116,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB002ZG980U",
+          "display_title": "Inception (Limited Edition Blu-ray Steelbook) [Blu-ray + DVD + Digital Copy]",
+          "year": 2010,
+          "version_count": 5,
+          "product_count": 5,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-12",
+      "query_id": "B05",
+      "params": {
+        "keyword": "黑客帝国",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "黑客帝国",
+        "alias_key": "黑客帝国"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9813.944,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "E0790745399",
+          "display_title": "The Matrix - Platinum Limited Edition DVD Collector's Set",
+          "year": 1999,
+          "version_count": 19,
+          "product_count": 19,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-13",
+      "query_id": "B05",
+      "params": {
+        "keyword": "肖申克的救赎",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "肖申克的救赎",
+        "alias_key": "肖申克的救赎"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9980.986,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "E0780623134",
+          "display_title": "The Shawshank Redemption (Deluxe Limited Two-Disc Special Edition With Book and CD)",
+          "year": 1994,
+          "version_count": 18,
+          "product_count": 18,
+          "review_count": 10
+        }
+      ]
+    },
+    {
+      "case_id": "B05-14",
+      "query_id": "B05",
+      "params": {
+        "keyword": "兄弟",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "兄弟",
+        "alias_key": "兄弟"
+      },
+      "expected_row_count": 3,
+      "row_count": 3,
+      "status": "pass",
+      "elapsed_ms": 9855.734,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB00006LPEK",
+          "display_title": "Brother [DVD]",
+          "year": 1997,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 24
+        },
+        {
+          "entity_id": "EB001FB55L2",
+          "display_title": "Brothers [Blu-ray]",
+          "year": 2009,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000ADWDF2",
+          "display_title": "Brothers (2004) [DVD]",
+          "year": 2004,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-15",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利·波特与魔法石",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈利·波特与魔法石",
+        "alias_key": "哈利波特与魔法石"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9728.067,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB00003CXI0",
+          "display_title": "Harry Potter and the Sorcerer's Stone (Blu-ray + DVD + Digital Copy Combo Pack)",
+          "year": 2001,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-16",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特与密室",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈利波特与密室",
+        "alias_key": "哈利波特与密室"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9982.361,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB00008DDXB",
+          "display_title": "Harry Potter and the Chamber of Secrets (Mini DVD) (Harry Potter 2)",
+          "year": 2002,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-17",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特与阿兹卡班的囚徒",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈利波特与阿兹卡班的囚徒",
+        "alias_key": "哈利波特与阿兹卡班的囚徒"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9784.076,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB003EYVY0E",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Three-Disc Ultimate Edition)",
+          "year": 2004,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-18",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特与火焰杯",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈利波特与火焰杯",
+        "alias_key": "哈利波特与火焰杯"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9827.569,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000E1MTYK",
+          "display_title": "Harry Potter and the Goblet of Fire (Full Screen Edition) (Harry Potter 4)",
+          "year": 2005,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 555
+        }
+      ]
+    },
+    {
+      "case_id": "B05-19",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特与凤凰社",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈利波特与凤凰社",
+        "alias_key": "哈利波特与凤凰社"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9944.2,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB00005JPI2",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Special Edition)",
+          "year": 2007,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-20",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特与混血王子",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈利波特与混血王子",
+        "alias_key": "哈利波特与混血王子"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 10065.774,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000ZECQ08",
+          "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
+          "year": 2009,
+          "version_count": 9,
+          "product_count": 9,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-21",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特与死亡圣器（上）",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈利波特与死亡圣器(上)",
+        "alias_key": "哈利波特与死亡圣器上"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 10059.831,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB001UV4XI8",
+          "display_title": "Harry Potter and the Deathly Hallows - Part 1 (UMD for PSP)",
+          "year": 2010,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-22",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特与死亡圣器下",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈利波特与死亡圣器下",
+        "alias_key": "哈利波特与死亡圣器下"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9695.178,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB001UV4XIS",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 2 (Movie-Only Edition UltraViolet Digital Copy) [Blu-ray]",
+          "year": 2011,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 10
+        }
+      ]
+    },
+    {
+      "case_id": "B05-23",
+      "query_id": "B05",
+      "params": {
+        "keyword": "Harry",
+        "limit": 20
+      },
+      "resolved": {
+        "title_term": "Harry",
+        "alias_key": "harry"
+      },
+      "expected_row_count": 20,
+      "row_count": 20,
+      "status": "pass",
+      "elapsed_ms": 10093.695,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000E1MTYK",
+          "display_title": "Harry Potter and the Goblet of Fire (Full Screen Edition) (Harry Potter 4)",
+          "year": 2005,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 555
+        },
+        {
+          "entity_id": "EB007FSEAHY",
+          "display_title": "Harry Potter Wizard's Collection (Blu-ray / DVD Combo)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 443
+        },
+        {
+          "entity_id": "E6305214603",
+          "display_title": "When Harry Met Sally (Decades Collection with CD)",
+          "year": 1989,
+          "version_count": 9,
+          "product_count": 9,
+          "review_count": 163
+        },
+        {
+          "entity_id": "EB003T6LHVI",
+          "display_title": "Harry Brown",
+          "year": 2009,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 87
+        },
+        {
+          "entity_id": "EB000E6UZZK",
+          "display_title": "Harry Potter: Years 1-4 (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 71
+        },
+        {
+          "entity_id": "EB0091JJ278",
+          "display_title": "Nilsson, Harry - The Point: The Definitive Collector's Edition",
+          "year": 1971,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 55
+        },
+        {
+          "entity_id": "EB00069L0X6",
+          "display_title": "Ray Harryhausen Legendary Monster Series [DVD] [1963] [Region 1] [US Import] [NTSC]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 53
+        },
+        {
+          "entity_id": "E6300183750",
+          "display_title": "The Trouble With Harry, Alfred Hitchcock's",
+          "year": 1955,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 45
+        },
+        {
+          "entity_id": "EB0002TV2WY",
+          "display_title": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 43
+        },
+        {
+          "entity_id": "E0780621654",
+          "display_title": "Deconstructing Harry [Region 2]",
+          "year": 1997,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 41
+        },
+        {
+          "entity_id": "E6301511034",
+          "display_title": "Harry and Tonto",
+          "year": 1974,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 33
+        },
+        {
+          "entity_id": "EB000W7DGHU",
+          "display_title": "Harry Potter Interactive DVD Game - Hogwarts Challenge",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 30
+        },
+        {
+          "entity_id": "EB0009OL894",
+          "display_title": "Harry and Max [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 18
+        },
+        {
+          "entity_id": "EB0006Q944Q",
+          "display_title": "Hard Hat Harry's 6-Pack",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 16
+        },
+        {
+          "entity_id": "E6300181804",
+          "display_title": "Secret War of Harry Figg",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "EB001D7T69K",
+          "display_title": "Ray Harryhausen (B/W & Color) Boxset(20 Mil Miles, Earth vs. Flying, It Came From, 7th Voyage of Sinbad)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "EB003ZJ955Y",
+          "display_title": "Seekers Guide To Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "EB00005JI0A",
+          "display_title": "With a Friend Like Harry [VHS]",
+          "year": null,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 14
+        },
+        {
+          "entity_id": "EB0006HC04G",
+          "display_title": "Farewell to Harry [DVD]",
+          "year": 2002,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 14
+        },
+        {
+          "entity_id": "EB000068QMN",
+          "display_title": "The Harryhausen Chronicles [VHS]",
+          "year": 1998,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 13
+        }
+      ]
+    },
+    {
+      "case_id": "B05-24",
+      "query_id": "B05",
+      "params": {
+        "keyword": "中文片名零结果测试_QX19ZZ",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "中文片名零结果测试_QX19ZZ",
+        "alias_key": "中文片名零结果测试_qx19zz"
+      },
+      "expected_row_count": 0,
+      "row_count": 0,
+      "status": "pass",
+      "elapsed_ms": 118.001,
+      "message": "",
+      "error": null,
+      "actual_rows": []
+    },
+    {
+      "case_id": "B05-25",
+      "query_id": "B05",
+      "params": {
+        "keyword": "   ",
+        "limit": 100
+      },
+      "resolved": null,
+      "expected_row_count": null,
+      "row_count": null,
+      "status": "pass",
+      "elapsed_ms": 1.592,
+      "message": "错误消息一致",
+      "error": "请输入片名",
+      "actual_rows": null
+    },
+    {
+      "case_id": "B05-26",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈1",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "哈1",
+        "alias_key": "哈1"
+      },
+      "expected_row_count": 0,
+      "row_count": 0,
+      "status": "pass",
+      "elapsed_ms": 142.82,
+      "message": "",
+      "error": null,
+      "actual_rows": []
+    },
+    {
+      "case_id": "B05-27",
+      "query_id": "B05",
+      "params": {
+        "keyword": "攻壳机动队",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "攻壳机动队",
+        "alias_key": "攻壳机动队"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9932.856,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "E6304493681",
+          "display_title": "Ghost in the Shell (Special Edition)",
+          "year": 1995,
+          "version_count": 12,
+          "product_count": 12,
+          "review_count": 68
+        }
+      ]
+    },
+    {
+      "case_id": "B05-28",
+      "query_id": "B05",
+      "params": {
+        "keyword": "哈利波特系列",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "Harry Potter",
+        "alias_key": "harry potter"
+      },
+      "expected_row_count": 48,
+      "row_count": 48,
+      "status": "pass",
+      "elapsed_ms": 9952.669,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000E1MTYK",
+          "display_title": "Harry Potter and the Goblet of Fire (Full Screen Edition) (Harry Potter 4)",
+          "year": 2005,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 555
+        },
+        {
+          "entity_id": "EB007FSEAHY",
+          "display_title": "Harry Potter Wizard's Collection (Blu-ray / DVD Combo)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 443
+        },
+        {
+          "entity_id": "EB000E6UZZK",
+          "display_title": "Harry Potter: Years 1-4 (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 71
+        },
+        {
+          "entity_id": "EB0002TV2WY",
+          "display_title": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 43
+        },
+        {
+          "entity_id": "EB000W7DGHU",
+          "display_title": "Harry Potter Interactive DVD Game - Hogwarts Challenge",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 30
+        },
+        {
+          "entity_id": "EB003ZJ955Y",
+          "display_title": "Seekers Guide To Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 15
+        },
+        {
+          "entity_id": "E1929125348",
+          "display_title": "Harry Potter: Witchcraft Repackaged VHS",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 11
+        },
+        {
+          "entity_id": "EB001UV4XIS",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 2 (Movie-Only Edition UltraViolet Digital Copy) [Blu-ray]",
+          "year": 2011,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0006N2EF0",
+          "display_title": "J.K. Rowling & The Birth of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 10
+        },
+        {
+          "entity_id": "EB0000633SA",
+          "display_title": "Discovering the Real World of Harry Potter",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB001CQS7KQ",
+          "display_title": "Biography: Harry Potter Kids [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 5
+        },
+        {
+          "entity_id": "EB009H42GWU",
+          "display_title": "Harry Potter and the Deathly Hallows: Parts 1 and 2 (2-Movie Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 2
+        },
+        {
+          "entity_id": "EB000FOT9OO",
+          "display_title": "60 Minutes - Harry Potter (September 12, 1999)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB002Q9VPFC",
+          "display_title": "Harry Potter Dvd Game: Wizarding World",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 1
+        },
+        {
+          "entity_id": "EB000ZECQ08",
+          "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
+          "year": 2009,
+          "version_count": 9,
+          "product_count": 9,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005RDPZ",
+          "display_title": "Harry Potter and the Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXB",
+          "display_title": "Harry Potter and the Chamber of Secrets (Mini DVD) (Harry Potter 2)",
+          "year": 2002,
+          "version_count": 7,
+          "product_count": 7,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00003CXI0",
+          "display_title": "Harry Potter and the Sorcerer's Stone (Blu-ray + DVD + Digital Copy Combo Pack)",
+          "year": 2001,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JPI2",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Special Edition)",
+          "year": 2007,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001UV4XI8",
+          "display_title": "Harry Potter and the Deathly Hallows - Part 1 (UMD for PSP)",
+          "year": 2010,
+          "version_count": 4,
+          "product_count": 4,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146M",
+          "display_title": "Harry Potter and the Chamber of Secrets",
+          "year": null,
+          "version_count": 3,
+          "product_count": 3,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NM",
+          "display_title": "Harry Potter And The Prisoner Of Azkaban [VHS]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002TT0NW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Full Screen Edition)",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000W7GFG4",
+          "display_title": "Harry Potter and the Order of the Phoenix",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9UCA",
+          "display_title": "Harry Potter & Chamber of Secrets [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004P9FAJS",
+          "display_title": "Harry Potter and the Order of the Phoenix (Two-Disc Ultimate Edition) [Blu-ray]",
+          "year": null,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005JMAH",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Two-Disc Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00005UF8H",
+          "display_title": "Discovering the Real World of Harry Potter [VHS]",
+          "year": 2001,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000062TU2",
+          "display_title": "Harry Potter and the Sorcerer's Stone - Spanish Edition [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00007146N",
+          "display_title": "Harry Potter Und Die Kammer Des Schreckens [VHS] [German]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB00008DDXM",
+          "display_title": "Harry Potter and the Chamber of Secrets (Spanish) [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0002VB24K",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (2 Disc Edition) [2004] [DVD]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0008KLW7W",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Mini DVD) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0009PRU6S",
+          "display_title": "Harry Potter and the Goblet of Fire",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000FAOCHW",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Widescreen Edition) (Harry Potter 3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB000GM4OFE",
+          "display_title": "Harry Potter & Sorcerer's Stone [VHS]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDI8",
+          "display_title": "Harry Potter Years 1-5 (5pc) (Ws Dub Sub Ac3)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDIS",
+          "display_title": "Harry Potter Years 1-5 (Widescreen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB001DPHDJ2",
+          "display_title": "Harry Potter Years 1-5 (Full-Screen Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0028O9T8K",
+          "display_title": "Harry Potter & Sorcerer's Stone VHS",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB003EYVY0E",
+          "display_title": "Harry Potter and the Prisoner of Azkaban (Three-Disc Ultimate Edition)",
+          "year": 2004,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004GJYR9Q",
+          "display_title": "Harry Potter & Prisoner of Azkaban [Blu-ray]",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004LRPCQK",
+          "display_title": "Harry Potter Years 1-7: Part 1",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004OBQDH0",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (With Dobby Bookend)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB004WX8HFG",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 (Four-Disc Blu-ray Deluxe Edition)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB0064ORVCQ",
+          "display_title": "Harry Potter and the Deathly Hallows, Part 1 3D (Blu-ray 3D Combo Pack with Blu-ray 3D, Blu-ray, DVD & Digital Copy) [Blu-ray 3D",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB006671NPM",
+          "display_title": "Harry Potter and the Deathly Hallows: Part 2 (3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        },
+        {
+          "entity_id": "EB008YUHQ3M",
+          "display_title": "Harry Potter & The Deathly Hallows: Part 2 (Blu-ray 3D)",
+          "year": null,
+          "version_count": 1,
+          "product_count": 1,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "B05-29",
+      "query_id": "B05",
+      "params": {
+        "keyword": "致命魔術",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "致命魔術",
+        "alias_key": "致命魔術"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9877.443,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB000L212HC",
+          "display_title": "The Prestige",
+          "year": 2006,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 497
+        }
+      ]
+    },
+    {
+      "case_id": "EXT-01",
+      "query_id": "B05",
+      "params": {
+        "keyword": "罗马假日",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "罗马假日",
+        "alias_key": "罗马假日"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9757.812,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB00003CXCD",
+          "display_title": "Roman Holiday (Special Collector's Edition)",
+          "year": 1953,
+          "version_count": 2,
+          "product_count": 2,
+          "review_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "EXT-02",
+      "query_id": "B05",
+      "params": {
+        "keyword": "霸王别姬",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "霸王别姬",
+        "alias_key": "霸王别姬"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9978.535,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "E6303187196",
+          "display_title": "Farewell My Concubine [VHS]",
+          "year": 1993,
+          "version_count": 3,
+          "product_count": 3,
+          "review_count": 55
+        }
+      ]
+    },
+    {
+      "case_id": "EXT-03",
+      "query_id": "B05",
+      "params": {
+        "keyword": "阿凡达",
+        "limit": 100
+      },
+      "resolved": {
+        "title_term": "阿凡达",
+        "alias_key": "阿凡达"
+      },
+      "expected_row_count": 1,
+      "row_count": 1,
+      "status": "pass",
+      "elapsed_ms": 9801.483,
+      "message": "",
+      "error": null,
+      "actual_rows": [
+        {
+          "entity_id": "EB002VPE1AW",
+          "display_title": "Avatar (Two-Disc Original Theatrical Edition Blu-ray/DVD Combo)",
+          "year": 2009,
+          "version_count": 6,
+          "product_count": 6,
+          "review_count": 10
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0
+  }
+}
