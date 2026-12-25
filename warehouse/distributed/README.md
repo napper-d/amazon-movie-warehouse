@@ -23,6 +23,7 @@
 | `quality/quality_report.json` | 质量报告，35 项检查 |
 | `quality/counts.json` | 装载行数，供 `scripts/validate_counts.py` 读取 |
 | `quality/check_title_search.py` | 9169 扩展版 B05 的 32 个用例验收 |
+| `quality/check_title_search_b14.py` | 9169 扩展版 B14 的 5 个用例验收（9 列契约） |
 | `adapter.py` | 适配器入口（JSON Lines 协议） |
 | `hadoop_env.py` | Spark 会话与 Hadoop 环境的统一配置 |
 | `title_search.py`、`series_keyword.csv` | 共享片名解析函数（复制自 9169 工具包 `common/`） |
@@ -284,7 +285,7 @@ docker exec -i -w /repo movie-spark-local python3 warehouse/distributed/adapter.
 ## 8. 跨语言片名查询扩展版（9169）
 
 本扩展为 `extended/full`（全量 20261202）：在 `movie_dw.title_lookup_9169` 导入
-`title_lookup.csv`，B05 同时走原英文标题子串与中文别名精确匹配两路，合并 `entity_id`
+`title_lookup.csv`，B05 和 B14 同时走原英文标题子串与中文别名精确匹配两路，合并 `entity_id`
 并去重。`title_lookup.csv` 不在仓库中，需要向 R1 获取成品表（SHA-256
 `41acd7fa680aa815c2803bb4b0c4a2735945343169996b59b291be5f7e4a3f96`），或按工具包
 说明第 6 节本地生成；**别名表和导出的 `pairs.csv` 不要提交到公开仓库**。
@@ -300,6 +301,9 @@ python -X utf8 -B title_search_9169/check.py --lookup D:\data\title_lookup.csv -
 
 # 3. 跑 29 个通用 B05 + 3 个扩展 B05 用例，写 quality/title_search_9169_report.json
 python warehouse/distributed/quality/check_title_search.py
+
+# 4. 跑 B14 的 5 个用例（按当前 9 列契约），写 quality/title_search_9169_b14_report.json
+python warehouse/distributed/quality/check_title_search_b14.py
 ```
 
 说明：
@@ -308,13 +312,17 @@ python warehouse/distributed/quality/check_title_search.py
   `load_title_lookup.py` 用 `--recreate` 重建表后仍指向同一 Parquet 目录，数据文件保留。
 - 共享解析函数 `title_search.py` 与 `series_keyword.csv` 保持同目录。本轮先复制自
   9169 工具包的 `common/`（文件哈希与 `version.json` 一致），R1 提供统一共享位置后可改导入路径。
-- B05 的 SQL 占位符由 `{keyword}` 改为 `{title_term}` 与 `{alias_key}`；adapter 内部调用
+- B05、B14 的 SQL 占位符由 `{keyword}` 改为 `{title_term}` 与 `{alias_key}`；adapter 内部调用
   `resolve_title(keyword)` 解析后再注入，空白关键词返回错误消息 `请输入片名`。
-- 用例正确性以 `title_search_9169/expected.json`、`extended_cases.json` 为准；R3 只跑 B05
-  （29 + 3 = 32 项），B14 的 5 项由 R2 负责。
+- 用例正确性以 `title_search_9169/expected.json`、`extended_cases.json` 为准；B05 跑
+  29 + 3 = 32 项，B14 跑 5 项（按 master 当前 9 列契约，工具包 B14 仍是旧 6 列）。
 - 抽样库如需继续跑旧 B05 golden：在抽样环境重跑 `init_tables.py`（会创建空的
   `title_lookup_9169` 表），B05 等价于原英文标题检索；已用空表验证旧 golden 仍 `match`。
 
 2026-12-23 实测（全量 `extended/full`）：`title_lookup.csv` 的 SHA-256 与工具包一致，
 导入 14,299 行，`check.py` 对源 CSV 和 Spark 导出的 `pairs.csv` 两次 `PASS`；
 32 个 B05 用例全部通过，报告见 `quality/title_search_9169_report.json`。
+
+2026-12-25 按全面覆盖口径补齐 B14：`B14.sql` 同样改为标题 + 中文别名两路 `UNION`
+去重，保留当前 9 列输出与排序。全量实测 B14 5/5 通过、默认参数回归通过，报告见
+`quality/title_search_9169_b14_report.json`。
