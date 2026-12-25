@@ -3,7 +3,7 @@
   "engine_version": "Spark 3.5.10",
   "dataset_version": "20261202",
   "dataset_scope": "extended/full",
-  "generated_at": "2026-12-23T17:04:05.224750+08:00",
+  "generated_at": "2026-12-25T15:50:04.871571+08:00",
   "environment": {
     "python": "3.10.0",
     "platform": "Windows-10-10.0.26300-SP0"
@@ -28,7 +28,7 @@
       "expected_row_count": 48,
       "row_count": 48,
       "status": "pass",
-      "elapsed_ms": 11842.394,
+      "elapsed_ms": 12340.036,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -432,7 +432,7 @@
       "expected_row_count": 48,
       "row_count": 48,
       "status": "pass",
-      "elapsed_ms": 8640.99,
+      "elapsed_ms": 9320.672,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -836,7 +836,7 @@
       "expected_row_count": 48,
       "row_count": 48,
       "status": "pass",
-      "elapsed_ms": 8630.379,
+      "elapsed_ms": 9172.718,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -1240,7 +1240,7 @@
       "expected_row_count": 48,
       "row_count": 48,
       "status": "pass",
-      "elapsed_ms": 10027.888,
+      "elapsed_ms": 10061.532,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -1644,7 +1644,7 @@
       "expected_row_count": 48,
       "row_count": 48,
       "status": "pass",
-      "elapsed_ms": 10030.455,
+      "elapsed_ms": 10979.184,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2048,7 +2048,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 10135.321,
+      "elapsed_ms": 11531.84,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2076,7 +2076,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9856.018,
+      "elapsed_ms": 11348.993,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2104,7 +2104,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 10000.277,
+      "elapsed_ms": 11678.343,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2132,7 +2132,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9875.665,
+      "elapsed_ms": 11353.827,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2160,7 +2160,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9912.295,
+      "elapsed_ms": 11689.974,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2188,7 +2188,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9706.116,
+      "elapsed_ms": 11709.802,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2216,7 +2216,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9813.944,
+      "elapsed_ms": 11188.821,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2244,7 +2244,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9980.986,
+      "elapsed_ms": 10721.017,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2272,7 +2272,7 @@
       "expected_row_count": 3,
       "row_count": 3,
       "status": "pass",
-      "elapsed_ms": 9855.734,
+      "elapsed_ms": 11141.523,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2316,7 +2316,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9728.067,
+      "elapsed_ms": 11670.036,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2344,7 +2344,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9982.361,
+      "elapsed_ms": 11699.895,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2372,7 +2372,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9784.076,
+      "elapsed_ms": 11224.801,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2400,7 +2400,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9827.569,
+      "elapsed_ms": 11424.08,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2428,7 +2428,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9944.2,
+      "elapsed_ms": 11388.833,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2456,7 +2456,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 10065.774,
+      "elapsed_ms": 11534.124,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2484,7 +2484,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 10059.831,
+      "elapsed_ms": 11292.613,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2512,7 +2512,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9695.178,
+      "elapsed_ms": 11344.737,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2540,7 +2540,7 @@
       "expected_row_count": 20,
       "row_count": 20,
       "status": "pass",
-      "elapsed_ms": 10093.695,
+      "elapsed_ms": 11196.146,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2720,7 +2720,7 @@
       "expected_row_count": 0,
       "row_count": 0,
       "status": "pass",
-      "elapsed_ms": 118.001,
+      "elapsed_ms": 154.054,
       "message": "",
       "error": null,
       "actual_rows": []
@@ -2736,7 +2736,7 @@
       "expected_row_count": null,
       "row_count": null,
       "status": "pass",
-      "elapsed_ms": 1.592,
+      "elapsed_ms": 2.694,
       "message": "错误消息一致",
       "error": "请输入片名",
       "actual_rows": null
@@ -2755,7 +2755,7 @@
       "expected_row_count": 0,
       "row_count": 0,
       "status": "pass",
-      "elapsed_ms": 142.82,
+      "elapsed_ms": 201.062,
       "message": "",
       "error": null,
       "actual_rows": []
@@ -2774,7 +2774,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9932.856,
+      "elapsed_ms": 11447.684,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -2802,7 +2802,7 @@
       "expected_row_count": 48,
       "row_count": 48,
       "status": "pass",
-      "elapsed_ms": 9952.669,
+      "elapsed_ms": 11137.792,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -3206,7 +3206,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9877.443,
+      "elapsed_ms": 11117.478,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -3234,7 +3234,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9757.812,
+      "elapsed_ms": 11627.312,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -3262,7 +3262,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9978.535,
+      "elapsed_ms": 10489.956,
       "message": "",
       "error": null,
       "actual_rows": [
@@ -3290,7 +3290,7 @@
       "expected_row_count": 1,
       "row_count": 1,
       "status": "pass",
-      "elapsed_ms": 9801.483,
+      "elapsed_ms": 11133.102,
       "message": "",
       "error": null,
       "actual_rows": [
