@@ -11,6 +11,9 @@
     "entity_id",
     "display_title",
     "year",
+    "tconst",
+    "imdb_title_type",
+    "method",
     "product_count",
     "review_count",
     "products"
@@ -21,9 +24,12 @@
       "entity_id": "EB000ZECQ08",
       "display_title": "Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)",
       "year": 2009,
+      "tconst": "tt0417741",
+      "imdb_title_type": "movie",
+      "method": "tconst",
       "product_count": 9,
       "review_count": 0,
-      "products": "{\"B000ZECQ08\":{\"product_title\":\"Harry Potter and the Half-Blood Prince: Special Edition\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"review_count\":0},\"B000ZELISO\":{\"product_title\":\"Harry Potter and the Half-Blood Prince [Blu-ray]\",\"v8_class\":\"movie\",\"media_format\":\"Blu-ray\",\"review_count\":0},\"B002PMV9FG\":{\"product_title\":\"Harry Potter and the Half-Blood Prince (Widescreen Edition)\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"review_count\":0},\"B002PMV9K6\":{\"product_title\":\"Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"review_count\":0},\"B00308TGGS\":{\"product_title\":\"Harry Potter and the Half-Blood Prince\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"review_count\":0},\"B00308WOJY\":{\"product_title\":\"Harry Potter & Half-Blood Prince [Blu-ray]\",\"v8_class\":\"movie\",\"media_format\":\"Blu-ray\",\"review_count\":0},\"B0030VWR8Y\":{\"product_title\":\"Harry Potter and the Half-Blood Prince\",\"v8_class\":\"movie\",\"media_format\":\"UMD for PSP\",\"review_count\":0},\"B004P9FAK2\":{\"product_title\":\"Harry Potter And The Half-Blood Prince: Ultimate Edition\",\"v8_class\":\"movie\",\"media_format\":\"Blu-ray\",\"review_count\":0},\"B004P9FAL6\":{\"product_title\":\"Harry Potter And The Half-Blood Prince: Ultimate Edition\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"review_count\":0}}"
+      "products": "{\"B000ZECQ08\":{\"product_title\":\"Harry Potter and the Half-Blood Prince: Special Edition\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"page_status\":\"valid_product\",\"review_count\":0},\"B000ZELISO\":{\"product_title\":\"Harry Potter and the Half-Blood Prince [Blu-ray]\",\"v8_class\":\"movie\",\"media_format\":\"Blu-ray\",\"page_status\":\"valid_product\",\"review_count\":0},\"B002PMV9FG\":{\"product_title\":\"Harry Potter and the Half-Blood Prince (Widescreen Edition)\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"page_status\":\"valid_product\",\"review_count\":0},\"B002PMV9K6\":{\"product_title\":\"Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"page_status\":\"valid_product\",\"review_count\":0},\"B00308TGGS\":{\"product_title\":\"Harry Potter and the Half-Blood Prince\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"page_status\":\"valid_product\",\"review_count\":0},\"B00308WOJY\":{\"product_title\":\"Harry Potter & Half-Blood Prince [Blu-ray]\",\"v8_class\":\"movie\",\"media_format\":\"Blu-ray\",\"page_status\":\"valid_product\",\"review_count\":0},\"B0030VWR8Y\":{\"product_title\":\"Harry Potter and the Half-Blood Prince\",\"v8_class\":\"movie\",\"media_format\":\"UMD for PSP\",\"page_status\":\"valid_product\",\"review_count\":0},\"B004P9FAK2\":{\"product_title\":\"Harry Potter And The Half-Blood Prince: Ultimate Edition\",\"v8_class\":\"movie\",\"media_format\":\"Blu-ray\",\"page_status\":\"valid_product\",\"review_count\":0},\"B004P9FAL6\":{\"product_title\":\"Harry Potter And The Half-Blood Prince: Ultimate Edition\",\"v8_class\":\"movie\",\"media_format\":\"DVD\",\"page_status\":\"valid_product\",\"review_count\":0}}"
     }
   ]
 }

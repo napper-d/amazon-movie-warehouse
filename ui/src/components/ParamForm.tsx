@@ -7,6 +7,8 @@ interface ParamFormProps {
   progress?: { round: number; total: number } | null
   onChange: (key: string, value: string | number | boolean) => void
   onRun: () => void
+  onBenchmark: () => void
+  onCancel: () => void
   onReset: () => void
 }
 
@@ -17,6 +19,8 @@ export function ParamForm({
   progress,
   onChange,
   onRun,
+  onBenchmark,
+  onCancel,
   onReset,
 }: ParamFormProps) {
   return (
@@ -24,9 +28,18 @@ export function ParamForm({
       <div className="panel-head">
         <div>
           <h2 className="panel-title">查询参数</h2>
-          <p className="panel-sub">调整参数后运行；结果与耗时由本机引擎实时返回。</p>
+          <p className="panel-sub">快速查询运行一次，重复测试取中位数。</p>
         </div>
         <div className="form-actions">
+          {running ? (
+            <button className="btn btn-ghost" onClick={onCancel}>
+              停止等待
+            </button>
+          ) : (
+            <button className="btn btn-ghost" onClick={onBenchmark}>
+              测 5 次
+            </button>
+          )}
           <button type="button" className="btn btn-ghost" onClick={onReset} disabled={running}>
             重置
           </button>
@@ -37,7 +50,7 @@ export function ParamForm({
                 运行中 {progress ? `${progress.round}/${progress.total}` : ''}…
               </>
             ) : (
-              '运行查询'
+              '快速查询'
             )}
           </button>
         </div>

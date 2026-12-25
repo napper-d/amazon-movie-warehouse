@@ -37,7 +37,6 @@ export interface QueryDef {
   description: string
   params: QueryParam[]
   columns: Column[]
-  sql: string
   profile: QueryProfile
 }
 

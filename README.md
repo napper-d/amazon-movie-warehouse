@@ -17,6 +17,28 @@
 | `scripts/` | 抽样、校验 | R1 |
 | `etl/` | 上游 ETL 脚本快照（上一阶段）与项目报告 | 冻结快照，只读参考 |
 
+## 本机一键启动（Docker Compose）
+
+启动 Docker Desktop，在含有 `compose.yaml` 的仓库根目录执行：
+
+```powershell
+docker compose up -d --build
+```
+
+打开 http://127.0.0.1:5173 。首次构建需要下载 Python 依赖，首次分布式查询会启动 Spark。
+查看状态用 `docker compose ps`，停止用 `docker compose down`，再次启动用 `docker compose up -d`。
+
+桥接服务直接提供本机 `ui/dist` 中的静态页面。当前电脑已构建好。
+若刚克隆仓库且没有该目录，先运行 `npm.cmd ci --prefix ui` 和 `npm.cmd run build --prefix ui`。
+修改前端后重新执行构建命令，再刷新浏览器即可。
+
+此配置用于已有全量数据的本机环境。`.env` 中需配置数据库凭据以及 `MOVIE_DATA_DB`，
+后者指向只读挂载的 SQLite 交付包，用于读取类型和来源信息。另需三个外部卷
+`datatrust_pgdata`、`datatrust_neo4jdata`、`spark_warehouse`。不会自动导入数据。
+PostgreSQL 和 Neo4j 分别使用本机 5432、7687 端口。Spark 与桥接服务共用容器。
+请勿同时启动使用同一批卷的旧容器（`datatrust-postgres`、`datatrust-neo4j`、`movie-spark-local`）。
+切回手动方式前请先执行 `docker compose down`。
+
 ## 配置
 
 仓库不包含数据包，也不提交任何本地路径。首次使用先复制配置模板：

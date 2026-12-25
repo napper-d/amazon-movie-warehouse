@@ -28,32 +28,40 @@ from bench.base_adapter import Adapter as BaseAdapter, serve  # noqa: E402
 from neo4j import GraphDatabase
 from bench.catalog import catalog_by_id, resolve_params
 from scripts.config import load_dotenv
+from warehouse.graph.title_search import resolve_title, title_key
 
 GRAPH = Path(__file__).resolve().parent
 CATALOG = catalog_by_id(REPO_ROOT / "bench/catalog/queries.yaml")
-# Graph-only extension. Keep the shared S02 contract and golden unchanged.
-CATALOG["G03"] = {**CATALOG["S02"], "id": "G03", "title": "类型内三人演员组合",
-                  "output": ["person1_id", "person1_name", "person2_id", "person2_name",
-                             "person3_id", "person3_name", "entity_count", "review_count"]}
 QUERIES = {p.stem: p.read_text(encoding="utf-8") for p in (GRAPH / "queries").glob("*.cypher")}
-ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
 
 
 def prepare(query_id, overrides):
     if query_id not in CATALOG or query_id not in QUERIES:
         raise ValueError(f"图库不支持 {query_id}")
     params = resolve_params(CATALOG[query_id], overrides)
+    # The extended workbench adds B14 to graph and serializes the ASIN pairs
+    # returned by Cypher. The original catalog has no graph B14 implementation.
+    if query_id == "B14" and "graph" in CATALOG[query_id]["stores"]:
+        terms = resolve_title(params["keyword"])
+        terms["title_term"] = title_key(terms["title_term"])
+        return QUERIES["B14_titles"], terms
     # The shared runner injects the default entity_id even for a tconst-only request.
     if query_id == "S01":
         for key in ("entity_id", "tconst"):
             params[key] = (params[key] or "").strip() or None
         if params["tconst"]:
             params["entity_id"] = None
+    if query_id == "D04" and params["deep"]:
+        query_id = "D04_deep"
     if query_id == "B05":
-        params["keyword"] = params["keyword"].translate(ASCII_LOWER)
+        params.update(resolve_title(params.pop("keyword")))
+        params["title_term"] = title_key(params["title_term"])
+        # SQLite LIMIT -1 means unlimited. Neo4j requires a nonnegative limit.
+        if params["limit"] < 0:
+            params["limit"] = 2**63 - 1
     if query_id in ("B06", "B07"):
         name = params["person_name"]
-        params["key"] = name.translate(ASCII_LOWER) if name is not None else None
+        params["key"] = title_key(name) if name is not None else None
     if query_id in ("B09", "B10") and (
         params.get("genre_id") is not None or params["min_collaborations"] < 2
     ):
@@ -80,6 +88,9 @@ class Adapter(BaseAdapter):
             for row in rows:
                 for key in ("genres", "directors", "cast"):
                     row[key] = json.dumps(row[key], ensure_ascii=False, separators=(",", ":"))
+        if query_id == "B14":
+            for row in rows:
+                row["products"] = json.dumps(dict(row["products"]), ensure_ascii=False)
         return rows
 
     def close(self):

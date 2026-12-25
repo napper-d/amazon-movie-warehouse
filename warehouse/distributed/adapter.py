@@ -95,9 +95,9 @@ class Adapter(BaseAdapter):
 
         # Spark SQL 用 {name} 占位，与 SQLite 的 :name 不同。
         # 参数已在 catalog 中做类型校验，这里用字面量安全注入。
-        rendered = sql
-        for key, value in resolved.items():
-            rendered = rendered.replace("{" + key + "}", _sql_literal(value))
+        import re
+        template = "\n".join(line for line in sql.splitlines() if not line.lstrip().startswith("--"))
+        rendered = re.sub(r"\{(\w+)\}", lambda m: _sql_literal(resolved[m[1]]), template)
 
         df = self.session.sql(rendered)
         columns = list(df.columns)

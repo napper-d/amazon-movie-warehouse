@@ -19,6 +19,7 @@ export function seriesDetail(row: Row): RowDetail | null {
           asin,
           String(product.v8_class ?? ''),
           String(product.media_format ?? ''),
+          String(product.page_status ?? ''),
           `${product.review_count ?? 0} 条评论`,
         ],
       }))

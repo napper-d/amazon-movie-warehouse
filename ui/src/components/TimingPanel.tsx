@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import type { Engine, TimingMap } from '../types'
 import { ENGINES } from '../types'
 
 interface EngineRun {
   status: 'ok' | 'error' | 'unsupported' | 'not_connected'
   engine_ms?: number
+  row_count?: number
   reason?: string
 }
 
@@ -11,9 +13,9 @@ interface TimingPanelProps {
   timings: TimingMap
   engines: Partial<Record<Engine, EngineRun>>
   active: Engine
-  rowCount: number
+  samples?: Record<Engine, number[]>
   running: boolean
-  progress?: { round: number; total: number; warmup?: boolean } | null
+  progress?: { round: number; total: number } | null
   onSelect: (engine: Engine) => void
 }
 
@@ -28,7 +30,7 @@ export function TimingPanel({
   timings,
   engines,
   active,
-  rowCount,
+  samples,
   running,
   progress,
   onSelect,
@@ -36,7 +38,9 @@ export function TimingPanel({
   const values = ENGINES.map((engine) => timings[engine.key]).filter(
     (value): value is number => typeof value === 'number',
   )
-  const max = values.length > 0 ? Math.max(...values) : 1
+  const [log, setLog] = useState(false)
+  const scale = (n: number) => (log ? Math.log1p(n) : n)
+  const max = values.length > 0 ? Math.max(0.001, ...values) : 1
   const okCount = values.length
 
   return (
@@ -46,17 +50,16 @@ export function TimingPanel({
           <h2 className="panel-title">三库耗时</h2>
           <p className="panel-sub">
             {running
-              ? progress?.warmup
-                ? '预热 1 次（不计入中位数）…'
-                : `预热完成 · 正式 ${progress?.total ?? 5} 次取中位数 · 已完成 ${progress?.round ?? 0} 次`
-              : '单位毫秒 · 预热 1 次后正式 5 次取中位数 · 实时数据'}
+              ? `已完成 ${progress?.round ?? 0}/${progress?.total ?? 1} 次查询`
+              : '引擎耗时（毫秒） · 点击卡片切换结果'}
           </p>
         </div>
+        <button className="btn btn-ghost btn-sm" onClick={() => setLog(!log)}>
+          {log ? '对数刻度' : '线性刻度'} ⇄
+        </button>
         <span className="result-badge">
           {running
-            ? progress?.warmup
-              ? '预热中'
-              : `运行中 ${progress?.round ?? 0}/${progress?.total ?? 5}`
+            ? `运行中 ${progress?.round ?? 0}/${progress?.total ?? 1}`
             : okCount > 0
               ? `${okCount} 个引擎返回`
               : '暂无结果'}
@@ -73,6 +76,7 @@ export function TimingPanel({
               key={engine.key}
               type="button"
               className={`engine-card ${active === engine.key ? 'active' : ''} ${timing === null ? 'engine-card-muted' : ''}`}
+              disabled={running || timing === null}
               onClick={() => onSelect(engine.key)}
               aria-pressed={active === engine.key}
               title={run?.reason ?? engine.short}
@@ -88,13 +92,11 @@ export function TimingPanel({
                     <small>ms</small>
                   </>
                 ) : (
-                  <span className="engine-status">
-                    {status ? STATUS_LABEL[status] : '—'}
-                  </span>
+                  <span className="engine-status">{status ? STATUS_LABEL[status] : '—'}</span>
                 )}
               </span>
               <span className="engine-meta">
-                {engine.short} · {timing !== null ? `${rowCount} 行` : '无数据'}
+                {engine.short} · {timing !== null ? `${run?.row_count ?? 0} 行` : '无数据'}
               </span>
               {timing === null && run?.reason ? (
                 <span className="engine-note">{run.reason}</span>
@@ -104,6 +106,28 @@ export function TimingPanel({
         })}
       </div>
 
+      {samples && (
+        <details className="measure">
+          <summary>
+            原始样本与统计 · {Math.max(...Object.values(samples).map((a) => a.length))} 次运行
+          </summary>
+          {ENGINES.map(({ key, label }) => {
+            const a = samples[key]
+            if (!a.length) return null
+            const fastest = Math.min(...values)
+            return (
+              <p key={key}>
+                {label} · {a.join(' / ')} ms · 均值{' '}
+                {(a.reduce((n, x) => n + x, 0) / a.length).toFixed(2)} · 范围 {Math.min(...a)} –{' '}
+                {Math.max(...a)}{' '}
+                {fastest > 0 && timings[key] != null
+                  ? ' · 最快耗时的 ' + (timings[key] / fastest).toFixed(2) + ' 倍'
+                  : ''}
+              </p>
+            )
+          })}
+        </details>
+      )}
       {okCount > 0 ? (
         <div className="bar-chart">
           {ENGINES.map((engine) => {
@@ -116,7 +140,7 @@ export function TimingPanel({
                   <span
                     className="bar-fill"
                     style={{
-                      width: `${Math.max(6, (timing / max) * 100)}%`,
+                      width: `${(scale(timing) / scale(max)) * 100}%`,
                       background: engine.color,
                     }}
                   />

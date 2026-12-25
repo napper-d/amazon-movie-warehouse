@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from adapter import Adapter, CATALOG, GRAPH
+from adapter import Adapter, CATALOG, GRAPH, QUERIES, resolve_title
 from bench.catalog import default_params
 from verify import ALL
 
@@ -49,7 +49,14 @@ class Handler(BaseHTTPRequestHandler):
             started = time.perf_counter()
             rows = db.execute(q,params)
             ms = round((time.perf_counter()-started)*1000,3)
-            self.reply(200, dict(ok=True, engine="graph", query_id=q, rows=rows, row_count=len(rows), engine_ms=ms))
+            result = dict(ok=True, engine="graph", query_id=q, rows=rows, row_count=len(rows), engine_ms=ms)
+            # Local demo only. Keep the benchmark response and its timing independent of this drill-down.
+            if q == "B05" and len(rows) == 1:
+                key = resolve_title(params.get("keyword", "Harry"))["alias_key"]
+                result["lineage"] = db.session.run(
+                    QUERIES["B05_lineage"], key=key, id=rows[0]["entity_id"]
+                ).data()
+            self.reply(200, result)
         except (KeyError,TypeError,ValueError) as exc:
             self.reply(400,dict(ok=False,error=str(exc)))
         except Exception as exc:

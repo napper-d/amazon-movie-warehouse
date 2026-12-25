@@ -1,0 +1,143 @@
+{
+  "dataset_version": "20261202",
+  "checked_on": "2026-12-23",
+  "scope": "Local integration of master, PR #13 and separate UI fixes. Chinese alias data installed on Neo4j only.",
+  "master": "055c56c7dcd1717b9d40d10e496bd886cd03f529",
+  "pr13": "cfb7f3751ece99226e9a5eb93d78cb9ceff940ff",
+  "graph_code": "b9bfdda887b7bc9cdee49a399b101fc067b92d07",
+  "ui_fix": "8af3bbd5b0b0c1986c3918a31d5eb1fbb3af4780",
+  "all_default_results_equal": true,
+  "workbench_visible": 25,
+  "api_only": [
+    "R01"
+  ],
+  "default_row_counts": {
+    "B01": 120,
+    "B02": 16,
+    "B03": 12,
+    "B04": 7,
+    "B05": 20,
+    "B06": 1,
+    "B07": 4,
+    "B08": 27,
+    "B09": 20,
+    "B10": 20,
+    "B11": 20,
+    "B12": 117,
+    "B13": 7,
+    "B14": 48,
+    "S01": 1,
+    "S02": 20,
+    "S03": 20,
+    "G03": 20,
+    "A01": 30,
+    "T01": 12,
+    "D01": 1,
+    "D02": 2,
+    "R01": 200,
+    "P01": 66,
+    "D03": 13,
+    "D04": 1
+  },
+  "extra_equal_rows": {
+    "B14 Rocky": 52,
+    "B05 Harry Potter limit 100": 48,
+    "D04 deep": 1
+  },
+  "graph_reference_checks": 12,
+  "graph_regression_checks": 17,
+  "graph_B05_http_cases": 32,
+  "graph_B14_sqlite_checks": [
+    {
+      "keyword": "Harry Potter",
+      "entities": 48,
+      "passed": true,
+      "products": 95,
+      "reviews": 1202
+    },
+    {
+      "keyword": "哈利波特",
+      "entities": 48,
+      "passed": true,
+      "products": 95,
+      "reviews": 1202
+    },
+    {
+      "keyword": "哈利·波特",
+      "entities": 48,
+      "passed": true,
+      "products": 95,
+      "reviews": 1202
+    },
+    {
+      "keyword": "Rocky",
+      "entities": 52,
+      "passed": true,
+      "products": 110,
+      "reviews": 872
+    },
+    {
+      "keyword": "哈利·波特与魔法石",
+      "entities": 1,
+      "passed": true,
+      "products": 4,
+      "reviews": 0
+    },
+    {
+      "keyword": "罗马假日",
+      "entities": 1,
+      "passed": true,
+      "products": 2,
+      "reviews": 0
+    },
+    {
+      "keyword": "致命魔术",
+      "entities": 1,
+      "passed": true,
+      "products": 2,
+      "reviews": 497
+    },
+    {
+      "keyword": "兄弟",
+      "entities": 3,
+      "passed": true,
+      "products": 5,
+      "reviews": 24
+    },
+    {
+      "keyword": "不存在的电影_QX19ZZ",
+      "entities": 0,
+      "passed": true,
+      "products": 0,
+      "reviews": 0
+    }
+  ],
+  "ui": {
+    "build": "pass",
+    "lint": "pass",
+    "browser": "Edge",
+    "checks": [
+      {
+        "keyword": "致命魔术",
+        "rows": {
+          "relational": 0,
+          "distributed": 0,
+          "graph": 1
+        },
+        "template": "graph",
+        "hit": true
+      },
+      {
+        "keyword": "哈利波特",
+        "rows": {
+          "relational": 0,
+          "distributed": 0,
+          "graph": 48
+        },
+        "template": "graph_titles",
+        "hit": true
+      }
+    ],
+    "selected_graph_and_warned_on_mismatch": true
+  }
+}

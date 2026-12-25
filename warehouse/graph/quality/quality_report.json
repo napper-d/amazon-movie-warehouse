@@ -1,7 +1,7 @@
 {
   "engine": "graph",
   "dataset_version": "20261202",
-  "loaded_at": "2026-12-10T05:52:58.017Z",
+  "loaded_at": "2026-12-07T05:50:52.567Z",
   "dataset_scope": "full",
   "tables": {
     "product": {
@@ -277,14 +277,15 @@
       "failed_rows": 0
     }
   ],
-  "checked_at": "2026-12-14T15:17:46.527731+08:00",
+  "checked_at": "2026-12-23T20:42:34.972587+08:00",
   "nodes": {
     "Entity": 109402,
     "Alias": 231643,
     "Product": 253059,
     "Genre": 27,
     "Reviewer": 889176,
-    "Person": 226220
+    "Person": 226220,
+    "TitleAlias": 14057
   },
   "relationships": {
     "ACTED_IN": 504629,
@@ -295,7 +296,8 @@
     "PRODUCT_GENRE": 235868,
     "BELONGS_TO": 160584,
     "HAS_GENRE": 140479,
-    "HAS_ALIAS": 231643
+    "HAS_ALIAS": 231643,
+    "ALIAS_OF": 14299
   },
   "coverage": {
     "isolated_by_label": {
