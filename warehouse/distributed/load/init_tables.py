@@ -35,7 +35,7 @@ if str(REPO_ROOT) not in sys.path:
 from warehouse.distributed import hadoop_env  # noqa: E402
 
 DISTRIBUTED = REPO_ROOT / "warehouse" / "distributed"
-DDL_FILE = DISTRIBUTED / "ddl" / "01_create_tables.sql"
+DDL_DIR = DISTRIBUTED / "ddl"
 QUALITY_DIR = DISTRIBUTED / "quality"
 
 
@@ -101,15 +101,20 @@ def split_statements(text: str) -> list[str]:
 
 
 def run_ddl(spark) -> None:
-    text = DDL_FILE.read_text(encoding="utf-8")
     # 把 __DATA_ROOT__ 换成 Parquet 根目录的 file:// URI，
     # 避免在 DDL 里硬编码本机绝对路径。
     root = parquet_root().resolve().as_posix()
-    text = text.replace("__DATA_ROOT__", f"file:///{root}")
-    statements = split_statements(text)
-    for statement in statements:
-        spark.sql(statement)
-    print(f"DDL 执行完成，共 {len(statements)} 条语句")
+    total = 0
+    for path in sorted(DDL_DIR.glob("*.sql")):
+        text = path.read_text(encoding="utf-8").replace(
+            "__DATA_ROOT__", f"file:///{root}"
+        )
+        statements = split_statements(text)
+        for statement in statements:
+            spark.sql(statement)
+        total += len(statements)
+        print(f"  {path.name}: {len(statements)} 条语句")
+    print(f"DDL 执行完成，共 {total} 条语句")
 
 
 def discover_partitions(table: str) -> list[tuple]:
@@ -202,8 +207,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if not DDL_FILE.exists():
-        print(f"DDL 不存在：{DDL_FILE}", file=sys.stderr)
+    if not sorted(DDL_DIR.glob("*.sql")):
+        print(f"DDL 不存在：{DDL_DIR}", file=sys.stderr)
         return 1
     if not parquet_root().exists():
         print(
